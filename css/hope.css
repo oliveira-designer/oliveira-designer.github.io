@@ -3140,7 +3140,7 @@ p { max-width: 70ch; }
   padding: calc(var(--space-3) - var(--field-border-width)) var(--space-3);
   /* Browsers draw a 1.5px border as 1px on a 1x screen, which would shrink the Error box by 1px: the outer height
      is fixed instead (12 + 12 + one line of 160%), the text stays centered. Figma: 44px, rendered 44.8px. */
-  min-height: calc(var(--space-6) + var(--fs-body-sm) * 1.6);
+  min-height: calc(var(--space-6) + var(--fs-body-sm) * var(--lh-160));
   font-family: var(--font-body);
   font-size: var(--fs-body-sm);
   font-weight: var(--fw-regular);
