@@ -1473,26 +1473,30 @@ p { max-width: 70ch; }
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-2);
   font-family: var(--font-body);
   font-size: var(--fs-body-sm);
   font-weight: var(--fw-regular);
-  line-height: var(--lh-140);
+  line-height: var(--lh-160);
   color: var(--color-ink);
 }
 
+/* Figma Persona, frame brand-list/item: marker (long dash) and text in Body sm, 13px Regular, line-height 160%. */
 .brand-list li {
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-160);
+  color: var(--color-text-2);
 }
 
 .brand-list li::before {
-  content: "→";
+  content: "\2014";
   font-family: var(--font-body);
   font-size: var(--fs-body-sm);
-  color: var(--color-anchor);
-  margin-top: 2px;
+  line-height: var(--lh-160);
+  color: var(--color-text-3);
   flex-shrink: 0;
 }
 
@@ -4279,29 +4283,18 @@ a.menu__item:hover:not(.menu__item--danger, [aria-disabled="true"]) {
   flex-shrink: 0;
 }
 
-.persona__section ul {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
+/* The lists in a persona section are .brand-list (css/components/brand-list.css owns their values, from Figma).
+   Inside .case-section__body the generic list rules there (16px text, 175% line height, 12px gap, 11px marker) are more
+   specific, so these two rules restate only what they would override. */
+.persona .persona__section .brand-list li {
   gap: var(--space-2);
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-160);
 }
 
-.persona .persona__section li {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-2);
-  font-family: var(--font-body);
+.persona .persona__section .brand-list li::before {
   font-size: var(--fs-body-sm);
-  line-height: var(--lh-170);
-  color: var(--color-text-2);
-}
-
-.persona__section li::before {
-  content: '–';
-  font-family: var(--font-body);
-  font-size: var(--fs-body-sm);
-  color: var(--color-text-3);
-  flex-shrink: 0;
+  line-height: var(--lh-160);
 }
 
 .persona .persona__section p {

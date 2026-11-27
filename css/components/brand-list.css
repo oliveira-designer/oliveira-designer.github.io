@@ -11,26 +11,30 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--space-2);
   font-family: var(--font-body);
   font-size: var(--fs-body-sm);
   font-weight: var(--fw-regular);
-  line-height: var(--lh-140);
+  line-height: var(--lh-160);
   color: var(--color-ink);
 }
 
+/* Figma Persona, frame brand-list/item: marker (long dash) and text in Body sm, 13px Regular, line-height 160%. */
 .brand-list li {
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-160);
+  color: var(--color-text-2);
 }
 
 .brand-list li::before {
-  content: "→";
+  content: "\2014";
   font-family: var(--font-body);
   font-size: var(--fs-body-sm);
-  color: var(--color-anchor);
-  margin-top: 2px;
+  line-height: var(--lh-160);
+  color: var(--color-text-3);
   flex-shrink: 0;
 }
 

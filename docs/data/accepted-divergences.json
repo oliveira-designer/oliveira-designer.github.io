@@ -152,11 +152,6 @@
     "css": "line-height: var(--lh-170) (1.7)",
     "rules": [
       {
-        "selector": ".persona .persona__section li",
-        "file": "css/components/persona.css",
-        "value": "--lh-170 (was 1.65, snapped in 2.17.1)"
-      },
-      {
         "selector": ".persona__goal-card",
         "file": "css/components/persona.css",
         "value": "--lh-170 (was 1.65, snapped in 2.17.1)"
