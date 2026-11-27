@@ -228,7 +228,7 @@
           </section>
 
           <section class="docs-section" id="accepted" aria-labelledby="accepted-title">
-            <h2 class="text-h2" id="accepted-title">Accepted divergences (19)</h2>
+            <h2 class="text-h2" id="accepted-title">Accepted divergences (20)</h2>
             <p class="docs-section__desc">Listed in <code>docs/data/accepted-divergences.json</code>. Accepting a divergence never hides the values: they stay in the token tables. A stale entry no longer matches any divergence and can be removed.</p>
             <div class="data-table" role="region" aria-labelledby="accepted-caption" tabindex="0">
   <table class="data-table__grid">
@@ -368,7 +368,7 @@
         <th scope="row" class="data-table__row-header">Airy body text at 170%</th>
         <td class="data-table__cell">not a token</td>
         <td class="data-table__cell">rule value differs</td>
-        <td class="data-table__cell"><span class="docs-fig">Figma <code>Body sm line-height 160%</code>, CSS <code>line-height: var(--lh-170) (1.7)</code></span><span class="docs-fig"><code>.persona .persona__section li</code> --lh-170 (was 1.65, snapped in 2.17.1) <span class="docs-muted">css/components/persona.css</span></span><span class="docs-fig"><code>.persona__goal-card</code> --lh-170 (was 1.65, snapped in 2.17.1) <span class="docs-muted">css/components/persona.css</span></span><span class="docs-fig"><code>.persona__quote p</code> --lh-170 (was 1.65, snapped in 2.17.1) <span class="docs-muted">css/components/persona.css</span></span><span class="docs-fig"><code>.result-card__body</code> --lh-170 <span class="docs-muted">css/components/result-card.css</span></span><span class="docs-fig"><code>.skill-card__body</code> --lh-170 <span class="docs-muted">css/components/skill-card.css</span></span><span class="docs-fig"><code>.small-note</code> --lh-170 <span class="docs-muted">css/components/skill-card.css</span></span><span class="docs-fig"><code>.skill-card--metric .metric-desc</code> --lh-170 (was 1.8, snapped in 2.17.1) <span class="docs-muted">css/components/skill-card.css</span></span></td>
+        <td class="data-table__cell"><span class="docs-fig">Figma <code>Body sm line-height 160%</code>, CSS <code>line-height: var(--lh-170) (1.7)</code></span><span class="docs-fig"><code>.persona__goal-card</code> --lh-170 (was 1.65, snapped in 2.17.1) <span class="docs-muted">css/components/persona.css</span></span><span class="docs-fig"><code>.persona__quote p</code> --lh-170 (was 1.65, snapped in 2.17.1) <span class="docs-muted">css/components/persona.css</span></span><span class="docs-fig"><code>.result-card__body</code> --lh-170 <span class="docs-muted">css/components/result-card.css</span></span><span class="docs-fig"><code>.skill-card__body</code> --lh-170 <span class="docs-muted">css/components/skill-card.css</span></span><span class="docs-fig"><code>.small-note</code> --lh-170 <span class="docs-muted">css/components/skill-card.css</span></span><span class="docs-fig"><code>.skill-card--metric .metric-desc</code> --lh-170 (was 1.8, snapped in 2.17.1) <span class="docs-muted">css/components/skill-card.css</span></span></td>
         <td class="data-table__cell">Running text in cards and lists was designed more open; 170% already exists as a Figma value for Body lg and Body xl, and forcing 160% shortens pages by 10 to 78 px. Revisit if a Figma component needs this text. (D-52)</td>
         <td class="data-table__cell">Renan, 2026-11-25</td>
       </tr>
@@ -395,6 +395,14 @@
         <td class="data-table__cell"><span class="docs-fig">Figma <code>Border/Default/Default on the Alert and on the Toast (all types)</code>, CSS <code>border: 1px solid var(--color-border): 1.29:1 on the page background in Light and 1.28:1 in Dark</code></span><span class="docs-fig"><code>.alert</code> --color-border <span class="docs-muted">css/components/alert.css</span></span><span class="docs-fig"><code>.toast</code> --color-border <span class="docs-muted">css/components/toast.css</span></span></td>
         <td class="data-table__cell">The border is under 3:1 against the page (D-42, D-54). The type is also carried by the icon glyph and the text, so the border is not the only cue, and neither component is interactive. Reading WCAG 1.4.11 as applying to this border is an inference (D-39), not a proven failure. The Tag moved to the field border (Border/Utilities/Input) in 2.15.0 because it is interactive; that is the precedent for when a bordered component must reach 3:1. No color was changed.</td>
         <td class="data-table__cell">Renan, 2026-11-25</td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header">Auth gate input keeps a 16px floor</th>
+        <td class="data-table__cell">not a token</td>
+        <td class="data-table__cell">rule value differs</td>
+        <td class="data-table__cell"><span class="docs-fig">Figma <code>Body 16px (--fs-body)</code>, CSS <code>font-size: max(16px, var(--fs-body))</code></span><span class="docs-fig"><code>.auth-gate__input</code> max(16px, var(--fs-body)) <span class="docs-muted">css/auth.css</span></span></td>
+        <td class="data-table__cell">Keeps a 16px floor so iOS Safari does not auto-zoom the page when the input gets focus. Equal to --fs-body today, but the floor must survive a change of the token (D-70).</td>
+        <td class="data-table__cell">Renan, 2026-11-27</td>
       </tr>
     </tbody>
   </table>
