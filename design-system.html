@@ -1082,7 +1082,7 @@
 
           <div class="ds-component">
             <div class="ds-preview ds-preview--card">
-              <article class="case-card" role="listitem">
+              <article class="case-card">
                 <div class="case-card__visual" aria-hidden="true">
                   <img src="images/case-thumbnails/dotz-thumb-light.png" alt="Dotz CRM interface" class="case-card__img--light" />
                   <img src="images/case-thumbnails/dotz-thumb-dark.png"  alt="Dotz CRM interface" class="case-card__img--dark"  />
@@ -1118,8 +1118,9 @@
 
             <details class="ds-code">
               <summary>HTML Blueprint</summary>
-<pre class="ds-code__block">&lt;!-- Standard: visual left, content right --&gt;
-&lt;article class="case-card" role="listitem"&gt;
+<pre class="ds-code__block">&lt;!-- Standard: visual left, content right.
+     In a list of cards (index.html) use &lt;ul class="cases-grid"&gt; and &lt;li class="case-card"&gt; in place of the &lt;article&gt;. --&gt;
+&lt;article class="case-card"&gt;
 
   &lt;div class="case-card__visual" aria-hidden="true"&gt;
     &lt;img src="..." alt="..." class="case-card__img--light" loading="lazy" /&gt;
@@ -1154,7 +1155,7 @@
 &lt;/article&gt;
 
 &lt;!-- Flip variant: add .case-card--flip to alternate visual to the right --&gt;
-&lt;article class="case-card case-card--flip" role="listitem"&gt;
+&lt;article class="case-card case-card--flip"&gt;
   ...
 &lt;/article&gt;</pre>
             </details>

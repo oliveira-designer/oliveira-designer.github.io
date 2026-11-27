@@ -13,6 +13,10 @@
   border-radius: var(--radius-sm);
   overflow: hidden;
   border: var(--border-thin);
+  /* The card is a <li> in a list: reset.css restores text selection on li, which would reach the card chrome
+     (images, wrappers) that was not selectable when the card was an <article>. p, h3 and span still select. */
+  -webkit-user-select: none;
+  user-select: none;
   transition:
     box-shadow    var(--duration-slow)   var(--ease-out),
     border-color  var(--duration-normal) var(--ease-out);
