@@ -20,7 +20,6 @@
     "Primary: the main action on the screen.",
     "Secondary: alternative actions.",
     "Ghost: lower visual weight.",
-    "Accent: emphasis.",
     "Inverse: on dark backgrounds.",
     "Destructive: irreversible or dangerous actions, such as delete or cancel."
   ],
@@ -28,7 +27,7 @@
     "Navigation to another page or section: use Link."
   ],
   "properties": [
-    {"name": "Style", "type": "variant", "options": ["Primary", "Secondary", "Ghost", "Inverse", "Accent", "Destructive"], "default": "Primary"},
+    {"name": "Style", "type": "variant", "options": ["Primary", "Secondary", "Ghost", "Inverse", "Destructive"], "default": "Primary"},
     {"name": "Size", "type": "variant", "options": ["Medium", "Small"], "default": "Medium", "note": "Small exists only for Ghost in the current Figma set (4 of 28 variants)."},
     {"name": "State", "type": "variant", "options": ["Default", "Hover", "Focus", "Disabled"], "default": "Default"},
     {"name": "Label", "type": "text", "default": "View case study"},
@@ -44,7 +43,6 @@
     "Primary": {"default": {"fill": "Background/Neutral/Default", "text": "Text/Neutral/Default"}, "hover": {"fill": "Background/Neutral/Hover", "text": "Text/Neutral/Default"}, "focus": "Default plus focus ring", "disabled": {"fill": "Background/Disabled/Default", "stroke": "Border/Disabled/Default", "text": "Text/Disabled/Inverse"}},
     "Secondary": {"default": {"fill": "none", "stroke": "Border/Default/Strong", "text": "Text/Default/Default"}, "hover": {"fill": "Background/Neutral/Default", "text": "Text/Neutral/Default"}, "focus": "Default (stroke Border/Default/Strong, 1px) plus focus ring", "disabled": {"stroke": "Border/Disabled/Default", "text": "Text/Disabled/Default"}},
     "Ghost": {"default": {"fill": "none", "text": "Text/Default/Secondary"}, "hover": {"fill": "Background/Neutral/Hover", "text": "Text/Neutral/Default"}, "focus": "Default plus focus ring", "disabled": {"text": "Text/Disabled/Default"}},
-    "Accent": {"default": {"fill": "Background/Brand/Default", "text": "Text/Default/Inverse"}, "hover": {"fill": "Background/Brand/Secondary", "text": "Text/Brand/Hover"}, "focus": "Default plus focus ring", "disabled": {"fill": "Background/Disabled/Default", "stroke": "Border/Disabled/Default", "text": "Text/Disabled/Inverse"}},
     "Inverse": {"default": {"fill": "Background/Neutral/Inverse", "text": "Text/Neutral/Inverse"}, "hover": {"fill": "Background/Neutral/Hover", "text": "Text/Neutral/Default"}, "focus": "Default plus focus ring", "disabled": {"fill": "Background/Disabled/Default", "stroke": "Border/Disabled/Default", "text": "Text/Disabled/Inverse"}},
     "Destructive": {"default": {"fill": "Functional/error", "text": "Text/Danger/Inverse"}, "hover": {"fill": "Background/Danger/Hover", "stroke": "Background/Danger/Hover", "text": "Text/Danger/Inverse"}, "focus": "Default plus focus ring", "disabled": {"fill": "Background/Disabled/Default", "stroke": "Border/Disabled/Default", "text": "Text/Disabled/Inverse"}}
   },
@@ -56,8 +54,6 @@
       {"case": "Secondary Hover", "light": 19.42, "dark": 19.42},
       {"case": "Ghost Default (text on page)", "light": 10.76, "dark": 8.37},
       {"case": "Ghost Hover (Medium and Small)", "light": 10.76, "dark": 15.05},
-      {"case": "Accent Default", "light": 6.46, "dark": 12.23},
-      {"case": "Accent Hover", "light": 8.78, "dark": 10.72},
       {"case": "Inverse Default (text on its own fill)", "light": 19.42, "dark": 19.42},
       {"case": "Destructive Default and Focus", "light": 5.87, "dark": 5.87},
       {"case": "Destructive Hover", "light": 10.22, "dark": 10.22},
@@ -77,7 +73,6 @@
   "knownGaps": [
     {"id": "button-wcag-ref", "status": "documented", "text": "The Figma Info panel cites WCAG 2.4.7 and 2.4.12 for the focus ring. 2.4.12 is Focus Not Obscured (Enhanced, AAA). Ring appearance falls under 2.4.7 (AA) and 2.4.13 Focus Appearance (AAA). Source: TetraLogical, What's new in WCAG 2.2."},
     {"id": "button-small-only-ghost", "status": "measured", "text": "The description says sizes Medium and Small, but Small exists only for Ghost."},
-    {"id": "button-accent-text-token-as-fill", "status": "documented", "text": "Accent Default fill is Background/Brand/Default in Figma Core, which matches the code (--color-bg-brand-default). Confirmed on 2026-11-20."},
     {"id": "button-destructive-primitive", "status": "measured", "text": "Destructive Default and Focus bind the primitive Functional/error, not a semantic Danger token. Hover binds the semantic Background/Danger/Hover."},
     {"id": "button-inverse-surface", "status": "inference", "text": "Inverse in Light is a white fill with no border. On the default white page it is not visible. It is meant for dark surfaces."}
   ],

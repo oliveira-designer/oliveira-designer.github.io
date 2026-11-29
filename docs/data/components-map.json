@@ -6,11 +6,11 @@
   },
   "components": {
     "Button": {
-      "figmaVariants": 28,
-      "implemented": 28,
+      "figmaVariants": 24,
+      "implemented": 24,
       "base": ".btn",
       "stateMechanisms": {
-        "hover": "Pseudo-class :hover on each style class (.btn--primary:hover, .btn--secondary:hover, .btn--accent:hover, .btn--ghost:hover, .btn--inverse:hover, .btn--destructive:hover, .btn--ghost-sm:hover).",
+        "hover": "Pseudo-class :hover on each style class (.btn--primary:hover, .btn--secondary:hover, .btn--ghost:hover, .btn--inverse:hover, .btn--destructive:hover, .btn--ghost-sm:hover).",
         "focus": "Pseudo-class .btn:focus-visible: outline var(--focus-ring-width) solid var(--color-border-focus-ring) with offset var(--focus-ring-gap), one rule shared by every style. No state class.",
         "disabled": ".btn.btn:disabled and .btn.btn[aria-disabled=\"true\"] (specificity 0,3,0, so it also beats :hover). Secondary, Ghost and Small Ghost have their own disabled rules (no fill). Background, text and border use the disabled tokens. No state class."
       },
@@ -172,38 +172,6 @@
           "size": "Medium",
           "state": "Disabled",
           "selector": ".btn.btn--inverse",
-          "rule": ".btn.btn:disabled",
-          "mechanism": "disabled attribute or aria-disabled=\"true\" (rule shared by all styles)"
-        },
-        {
-          "style": "Accent",
-          "size": "Medium",
-          "state": "Default",
-          "selector": ".btn.btn--accent",
-          "rule": ".btn--accent",
-          "mechanism": "none (base class)"
-        },
-        {
-          "style": "Accent",
-          "size": "Medium",
-          "state": "Hover",
-          "selector": ".btn.btn--accent",
-          "rule": ".btn--accent:hover",
-          "mechanism": ":hover pseudo-class"
-        },
-        {
-          "style": "Accent",
-          "size": "Medium",
-          "state": "Focus",
-          "selector": ".btn.btn--accent",
-          "rule": ".btn:focus-visible",
-          "mechanism": ":focus-visible pseudo-class (rule shared by all styles)"
-        },
-        {
-          "style": "Accent",
-          "size": "Medium",
-          "state": "Disabled",
-          "selector": ".btn.btn--accent",
           "rule": ".btn.btn:disabled",
           "mechanism": "disabled attribute or aria-disabled=\"true\" (rule shared by all styles)"
         },
