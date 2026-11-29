@@ -399,11 +399,11 @@ components:
     padding: 32px
   card-description:
     backgroundColor: "transparent"
-    textColor: "{colors.text-secondary}"
+    textColor: "{colors.text-primary}"
     typography: "{typography.body}"
   card-meta:
     backgroundColor: "transparent"
-    textColor: "{colors.text-tertiary}"
+    textColor: "{colors.text-secondary}"
     typography: "{typography.label-caps}"
 
   # --- Input ---
