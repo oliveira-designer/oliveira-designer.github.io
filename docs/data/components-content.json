@@ -340,7 +340,9 @@
   },
   "stateTokens": {},
   "accessibility": {
-    "contrastText": [],
+    "contrastText": [
+      {"case": "Placeholder (empty value) on the field fill, .input and .textarea (Text/Default/Tertiary)", "light": 6.27, "dark": 5.48}
+    ],
     "contrastNonText": [],
     "note": "Every field needs a visible label tied with for and id, and the helper text is linked with aria-describedby.",
     "meaning": "The Error state is not only a color: the helper text carries the message and the control has aria-invalid=\"true\"."
