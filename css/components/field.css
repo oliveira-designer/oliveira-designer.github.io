@@ -79,9 +79,10 @@
 /* ----------------------------------------------------------
    CONTROL BOX (shared by .input, .textarea and .select)
    Figma strokesIncludedInLayout is true on these nodes (DESIGN.md, Shapes, "Borda dentro da caixa"): the outer
-   size is fixed (254 by 44, Textarea 96) and the content starts at padding + stroke, so the text sits 13px from the edge
-   (12 + 1). The inline padding is therefore NOT discounted. The block padding is discounted only to keep the 44.8
-   outer height of a centered single line (the text is centered, so its vertical position is the same).
+   size is fixed (Input and Select: Size/control-md, 44px, or Size/control-sm, 36px with .input--sm and .select--sm;
+   Textarea 96) and the content starts at padding + stroke, so the text sits 13px from the edge (12 + 1). The inline
+   padding is therefore NOT discounted. Input and Select have a fixed height and no block padding: the browser centers
+   the line, which is where Figma puts it (Small has space-2 of vertical padding in Figma, the same centered result).
    --field-border-width is the border of the current state (1px, 1.5px on Error); the outer size never changes.
    ---------------------------------------------------------- */
 .input,
@@ -93,9 +94,6 @@
   width: 100%;
   margin: 0;
   padding: calc(var(--space-3) - var(--field-border-width)) var(--space-3);
-  /* Browsers draw a 1.5px border as 1px on a 1x screen, which would shrink the Error box by 1px: the outer height
-     is fixed instead (12 + 12 + one line of 160%), the text stays centered. Figma: 44px, rendered 44.8px. */
-  min-height: calc(var(--space-6) + var(--fs-body-sm) * var(--lh-160));
   font-family: var(--font-body);
   font-size: var(--fs-body-sm);
   font-weight: var(--fw-regular);
@@ -106,6 +104,19 @@
   border-radius: var(--radius-sm);
   appearance: none;
   transition: border-color var(--duration-normal) var(--ease-out);
+}
+
+/* Browsers draw a 1.5px border as 1px on a 1x screen, which would shrink the Error box by 1px: the outer height is
+   fixed (height, not min-height), so the Error state never changes it. */
+.input,
+.select {
+  height: var(--size-control-md);
+  padding-block: 0;
+}
+
+.input--sm,
+.select--sm {
+  height: var(--size-control-sm);
 }
 
 .input::placeholder,

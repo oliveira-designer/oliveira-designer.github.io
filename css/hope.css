@@ -3125,9 +3125,10 @@ p { max-width: 70ch; }
 /* ----------------------------------------------------------
    CONTROL BOX (shared by .input, .textarea and .select)
    Figma strokesIncludedInLayout is true on these nodes (DESIGN.md, Shapes, "Borda dentro da caixa"): the outer
-   size is fixed (254 by 44, Textarea 96) and the content starts at padding + stroke, so the text sits 13px from the edge
-   (12 + 1). The inline padding is therefore NOT discounted. The block padding is discounted only to keep the 44.8
-   outer height of a centered single line (the text is centered, so its vertical position is the same).
+   size is fixed (Input and Select: Size/control-md, 44px, or Size/control-sm, 36px with .input--sm and .select--sm;
+   Textarea 96) and the content starts at padding + stroke, so the text sits 13px from the edge (12 + 1). The inline
+   padding is therefore NOT discounted. Input and Select have a fixed height and no block padding: the browser centers
+   the line, which is where Figma puts it (Small has space-2 of vertical padding in Figma, the same centered result).
    --field-border-width is the border of the current state (1px, 1.5px on Error); the outer size never changes.
    ---------------------------------------------------------- */
 .input,
@@ -3139,9 +3140,6 @@ p { max-width: 70ch; }
   width: 100%;
   margin: 0;
   padding: calc(var(--space-3) - var(--field-border-width)) var(--space-3);
-  /* Browsers draw a 1.5px border as 1px on a 1x screen, which would shrink the Error box by 1px: the outer height
-     is fixed instead (12 + 12 + one line of 160%), the text stays centered. Figma: 44px, rendered 44.8px. */
-  min-height: calc(var(--space-6) + var(--fs-body-sm) * var(--lh-160));
   font-family: var(--font-body);
   font-size: var(--fs-body-sm);
   font-weight: var(--fw-regular);
@@ -3152,6 +3150,19 @@ p { max-width: 70ch; }
   border-radius: var(--radius-sm);
   appearance: none;
   transition: border-color var(--duration-normal) var(--ease-out);
+}
+
+/* Browsers draw a 1.5px border as 1px on a 1x screen, which would shrink the Error box by 1px: the outer height is
+   fixed (height, not min-height), so the Error state never changes it. */
+.input,
+.select {
+  height: var(--size-control-md);
+  padding-block: 0;
+}
+
+.input--sm,
+.select--sm {
+  height: var(--size-control-sm);
 }
 
 .input::placeholder,
@@ -3219,28 +3230,31 @@ p { max-width: 70ch; }
 
 /* ===== css/components/icon-button.css ===== */
 /* Hope DS: css/components/icon-button.css
-   Figma: Core, Icon Button (Style Primary|Ghost, State Default|Hover|Focus|Disabled). A 44 by 44 round button with one
-   24px icon (WCAG 2.5.5). Edit this file, then run: npm run css:build
+   Figma: Core, Icon Button (Style Primary|Secondary|Ghost|Destructive, Size Medium|Small, State Default|Hover|Focus|Disabled).
+   A round button with one 24px icon: Medium 44 by 44 (Size/control-md, WCAG 2.5.5) and Small 36 by 36 (Size/control-sm, above
+   the 24px of WCAG 2.5.8). Edit this file, then run: npm run css:build
 
    Markup contract (docs/components/icon-button.html):
      <button type="button" class="icon-btn icon-btn--primary" aria-label="Add item">
        <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="..."/></svg>
      </button>
-   Named .icon-btn, not a .btn modifier: .btn brings a padding, a gap and a full width under 768px that a 44 by 44 circle
+   Small adds the modifier: class="icon-btn icon-btn--primary icon-btn--sm".
+   Named .icon-btn, not a .btn modifier: .btn brings a padding, a gap and a full width under 768px that a round button
    would have to cancel. The button has an accessible name (aria-label). Disabled = the native attribute, no opacity. The
    icon uses the existing .icon mechanism; its color is the Icon/Color role of each state. */
 
 /* ----------------------------------------------------------
    ICON BUTTON
-   The size is fixed at 44 by 44 with border-box, so the 1px Primary Disabled border needs no discount from a padding.
+   The size is fixed with border-box, so the 1px border of Secondary and of the Primary and Destructive Disabled needs no
+   discount from a padding. The icon stays 24px in both sizes.
    ---------------------------------------------------------- */
 .icon-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex: none;
-  width: 44px;  /* Figma: 44 (WCAG 2.5.5 target size); no 44px spacing token */
-  height: 44px;
+  width: var(--size-control-md);
+  height: var(--size-control-md);
   margin: 0;
   padding: 0;
   font: inherit;
@@ -3250,6 +3264,11 @@ p { max-width: 70ch; }
   transition:
     background-color var(--duration-normal) var(--ease-out),
     color var(--duration-normal) var(--ease-out);
+}
+
+.icon-btn--sm {
+  width: var(--size-control-sm);
+  height: var(--size-control-sm);
 }
 
 .icon-btn .icon {
@@ -3267,18 +3286,46 @@ p { max-width: 70ch; }
   background-color: var(--color-bg-neutral-hover);
 }
 
-/* Ghost: no fill and no border; Hover Background/Default/Secondary. Icon Secondary, Default on hover. */
+/* Secondary: the paints of Button Secondary. No fill, 1px Border/Default/Strong; Hover Neutral/Default fill with the
+   Neutral icon. */
+.icon-btn--secondary {
+  color: var(--icon-color-default);
+  background-color: transparent;
+  border: var(--border-width-normal) solid var(--color-border-strong);
+  transition:
+    background-color var(--duration-normal) var(--ease-out),
+    border-color var(--duration-normal) var(--ease-out),
+    color var(--duration-normal) var(--ease-out);
+}
+
+.icon-btn--secondary:hover {
+  color: var(--icon-color-neutral);
+  background-color: var(--color-bg-neutral-default);
+  border-color: var(--color-bg-neutral-default);
+}
+
+/* Ghost: the paints of Button Ghost. No fill and no border; Hover is the Neutral/Hover fill with the Neutral icon. */
 .icon-btn--ghost {
   color: var(--icon-color-secondary);
   background-color: transparent;
 }
 
 .icon-btn--ghost:hover {
-  color: var(--icon-color-default);
-  background-color: var(--color-bg-alt);
+  color: var(--icon-color-neutral);
+  background-color: var(--color-bg-neutral-hover);
 }
 
-/* Focus: 52 by 52 ring (44 + 2 x (2 + 2)), following the pill radius. */
+/* Destructive: the paints of Button Destructive. Error fill, light icon; Hover Danger/Hover. */
+.icon-btn--destructive {
+  color: var(--color-text-danger-inverse);
+  background-color: var(--color-error);
+}
+
+.icon-btn--destructive:hover {
+  background-color: var(--color-bg-danger-hover);
+}
+
+/* Focus: ring of 2px with a 2px gap (52 by 52 around Medium, 44 by 44 around Small), following the pill radius. */
 .icon-btn:focus-visible {
   border-radius: var(--radius-pill);  /* reset.css sets radius-xs on button:focus-visible, which squared the button on focus */
   outline: var(--focus-ring-width) solid var(--color-border-focus-ring);
@@ -3289,7 +3336,8 @@ p { max-width: 70ch; }
   color: var(--icon-color-secondary);
 }
 
-/* Disabled: the disabled tokens, no opacity. Primary has a 1px Disabled border; Ghost has none. */
+/* Disabled: the disabled tokens, no opacity. Primary and Destructive have a 1px Disabled border and fill; Secondary has the
+   border and no fill; Ghost has neither. */
 .icon-btn:disabled,
 .icon-btn[aria-disabled="true"] {
   color: var(--icon-color-disabled);
@@ -3297,9 +3345,17 @@ p { max-width: 70ch; }
 }
 
 .icon-btn--primary:disabled,
-.icon-btn--primary[aria-disabled="true"] {
+.icon-btn--primary[aria-disabled="true"],
+.icon-btn--destructive:disabled,
+.icon-btn--destructive[aria-disabled="true"] {
   background-color: var(--color-bg-disabled-default);
   border: var(--border-width-normal) solid var(--color-border-disabled-default);
+}
+
+.icon-btn--secondary:disabled,
+.icon-btn--secondary[aria-disabled="true"] {
+  background-color: transparent;
+  border-color: var(--color-border-disabled-default);
 }
 
 .icon-btn--ghost:disabled,
