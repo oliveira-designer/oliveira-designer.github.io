@@ -5,6 +5,29 @@ Formato definido em `GOVERNANCE.md` (seção 3). Este arquivo é o changelog sep
 
 ---
 
+## v2.20.8 · 29 de novembro de 2026 · Pares do card alinhados ao Figma e avisos de contraste do linter documentados (PATCH)
+
+**Versão escolhida: PATCH (2.20.7 para 2.20.8), em parte por analogia.** Cláusulas da seção 3 do `GOVERNANCE.md` (v1.8), em "PATCH (v1.1.X)", cujo subtítulo é "refinamento": "Ajuste de valor" para o alinhamento dos dois pares do front matter ao Figma, e "Melhoria de documentação sem mudança técnica" e "Adição de exemplo ou regra ao prosa do DESIGN.md" para o bloco novo sobre os avisos do linter. Nenhuma cláusula fala em front matter de componente que o linter lê; tratei o ajuste como "Ajuste de valor" porque troca o token de um par para o que o Figma usa. Nenhum CSS, token, marcação ou página mudou. `GOVERNANCE.md` não foi alterado.
+
+**Alterado**
+- `DESIGN.md`, front matter (commit `e865207`): `card-description.textColor` passa de `{colors.text-secondary}` para `{colors.text-primary}` (`--color-text-1`, `Text/Default/Default`), e `card-meta.textColor` de `{colors.text-tertiary}` para `{colors.text-secondary}` (`--color-text-2`, `Text/Default/Secondary`). Decisão do Renan em 29/11/2026, a partir do Case Card do Figma (variante Default: lead em `Text/Default/Default`, meta em `Text/Default/Secondary`, os dois em 16px). O código já fazia assim: `.case-card--glass .case-card__lead` usa `--color-text-1` e `.case-card--glass .case-card__meta` usa `--color-text-2`. O mapeamento dos tokens vem de `docs/data/figma-tokens.json`. Os rótulos das métricas (`Text/Default/Tertiary`, 13px, `.metric__label`) não têm chave no front matter e não foram tocados. As páginas de docs foram regeradas e não mudaram (só terminações de linha).
+- `DESIGN.md`, prosa (commit `10a9476`): o bloco "Avisos de contraste do linter que permanecem", depois de "Tokens de tema dark, órfãos por arquitetura". Diz que cinco dos seis avisos `contrast-ratio` vêm de `backgroundColor: "transparent"` (o linter 0.4.0 resolve para preto e lê só o Light), traz os pares reais medidos no navegador, e registra que o `button-disabled` (2,41 no Light e 2,48 no Dark) está abaixo de 4,5:1 por ser um componente inativo, isento do SC 1.4.3 do WCAG 2.2, com a fonte (W3C, Understanding SC 1.4.3). O Secondary e o Ghost desabilitados (3,12 e 3,19) seguem o mesmo registro de `components-content.json`.
+- `DESIGN.md` e o cabeçalho do `css/tokens.css` em 2.20.8; `css/hope.css` reconstruído.
+
+**Medido**
+- `npm run design:lint`, antes e depois: 0 erros, 78 avisos, 1 informação, nos dois. Os seis `contrast-ratio` seguem seis. `card-description` passa de 1,95 para 1,08 (agora `#0D0D0F` contra preto) e `card-meta` de 3,35 para 1,95 (`#3D3D45` contra preto). Os outros quatro não mudaram (1,08, 1,95, 2,41 e 3,35). Os números novos são do mesmo artefato do linter (compara com preto), não do contraste real.
+- Pares reais dos tokens novos: `card-description` (`text-primary`) 19,42 e 17,06 na página (Light e Dark, medido em `index.html`), 18,15 e 15,17 sobre `#F7F7F9` e `#242438` (calculado com os hex); `card-meta` (`text-secondary`) 10,76 e 8,37 na página e 10,06 e 7,44 sobre as superfícies (medido).
+- `npm run docs:check`: 0 erros.
+
+**Não registrado nesta versão**
+- O card "coming soon" (`.case-card--placeholder` em `index.html`), tratado pelo Renan como componente inativo (SC 1.4.3), não ganhou registro de isenção: o mecanismo que o repositório usa (`docs/data/components-content.json`, uma chave por componente com página em `docs/components/`) não tem lugar para um card sem página, e o `docs:check` exige página para cada chave. Opções levadas ao Renan no relatório. O axe segue marcando esse card (5 nós no Light e 3 no Dark a 1366), porque nada nele mudou.
+
+**Ainda em aberto (não faz parte desta versão)**
+- O texto de ajuda do campo desabilitado (`#in-disabled-help` e `#in-disabled-filled-help` em `docs/components/input.html`), que o axe marca em 3,11 no Light e 3,18 no Dark.
+- Os dois nós do `design-system.html` que o axe marca: `.ds-swatch__note` (1,58) e o texto dos itens do `logo-strip` (3,63).
+- Os 70 avisos `orphaned-tokens`, o aviso `typography.code.note` e o mapa `motion` ignorado.
+- Nada foi testado com leitor de tela.
+
 ## v2.20.7 · 27 de novembro de 2026 · brand-list alinhado ao Figma, literal do field.css em token e ARIA dos cards de case (PATCH)
 
 **Versão escolhida: PATCH (2.20.6 para 2.20.7), em parte por analogia.** Cláusulas da seção 3 do `GOVERNANCE.md` (v1.8), em "PATCH (v1.1.X)", cujo subtítulo é "refinamento": "Ajuste de valor" para o `brand-list` (marcador de 11 para 13px, line-height de 170% para 160%, a pedido do Figma) e "Correção de bug (contraste WCAG, token órfão, typo)" para o ARIA dos cards, lido como correção de acessibilidade, do mesmo tipo do contraste WCAG que a cláusula cita. Sem cláusula literal: (1) a troca do `1.6` do `field.css` por `var(--lh-160)`, que não muda valor nenhum (o token vale 1.6); (2) a remoção de uma regra de CSS morta (a seta do `brand-list`). Tratei as duas por analogia com "Ajuste de valor" e com os precedentes de limpeza de CSS sem mudança visual. Não é MINOR: nenhum componente, token, cor ou escala entra. `GOVERNANCE.md` não foi alterado.
