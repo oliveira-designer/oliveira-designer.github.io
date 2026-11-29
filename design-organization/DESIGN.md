@@ -1,5 +1,5 @@
 ---
-version: v2.20.10
+version: v2.21.0
 name: Hope
 description: >
   Design system pessoal de Renan Moura. Tradução técnica do Brandbook V2.2
@@ -1069,6 +1069,8 @@ Quatro variantes hierárquicas:
 
 Estados obrigatórios em todos os botões: `default`, `hover`, `focus-visible` (com ring de focus), `active` (scale 0.98), `disabled` (tokens `bg-disabled`, `text-on-disabled` e `border-disabled`, sem `opacity`; cursor not-allowed). Desde a v2.3 o CSS do site já usa esses tokens.
 
+**Tamanhos e raios dos controles (v2.21.0).** Button, Icon Button, Input e Select têm dois tamanhos: Medium com 44px e Small com 36px (`--size-control-md` e `--size-control-sm`, os tokens `Size/control-md` e `Size/control-sm` do Foundation). Não há Large. A altura é fixa no CSS (`height`) e não vem mais do line-height, então o Button deixa de medir 44,8px e passa a medir exatamente 44px e 36px. O raio do Button e dos campos é `--radius-sm` (8px); o Icon Button segue circular (`--radius-pill`). O Small existe para os cinco estilos do Button (`.btn--sm`; o `.btn--ghost-sm` antigo continua como o Ghost Small) e para o Icon Button (`.icon-btn--sm`, 36 por 36, com o ícone de 24px). O Icon Button tem Primary, Secondary, Ghost e Destructive, sem Inverse. Input e Select ganham o Small (`.input--sm` e `.select--sm`); o Textarea não tem Small. No alvo de toque, o Small (36px) fica acima do mínimo AA do WCAG 2.5.8 (24px), e o Medium cumpre também o 2.5.5 (44px, AAA). O Ghost Hover é o mesmo no Button e no Icon Button: fundo `--color-bg-neutral-hover` com rótulo ou ícone brancos.
+
 ### Badges
 
 Badges são pequenas, mas comunicam categoria, status ou métrica:
@@ -1240,4 +1242,4 @@ Convenções que o código segue hoje, verificadas em `css/`, `js/` e nos arquiv
 
 **Logos:** `logo-light-mode.svg`, `logo-dark-mode.svg`, `logo-icon.svg` — todos no diretório `/logos`.
 
-*Hope Design System · v2.20.10 · novembro de 2026 · Renan Moura*
+*Hope Design System · v2.21.0 · novembro de 2026 · Renan Moura*
