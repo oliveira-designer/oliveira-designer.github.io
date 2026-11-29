@@ -1092,6 +1092,12 @@ Card de case study é o componente mais usado no portfólio. Estrutura padrão:
 
 Hover: borda Âncora + sombra `md`. Sem transform.
 
+**Variante "coming soon" (`.case-card--placeholder`).** É o `case-card--glass case-card--placeholder`, usado para um case que ainda não foi escrito. No CSS (`css/components/case-card.css`, linhas 244 a 256) o conteúdo fica com `opacity: 0.65`, o visual (`.case-card__canvas`) com `opacity: 0.50` e `grayscale(55%)`, o `.case-card__tag` com 0.55, e o `.metric__value` usa `--color-text-3`. O Renan informa que a opacidade é a da variante `State=Coming soon` do Figma (não conferida neste repositório). No `index.html` (linhas 376 a 415) o card não tem link nem elemento focável: o único controle é `<button class="btn btn--primary" disabled aria-disabled="true">Coming soon</button>`, e o `<li>` leva um `aria-label` que diz "coming soon". O próprio card não é `disabled` nem `aria-disabled`.
+
+**Decisão do Renan, 29/11/2026:** o card representa um case que ainda não foi escrito, e ele o trata como componente de interface inativo. O texto dele fica isento do contraste mínimo do SC 1.4.3 do WCAG 2.2, pela mesma regra registrada para os controles desabilitados (https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html). A página do W3C fala de componentes de interface inativos e dá como exemplo um botão de envio desabilitado; ela não nomeia cards. Esta é uma leitura do Renan aplicada ao card, e não uma regra da norma.
+
+**Consequência:** o axe continua marcando o texto do card no `index.html`, e isso é esperado. Medido em 29/11/2026, a 1366px, com a regra `color-contrast`: no Light, `.case-card__meta` 3,87 e `.metric__value` e `.metric__label` 2,89; no Dark, `.case-card__meta` 4,29 e `.metric__label` 3,09 (o `.metric__value` não é marcado no Dark). **Limite:** se o card ganhar um link ou um controle habilitado, a isenção deixa de valer e o par precisa cumprir 4,5:1 (3:1 para texto grande).
+
 ### Input
 
 Estados obrigatórios: `default`, `hover` (borda mais escura), `focus-visible` (ring Âncora + box-shadow `ceu`), `disabled`, `error` (borda Marte + ring de erro).
