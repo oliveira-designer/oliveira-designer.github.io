@@ -5,6 +5,21 @@ Formato definido em `GOVERNANCE.md` (seção 3). Este arquivo é o changelog sep
 
 ---
 
+## v2.20.9 · 29 de novembro de 2026 · Nota do card "coming soon" e linha do placeholder no Input (PATCH)
+
+**Versão escolhida: PATCH (2.20.8 para 2.20.9).** Cláusulas da seção 3 do `GOVERNANCE.md` (v1.8), em "PATCH (v1.1.X)", cujo subtítulo é "refinamento": "Adição de exemplo ou regra ao prosa do DESIGN.md" para a nota do card, e "Melhoria de documentação sem mudança técnica" para a nota e para a linha de dados. Correspondência literal; nenhuma leitura por analogia nesta versão. Nenhum CSS, token, marcação ou página mudou. `GOVERNANCE.md` não foi alterado.
+
+**Alterado**
+- `DESIGN.md`, seção "Card" (commit `dedd9bc`): três parágrafos sobre a variante `.case-card--placeholder`. Dizem o que ela é (um case ainda não escrito; no CSS, `case-card.css` linhas 244 a 256: conteúdo com `opacity: 0.65`, visual com `0.50` e `grayscale(55%)`, tag com `0.55`; o Renan informa que é a opacidade da variante `State=Coming soon` do Figma), o que a marcação faz hoje (sem link e sem elemento focável; o único controle é um botão `disabled aria-disabled="true"`; o `<li>` leva `aria-label` com "coming soon"; o card em si não é `disabled`), a decisão do Renan de 29/11/2026 (o card é tratado como componente de interface inativo, com o texto isento do SC 1.4.3 do WCAG 2.2 pela mesma regra dos controles desabilitados, com a fonte do W3C e a ressalva de que a página trata de componentes de interface inativos e não nomeia cards, então é uma leitura dele e não uma regra da norma), e a consequência (o axe segue marcando o texto do card: Light 3,87 no `.case-card__meta` e 2,89 no `.metric__value` e no `.metric__label`, Dark 4,29 e 3,09, medido de novo em 29/11/2026; se o card ganhar link ou controle habilitado, a isenção deixa de valer). A marcação não foi alterada: o card não é marcado como inativo.
+- `docs/data/components-content.json`, Input, `accessibility.contrastText` (commit `4e33295`): uma linha, no formato das do Button, para o placeholder (`.input::placeholder` e `.textarea::placeholder`, `Text/Default/Tertiary`) sobre o fundo do próprio campo: 6,27 no Light (`#5F5F6E` sobre `#FFFFFF`) e 5,48 no Dark (`#9090A8` sobre `#1A1A2E`), medidos de novo no Chromium em `docs/components/input.html` e `textarea.html`. Nenhuma página gerada mudou: os geradores não leem `contrastText`, então a linha só fica no JSON. O placeholder desabilitado (2,41 e 2,48) não ganhou linha, porque a isenção do disabled já está registrada.
+- `DESIGN.md` e o cabeçalho do `css/tokens.css` em 2.20.9; `css/hope.css` reconstruído.
+
+**Ainda em aberto (não faz parte desta versão)**
+- O texto de ajuda do campo desabilitado (`#in-disabled-help` e `#in-disabled-filled-help` em `docs/components/input.html`), que o axe marca em 3,11 no Light e 3,18 no Dark.
+- Os dois nós do `design-system.html` que o axe marca: `.ds-swatch__note` (1,58) e o texto dos itens do `logo-strip` (3,63).
+- Os 70 avisos `orphaned-tokens`, o aviso `typography.code.note` e o mapa `motion` ignorado.
+- Nada foi testado com leitor de tela, em especial os cards em `ul > li`.
+
 ## v2.20.8 · 29 de novembro de 2026 · Pares do card alinhados ao Figma e avisos de contraste do linter documentados (PATCH)
 
 **Versão escolhida: PATCH (2.20.7 para 2.20.8), em parte por analogia.** Cláusulas da seção 3 do `GOVERNANCE.md` (v1.8), em "PATCH (v1.1.X)", cujo subtítulo é "refinamento": "Ajuste de valor" para o alinhamento dos dois pares do front matter ao Figma, e "Melhoria de documentação sem mudança técnica" e "Adição de exemplo ou regra ao prosa do DESIGN.md" para o bloco novo sobre os avisos do linter. Nenhuma cláusula fala em front matter de componente que o linter lê; tratei o ajuste como "Ajuste de valor" porque troca o token de um par para o que o Figma usa. Nenhum CSS, token, marcação ou página mudou. `GOVERNANCE.md` não foi alterado.
