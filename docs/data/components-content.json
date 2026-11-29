@@ -28,16 +28,16 @@
   ],
   "properties": [
     {"name": "Style", "type": "variant", "options": ["Primary", "Secondary", "Ghost", "Inverse", "Destructive"], "default": "Primary"},
-    {"name": "Size", "type": "variant", "options": ["Medium", "Small"], "default": "Medium", "note": "Small exists only for Ghost in the current Figma set (4 of 28 variants)."},
+    {"name": "Size", "type": "variant", "options": ["Medium", "Small"], "default": "Medium", "note": "Small exists for every style: 5 styles x 4 states x 2 sizes = 40 variants. Medium is 44 high and Small 36 high (Size/control-md and Size/control-sm)."},
     {"name": "State", "type": "variant", "options": ["Default", "Hover", "Focus", "Disabled"], "default": "Default"},
     {"name": "Label", "type": "text", "default": "View case study"},
     {"name": "Show icon L / Icon L", "type": "boolean + instance swap", "default": "true"},
     {"name": "Show icon R / Icon R", "type": "boolean + instance swap", "default": "true"}
   ],
   "layout": {
-    "Medium": {"height": 45, "radius": "Radius/radius-md (12)", "padding": "Spacing/space-3 vertical, Spacing/space-5 horizontal", "gap": "Spacing/space-2", "labelSize": 13},
-    "Small": {"height": 37, "radius": "Radius/radius-pill", "padding": "Spacing/space-2 vertical, Spacing/space-4 horizontal", "gap": "Spacing/space-2", "labelSize": 13},
-    "IconButton": {"size": "44 by 44", "radius": "Radius/radius-pill", "styles": ["Primary", "Ghost"]}
+    "Medium": {"height": 44, "radius": "Radius/radius-sm (8)", "padding": "Spacing/space-none vertical, Spacing/space-5 horizontal", "gap": "Spacing/space-2", "labelSize": 13},
+    "Small": {"height": 36, "radius": "Radius/radius-sm (8)", "padding": "Spacing/space-none vertical, Spacing/space-4 horizontal", "gap": "Spacing/space-2", "labelSize": 13},
+    "IconButton": {"size": "44 by 44 (Medium), 36 by 36 (Small)", "radius": "Radius/radius-pill", "styles": ["Primary", "Secondary", "Ghost", "Destructive"]}
   },
   "stateTokens": {
     "Primary": {"default": {"fill": "Background/Neutral/Default", "text": "Text/Neutral/Default"}, "hover": {"fill": "Background/Neutral/Hover", "text": "Text/Neutral/Default"}, "focus": "Default plus focus ring", "disabled": {"fill": "Background/Disabled/Default", "stroke": "Border/Disabled/Default", "text": "Text/Disabled/Inverse"}},
@@ -63,7 +63,7 @@
       {"case": "Secondary border vs page (needs 3:1)", "light": 6.27, "dark": 3.19},
       {"case": "Focus ring vs page (needs 3:1)", "light": 6.46, "dark": 10.74}
     ],
-    "targetSize": "Medium is 45 high and Icon Button is 44 by 44, which meets 2.5.5 Target Size (Enhanced, AAA). Small is 37 high, which meets 2.5.8 Target Size (Minimum, AA, 24 by 24) but not 2.5.5.",
+    "targetSize": "Medium is 44 high and Icon Button Medium is 44 by 44, which meets 2.5.5 Target Size (Enhanced, AAA). Small is 36 high (Icon Button Small 36 by 36), which meets 2.5.8 Target Size (Minimum, AA, 24 by 24) but not 2.5.5.",
     "focus": "In Figma the ring is a separate layer: no fill, 2px inside stroke bound to Border/Utilities/Focus Ring and Stroke/focus, with a 2px transparent gap (Stroke/focus-gap); square where the component radius is 0. In code it is an outline of 2px (--focus-ring-width) with a 2px offset (--focus-ring-gap) on every style.",
     "naming": "Icon Button has no visible text. In code it needs an accessible name (aria-label), as the Figma description states.",
     "disabled": "Disabled uses the disabled tokens, not opacity."
@@ -72,7 +72,7 @@
   "essential": ["when", "variants", "accessibility"],
   "knownGaps": [
     {"id": "button-wcag-ref", "status": "documented", "text": "The Figma Info panel cites WCAG 2.4.7 and 2.4.12 for the focus ring. 2.4.12 is Focus Not Obscured (Enhanced, AAA). Ring appearance falls under 2.4.7 (AA) and 2.4.13 Focus Appearance (AAA). Source: TetraLogical, What's new in WCAG 2.2."},
-    {"id": "button-small-only-ghost", "status": "measured", "text": "The description says sizes Medium and Small, but Small exists only for Ghost."},
+    {"id": "button-small-all-styles", "status": "documented", "text": "Since 2026-11-29 Small exists for every style (it was Ghost only, 37 high with a pill radius). Both sizes use Radius/radius-sm and a fixed height bound to Size/control-md (44) and Size/control-sm (36). The code renders exactly 44 and 36; the 0.8px of D-23 is gone because the height is fixed instead of coming from the line height."},
     {"id": "button-destructive-primitive", "status": "measured", "text": "Destructive Default and Focus bind the primitive Functional/error, not a semantic Danger token. Hover binds the semantic Background/Danger/Hover."},
     {"id": "button-inverse-surface", "status": "inference", "text": "Inverse in Light is a white fill with no border. On the default white page it is not visible. It is meant for dark surfaces."}
   ],
@@ -297,6 +297,15 @@
       "default": "Empty"
     },
     {
+      "name": "Size",
+      "type": "variant",
+      "options": [
+        "Medium",
+        "Small"
+      ],
+      "default": "Medium"
+    },
+    {
       "name": "State",
       "type": "variant",
       "options": [
@@ -327,6 +336,7 @@
   "layout": {
     "all": {
       "height": 44,
+      "small": "Size=Small is 36 high (Size/control-sm), vertical padding Spacing/space-2; label and helper text unchanged",
       "radius": "Radius/radius-sm",
       "padding": "Spacing/space-3 on every side",
       "gap": "Spacing/space-1 between label, field and helper text",
@@ -343,7 +353,7 @@
     "meaning": "The Error state is not only a color: the helper text carries the message and the control has aria-invalid=\"true\"."
   },
   "example": {
-    "markup": "<div class=\"field\">\n  <label class=\"field__label\" for=\"in-empty\">Name</label>\n  <input class=\"input\" id=\"in-empty\" type=\"text\" placeholder=\"Your name\" aria-describedby=\"in-empty-help\">\n  <p class=\"field__help\" id=\"in-empty-help\">Helper text</p>\n</div>\n<div class=\"field\">\n  <label class=\"field__label\" for=\"in-filled\">Name</label>\n  <input class=\"input\" id=\"in-filled\" type=\"text\" value=\"Renan\" aria-describedby=\"in-filled-help\">\n  <p class=\"field__help\" id=\"in-filled-help\">Helper text</p>\n</div>\n<div class=\"field\">\n  <label class=\"field__label\" for=\"in-icon\">Search</label>\n  <div class=\"field__control\">\n    <input class=\"input\" id=\"in-icon\" type=\"text\" placeholder=\"Search components\" aria-describedby=\"in-icon-help\">\n    <svg class=\"field__icon\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z\"/></svg>\n  </div>\n  <p class=\"field__help\" id=\"in-icon-help\">Helper text</p>\n</div>\n<div class=\"field\">\n  <label class=\"field__label\" for=\"in-error\">Email</label>\n  <input class=\"input\" id=\"in-error\" type=\"text\" value=\"renan@\" aria-describedby=\"in-error-help\" aria-invalid=\"true\">\n  <p class=\"field__help\" id=\"in-error-help\">Enter a complete email address.</p>\n</div>\n<div class=\"field\">\n  <label class=\"field__label\" for=\"in-disabled\">Name</label>\n  <input class=\"input\" id=\"in-disabled\" type=\"text\" placeholder=\"Your name\" aria-describedby=\"in-disabled-help\" disabled>\n  <p class=\"field__help\" id=\"in-disabled-help\">Helper text</p>\n</div>\n<div class=\"field\">\n  <label class=\"field__label\" for=\"in-disabled-filled\">Name</label>\n  <input class=\"input\" id=\"in-disabled-filled\" type=\"text\" value=\"Renan\" aria-describedby=\"in-disabled-filled-help\" disabled>\n  <p class=\"field__help\" id=\"in-disabled-filled-help\">Helper text</p>\n</div>"
+    "markup": "<div class=\"field\">\n  <label class=\"field__label\" for=\"in-empty\">Name</label>\n  <input class=\"input\" id=\"in-empty\" type=\"text\" placeholder=\"Your name\" aria-describedby=\"in-empty-help\">\n  <p class=\"field__help\" id=\"in-empty-help\">Helper text</p>\n</div>\n<div class=\"field\">\n  <label class=\"field__label\" for=\"in-filled\">Name</label>\n  <input class=\"input\" id=\"in-filled\" type=\"text\" value=\"Renan\" aria-describedby=\"in-filled-help\">\n  <p class=\"field__help\" id=\"in-filled-help\">Helper text</p>\n</div>\n<div class=\"field\">\n  <label class=\"field__label\" for=\"in-icon\">Search</label>\n  <div class=\"field__control\">\n    <input class=\"input\" id=\"in-icon\" type=\"text\" placeholder=\"Search components\" aria-describedby=\"in-icon-help\">\n    <svg class=\"field__icon\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z\"/></svg>\n  </div>\n  <p class=\"field__help\" id=\"in-icon-help\">Helper text</p>\n</div>\n<div class=\"field\">\n  <label class=\"field__label\" for=\"in-error\">Email</label>\n  <input class=\"input\" id=\"in-error\" type=\"text\" value=\"renan@\" aria-describedby=\"in-error-help\" aria-invalid=\"true\">\n  <p class=\"field__help\" id=\"in-error-help\">Enter a complete email address.</p>\n</div>\n<div class=\"field\">\n  <label class=\"field__label\" for=\"in-disabled\">Name</label>\n  <input class=\"input\" id=\"in-disabled\" type=\"text\" placeholder=\"Your name\" aria-describedby=\"in-disabled-help\" disabled>\n  <p class=\"field__help\" id=\"in-disabled-help\">Helper text</p>\n</div>\n<div class=\"field\">\n  <label class=\"field__label\" for=\"in-disabled-filled\">Name</label>\n  <input class=\"input\" id=\"in-disabled-filled\" type=\"text\" value=\"Renan\" aria-describedby=\"in-disabled-filled-help\" disabled>\n  <p class=\"field__help\" id=\"in-disabled-filled-help\">Helper text</p>\n</div>\n<div class=\"field\">\n  <label class=\"field__label\" for=\"in-small\">Name</label>\n  <input class=\"input input--sm\" id=\"in-small\" type=\"text\" placeholder=\"Your name\" aria-describedby=\"in-small-help\">\n  <p class=\"field__help\" id=\"in-small-help\">Helper text</p>\n</div>"
   },
   "essential": [
     "when",
@@ -359,12 +369,12 @@
     {
       "id": "field-error-border-1x",
       "status": "inference",
-      "text": "A 1.5px border is drawn as 1px on a 1x screen. The Error box would be 1px shorter, so the field fixes its outer height (min-height) and keeps the text centered: 44.8px in every state."
+      "text": "A 1.5px border is drawn as 1px on a 1x screen. The Error box would be 1px shorter, so the field fixes its outer height (height) and keeps the text centered: 44px in every state (36px for Small)."
     },
     {
       "id": "field-height",
       "status": "measured",
-      "text": "Figma draws the field 44 high; the CSS renders 44.8 (12 + 12 plus one line of 13px at 160%, 20.8). A 0.8px difference, the same as Button (D-23)."
+      "text": "Figma draws the field 44 high (Size/control-md) and 36 high for Size=Small (Size/control-sm); the CSS height is fixed to the same two tokens, so there is no difference. The 0.8px of D-23 came from the line height and is gone."
     },
     {
       "id": "tag-border-contrast",
@@ -490,6 +500,15 @@
       "default": "Empty"
     },
     {
+      "name": "Size",
+      "type": "variant",
+      "options": [
+        "Medium",
+        "Small"
+      ],
+      "default": "Medium"
+    },
+    {
       "name": "State",
       "type": "variant",
       "options": [
@@ -520,6 +539,7 @@
   "layout": {
     "all": {
       "height": 44,
+      "small": "Size=Small is 36 high (Size/control-sm), vertical padding Spacing/space-2; label and helper text unchanged",
       "radius": "Radius/radius-sm",
       "padding": "Spacing/space-3 on every side",
       "gap": "Spacing/space-1 between label, field and helper text",
@@ -534,7 +554,7 @@
     "meaning": "The Error state is not only a color: the helper text carries the message and the control has aria-invalid=\"true\"."
   },
   "example": {
-    "markup": "<div class=\"field\">\n  <label class=\"field__label\" for=\"se-empty\">Country</label>\n  <div class=\"field__control\">\n    <select class=\"select\" id=\"se-empty\" required aria-describedby=\"se-empty-help\"><option value=\"\" selected disabled hidden>Choose</option><option value=\"br\">Brazil</option><option value=\"pt\">Portugal</option><option value=\"us\">United States</option></select>\n    <svg class=\"field__icon\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z\"/></svg>\n  </div>\n  <p class=\"field__help\" id=\"se-empty-help\">Helper text</p>\n</div>\n<div class=\"field\">\n  <label class=\"field__label\" for=\"se-filled\">Country</label>\n  <div class=\"field__control\">\n    <select class=\"select\" id=\"se-filled\" required aria-describedby=\"se-filled-help\"><option value=\"br\" selected>Brazil</option><option value=\"pt\">Portugal</option><option value=\"us\">United States</option></select>\n    <svg class=\"field__icon\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z\"/></svg>\n  </div>\n  <p class=\"field__help\" id=\"se-filled-help\">Helper text</p>\n</div>\n<div class=\"field\">\n  <label class=\"field__label\" for=\"se-error\">Country</label>\n  <div class=\"field__control\">\n    <select class=\"select\" id=\"se-error\" required aria-describedby=\"se-error-help\" aria-invalid=\"true\"><option value=\"\" selected disabled hidden>Choose</option><option value=\"br\">Brazil</option><option value=\"pt\">Portugal</option><option value=\"us\">United States</option></select>\n    <svg class=\"field__icon\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z\"/></svg>\n  </div>\n  <p class=\"field__help\" id=\"se-error-help\">Choose a country.</p>\n</div>\n<div class=\"field\">\n  <label class=\"field__label\" for=\"se-disabled\">Country</label>\n  <div class=\"field__control\">\n    <select class=\"select\" id=\"se-disabled\" required aria-describedby=\"se-disabled-help\" disabled><option value=\"\" selected disabled hidden>Choose</option><option value=\"br\">Brazil</option><option value=\"pt\">Portugal</option><option value=\"us\">United States</option></select>\n    <svg class=\"field__icon\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z\"/></svg>\n  </div>\n  <p class=\"field__help\" id=\"se-disabled-help\">Helper text</p>\n</div>"
+    "markup": "<div class=\"field\">\n  <label class=\"field__label\" for=\"se-empty\">Country</label>\n  <div class=\"field__control\">\n    <select class=\"select\" id=\"se-empty\" required aria-describedby=\"se-empty-help\"><option value=\"\" selected disabled hidden>Choose</option><option value=\"br\">Brazil</option><option value=\"pt\">Portugal</option><option value=\"us\">United States</option></select>\n    <svg class=\"field__icon\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z\"/></svg>\n  </div>\n  <p class=\"field__help\" id=\"se-empty-help\">Helper text</p>\n</div>\n<div class=\"field\">\n  <label class=\"field__label\" for=\"se-filled\">Country</label>\n  <div class=\"field__control\">\n    <select class=\"select\" id=\"se-filled\" required aria-describedby=\"se-filled-help\"><option value=\"br\" selected>Brazil</option><option value=\"pt\">Portugal</option><option value=\"us\">United States</option></select>\n    <svg class=\"field__icon\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z\"/></svg>\n  </div>\n  <p class=\"field__help\" id=\"se-filled-help\">Helper text</p>\n</div>\n<div class=\"field\">\n  <label class=\"field__label\" for=\"se-error\">Country</label>\n  <div class=\"field__control\">\n    <select class=\"select\" id=\"se-error\" required aria-describedby=\"se-error-help\" aria-invalid=\"true\"><option value=\"\" selected disabled hidden>Choose</option><option value=\"br\">Brazil</option><option value=\"pt\">Portugal</option><option value=\"us\">United States</option></select>\n    <svg class=\"field__icon\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z\"/></svg>\n  </div>\n  <p class=\"field__help\" id=\"se-error-help\">Choose a country.</p>\n</div>\n<div class=\"field\">\n  <label class=\"field__label\" for=\"se-disabled\">Country</label>\n  <div class=\"field__control\">\n    <select class=\"select\" id=\"se-disabled\" required aria-describedby=\"se-disabled-help\" disabled><option value=\"\" selected disabled hidden>Choose</option><option value=\"br\">Brazil</option><option value=\"pt\">Portugal</option><option value=\"us\">United States</option></select>\n    <svg class=\"field__icon\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z\"/></svg>\n  </div>\n  <p class=\"field__help\" id=\"se-disabled-help\">Helper text</p>\n</div>\n<div class=\"field\">\n  <label class=\"field__label\" for=\"se-small\">Country</label>\n  <div class=\"field__control\">\n    <select class=\"select select--sm\" id=\"se-small\" required aria-describedby=\"se-small-help\"><option value=\"\" selected disabled hidden>Choose</option><option value=\"br\">Brazil</option><option value=\"pt\">Portugal</option><option value=\"us\">United States</option></select>\n    <svg class=\"field__icon\" viewBox=\"0 0 256 256\" aria-hidden=\"true\"><path d=\"M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z\"/></svg>\n  </div>\n  <p class=\"field__help\" id=\"se-small-help\">Helper text</p>\n</div>"
   },
   "essential": [
     "when",
@@ -1520,26 +1540,29 @@
   "slug": "icon-button",
   "name": "Icon Button",
   "figma": {"pageId": "11:5", "sets": [{"name": "Icon Button", "id": "2016:307"}]},
-  "summary": "A 44 by 44 round button with one 24px icon, in Primary and Ghost, with Default, Hover, Focus and Disabled. It has no visible text, so it needs an accessible name.",
+  "summary": "A round button with one 24px icon, 44 by 44 (Medium) or 36 by 36 (Small), in Primary, Secondary, Ghost and Destructive, with Default, Hover, Focus and Disabled. It has no visible text, so it needs an accessible name.",
   "whenToUse": [
     "A compact action whose icon is well known, such as add or close.",
-    "Primary for the one main action of a group, Ghost for secondary actions."
+    "Primary for the one main action of a group, Ghost and Secondary for secondary actions, Destructive for an action that deletes."
   ],
   "whenNotToUse": [
     "An action that needs a visible label: use Button.",
     "The dismiss of an Alert or Toast: they have their own 16px control."
   ],
   "properties": [
-    {"name": "Style", "type": "variant", "options": ["Primary", "Ghost"], "default": "Primary"},
+    {"name": "Style", "type": "variant", "options": ["Primary", "Secondary", "Ghost", "Destructive"], "default": "Primary"},
+    {"name": "Size", "type": "variant", "options": ["Medium", "Small"], "default": "Medium"},
     {"name": "State", "type": "variant", "options": ["Default", "Hover", "Focus", "Disabled"], "default": "Default"},
     {"name": "Icon", "type": "instance swap", "default": "Plus"}
   ],
   "layout": {
-    "all": {"size": "44 by 44 (WCAG 2.5.5)", "radius": "Radius/radius-pill", "icon": "24 by 24", "focusRing": "52 by 52 (44 plus 2 x (2 ring + 2 gap))"}
+    "all": {"size": "Medium 44 by 44 (Size/control-md, WCAG 2.5.5), Small 36 by 36 (Size/control-sm, above WCAG 2.5.8)", "radius": "Radius/radius-pill", "icon": "24 by 24 in both sizes", "focusRing": "52 by 52 around Medium and 44 by 44 around Small (size plus 2 x (2 ring + 2 gap))"}
   },
   "stateTokens": {
     "Primary": {"default": {"fill": "Background/Neutral/Default"}, "hover": {"fill": "Background/Neutral/Hover"}, "focus": "Default plus focus ring", "disabled": {"fill": "Background/Disabled/Default", "stroke": "Border/Disabled/Default"}},
-    "Ghost": {"default": {"fill": "none"}, "hover": {"fill": "Background/Default/Secondary"}, "focus": "Default plus focus ring", "disabled": {"fill": "none"}}
+    "Secondary": {"default": {"fill": "none", "stroke": "Border/Default/Strong"}, "hover": {"fill": "Background/Neutral/Default"}, "focus": "Default plus focus ring", "disabled": {"fill": "none", "stroke": "Border/Disabled/Default"}},
+    "Ghost": {"default": {"fill": "none"}, "hover": {"fill": "Background/Neutral/Hover"}, "focus": "Default plus focus ring", "disabled": {"fill": "none"}},
+    "Destructive": {"default": {"fill": "Functional/error"}, "hover": {"fill": "Background/Danger/Hover"}, "focus": "Default plus focus ring", "disabled": {"fill": "Background/Disabled/Default", "stroke": "Border/Disabled/Default"}}
   },
   "accessibility": {
     "contrastText": [],
@@ -1548,27 +1571,32 @@
       {"case": "Primary Hover icon on its fill", "light": 10.76, "dark": 15.05},
       {"case": "Primary fill vs page", "light": 19.42, "dark": 17.06},
       {"case": "Ghost icon on the page (needs 3:1)", "light": 10.76, "dark": 8.37},
+      {"case": "Ghost Hover icon on its fill (same pair as Button Ghost Hover)", "light": 10.76, "dark": 15.05},
+      {"case": "Secondary icon on the page (same pair as Button Secondary)", "light": 19.42, "dark": 17.06},
+      {"case": "Secondary Hover icon on its fill", "light": 19.42, "dark": 19.42},
+      {"case": "Destructive icon on its fill (same pair as Button Destructive)", "light": 5.87, "dark": 5.87},
+      {"case": "Destructive Hover icon on its fill", "light": 10.22, "dark": 10.22},
       {"case": "Disabled Primary icon on its fill (exempt, inactive)", "light": 2.41, "dark": 2.48},
       {"case": "Disabled Ghost icon on the page (exempt, inactive)", "light": 3.12, "dark": 3.19},
       {"case": "Focus ring vs page (needs 3:1)", "light": 6.46, "dark": 10.74}
     ],
-    "targetSize": "44 by 44 meets 2.5.5 Target Size (Enhanced, AAA).",
-    "focus": "An outline of 2px (--focus-ring-width) with a 2px offset (--focus-ring-gap) follows the pill, giving the 52 by 52 ring of Figma.",
+    "targetSize": "Medium, 44 by 44, meets 2.5.5 Target Size (Enhanced, AAA). Small, 36 by 36, meets 2.5.8 Target Size (Minimum, AA, 24 by 24) but not 2.5.5.",
+    "focus": "An outline of 2px (--focus-ring-width) with a 2px offset (--focus-ring-gap) follows the pill, giving the 52 by 52 ring of Figma around Medium and 44 by 44 around Small.",
     "naming": "Icon Button has no visible text: every instance needs an accessible name (aria-label), as the Figma description states.",
     "disabled": "Disabled uses the native disabled attribute and the disabled tokens, not opacity. A disabled button leaves the tab order.",
     "note": "A native button: Tab reaches it, Enter and Space activate it. The icon is aria-hidden and the name comes from aria-label.",
     "meaning": "The icon is decorative. The accessible name says what the button does (\"Add item\"), never the name of the icon."
   },
-  "example": {"markup": "<button type=\"button\" class=\"icon-btn icon-btn--primary\" aria-label=\"Add item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--ghost\" aria-label=\"Add item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--primary\" disabled aria-label=\"Add item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--ghost\" disabled aria-label=\"Add item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>"},
+  "example": {"markup": "<button type=\"button\" class=\"icon-btn icon-btn--primary\" aria-label=\"Add item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--ghost\" aria-label=\"Add item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--primary\" disabled aria-label=\"Add item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--ghost\" disabled aria-label=\"Add item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--secondary\" aria-label=\"Add item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--destructive\" aria-label=\"Delete item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--primary icon-btn--sm\" aria-label=\"Add item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--secondary icon-btn--sm\" aria-label=\"Add item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--ghost icon-btn--sm\" aria-label=\"Add item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>\n<button type=\"button\" class=\"icon-btn icon-btn--destructive icon-btn--sm\" aria-label=\"Delete item\">\n  <svg class=\"icon\" viewBox=\"0 0 256 256\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/></svg>\n</button>"},
   "essential": [
     "when",
     "variants",
     "accessibility"
   ],
   "knownGaps": [
-    {"id": "icon-button-class-name", "status": "inference", "text": "The class is .icon-btn with .icon-btn--primary and .icon-btn--ghost, not a .btn modifier. .btn brings a padding, a gap and a full width under 768px that a 44 by 44 circle would have to cancel one by one."},
-    {"id": "icon-button-icon-color", "status": "documented", "text": "In Figma the icon color is the Icon/Color variable with a mode set per variant: Primary Default, Hover and Focus use Neutral (called On Neutral in Core until the library update), Primary Disabled uses Disabled, Ghost Default and Focus use Secondary, Ghost Hover uses Default, Ghost Disabled uses Disabled. The CSS applies exactly these --icon-color-* roles, checked in the browser for every state, including hover on a disabled button."},
-    {"id": "icon-button-disabled-contrast", "status": "measured", "text": "Disabled icons measure 2.41:1 (Primary, Light) and 3.12:1 (Ghost, Light). Inactive components are exempt from 1.4.3 and 1.4.11."},
+    {"id": "icon-button-class-name", "status": "inference", "text": "The class is .icon-btn with .icon-btn--primary, --secondary, --ghost or --destructive and the size modifier .icon-btn--sm, not a .btn modifier. .btn brings a padding, a gap and a full width under 768px that a round button would have to cancel one by one."},
+    {"id": "icon-button-icon-color", "status": "documented", "text": "In Figma the icon color is the Icon/Color variable with a mode set per variant: Primary Default, Hover and Focus use Neutral (called On Neutral in Core until the library update), Primary Disabled uses Disabled, Ghost Default and Focus use Secondary, Ghost Hover uses Neutral (since 2026-11-29, like Button Ghost Hover: the Neutral/Hover fill with a white icon), Ghost Disabled uses Disabled; Secondary uses Default and Neutral on hover, Destructive uses the Danger inverse text color. The CSS applies exactly these --icon-color-* roles, checked in the browser for every state, including hover on a disabled button."},
+    {"id": "icon-button-disabled-contrast", "status": "measured", "text": "Disabled icons measure 2.41:1 (Primary, Light) and 3.12:1 (Ghost and Secondary, Light). Inactive components are exempt from 1.4.3 and 1.4.11."},
     {"id": "icon-button-forced-colors", "status": "documented", "text": "Under forced colors the button gets a 1px ButtonText border (GrayText when disabled) so the Ghost button stays visible."}
   ],
   "unverified": [],
@@ -2534,7 +2562,7 @@
     },
     "footer": {
       "layout": "a column, gap Spacing/space-3",
-      "buttons": "Primary on top and Secondary below, Button Medium (45 high) at full width, required"
+      "buttons": "Primary on top and Secondary below, Button Medium (44 high) at full width, required"
     }
   },
   "stateTokens": {
@@ -2660,7 +2688,7 @@
         "dark": 1.16
       }
     ],
-    "targetSize": "The footer buttons are 45 high and full width (the Button Medium), above WCAG 2.5.8.",
+    "targetSize": "The footer buttons are 44 high and full width (the Button Medium), above WCAG 2.5.8.",
     "focus": "The focus moves into the sheet on open and is trapped there. The buttons take the shared ring (2px, offset 2px).",
     "note": "role=\"dialog\" with aria-modal=\"true\", aria-labelledby on the title and aria-describedby on the body. Tab cycles inside the sheet, Escape closes it, and the focus returns to the trigger. The page behind is inert and its scroll is locked. A click on the scrim does not close the sheet. With viewport-fit=cover on the page the bottom padding adds the safe-area inset so the buttons clear the home indicator; no page of this site sets it today, so the inset is 0 here. The swipe down is a pointer gesture and has no keyboard or screen-reader equivalent beyond the Cancel button and Escape, which is why it is never the only way out.",
     "meaning": "A Bottom Sheet interrupts the person on purpose, so it has to be answered: the Cancel button and Escape are the ways out, and the swipe down is only a reinforcement, so the grabber is decorative and nothing depends on a gesture. The destructive action is carried by the destructive Button and its label, not by color alone."

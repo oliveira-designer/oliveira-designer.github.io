@@ -6,8 +6,8 @@
   },
   "components": {
     "Button": {
-      "figmaVariants": 24,
-      "implemented": 24,
+      "figmaVariants": 40,
+      "implemented": 40,
       "base": ".btn",
       "stateMechanisms": {
         "hover": "Pseudo-class :hover on each style class (.btn--primary:hover, .btn--secondary:hover, .btn--ghost:hover, .btn--inverse:hover, .btn--destructive:hover, .btn--ghost-sm:hover).",
@@ -48,6 +48,38 @@
           "mechanism": "disabled attribute or aria-disabled=\"true\" (rule shared by all styles)"
         },
         {
+          "style": "Primary",
+          "size": "Small",
+          "state": "Default",
+          "selector": ".btn.btn--primary.btn--sm",
+          "rule": ".btn--sm",
+          "mechanism": "size modifier .btn--sm (the style class gives the paints)"
+        },
+        {
+          "style": "Primary",
+          "size": "Small",
+          "state": "Hover",
+          "selector": ".btn.btn--primary.btn--sm",
+          "rule": ".btn--primary:hover",
+          "mechanism": ":hover pseudo-class"
+        },
+        {
+          "style": "Primary",
+          "size": "Small",
+          "state": "Focus",
+          "selector": ".btn.btn--primary.btn--sm",
+          "rule": ".btn:focus-visible",
+          "mechanism": ":focus-visible pseudo-class (rule shared by all styles)"
+        },
+        {
+          "style": "Primary",
+          "size": "Small",
+          "state": "Disabled",
+          "selector": ".btn.btn--primary.btn--sm",
+          "rule": ".btn.btn:disabled",
+          "mechanism": "disabled attribute or aria-disabled=\"true\" (rule shared by all styles)"
+        },
+        {
           "style": "Secondary",
           "size": "Medium",
           "state": "Default",
@@ -76,6 +108,38 @@
           "size": "Medium",
           "state": "Disabled",
           "selector": ".btn.btn--secondary",
+          "rule": ".btn--secondary.btn:disabled",
+          "mechanism": "disabled attribute or aria-disabled=\"true\" (rule for this style)"
+        },
+        {
+          "style": "Secondary",
+          "size": "Small",
+          "state": "Default",
+          "selector": ".btn.btn--secondary.btn--sm",
+          "rule": ".btn--sm",
+          "mechanism": "size modifier .btn--sm (the style class gives the paints)"
+        },
+        {
+          "style": "Secondary",
+          "size": "Small",
+          "state": "Hover",
+          "selector": ".btn.btn--secondary.btn--sm",
+          "rule": ".btn--secondary:hover",
+          "mechanism": ":hover pseudo-class"
+        },
+        {
+          "style": "Secondary",
+          "size": "Small",
+          "state": "Focus",
+          "selector": ".btn.btn--secondary.btn--sm",
+          "rule": ".btn:focus-visible",
+          "mechanism": ":focus-visible pseudo-class (rule shared by all styles)"
+        },
+        {
+          "style": "Secondary",
+          "size": "Small",
+          "state": "Disabled",
+          "selector": ".btn.btn--secondary.btn--sm",
           "rule": ".btn--secondary.btn:disabled",
           "mechanism": "disabled attribute or aria-disabled=\"true\" (rule for this style)"
         },
@@ -176,6 +240,38 @@
           "mechanism": "disabled attribute or aria-disabled=\"true\" (rule shared by all styles)"
         },
         {
+          "style": "Inverse",
+          "size": "Small",
+          "state": "Default",
+          "selector": ".btn.btn--inverse.btn--sm",
+          "rule": ".btn--sm",
+          "mechanism": "size modifier .btn--sm (the style class gives the paints)"
+        },
+        {
+          "style": "Inverse",
+          "size": "Small",
+          "state": "Hover",
+          "selector": ".btn.btn--inverse.btn--sm",
+          "rule": ".btn--inverse:hover",
+          "mechanism": ":hover pseudo-class"
+        },
+        {
+          "style": "Inverse",
+          "size": "Small",
+          "state": "Focus",
+          "selector": ".btn.btn--inverse.btn--sm",
+          "rule": ".btn:focus-visible",
+          "mechanism": ":focus-visible pseudo-class (rule shared by all styles)"
+        },
+        {
+          "style": "Inverse",
+          "size": "Small",
+          "state": "Disabled",
+          "selector": ".btn.btn--inverse.btn--sm",
+          "rule": ".btn.btn:disabled",
+          "mechanism": "disabled attribute or aria-disabled=\"true\" (rule shared by all styles)"
+        },
+        {
           "style": "Destructive",
           "size": "Medium",
           "state": "Default",
@@ -206,12 +302,44 @@
           "selector": ".btn.btn--destructive",
           "rule": ".btn.btn:disabled",
           "mechanism": "disabled attribute or aria-disabled=\"true\" (rule shared by all styles)"
+        },
+        {
+          "style": "Destructive",
+          "size": "Small",
+          "state": "Default",
+          "selector": ".btn.btn--destructive.btn--sm",
+          "rule": ".btn--sm",
+          "mechanism": "size modifier .btn--sm (the style class gives the paints)"
+        },
+        {
+          "style": "Destructive",
+          "size": "Small",
+          "state": "Hover",
+          "selector": ".btn.btn--destructive.btn--sm",
+          "rule": ".btn--destructive:hover",
+          "mechanism": ":hover pseudo-class"
+        },
+        {
+          "style": "Destructive",
+          "size": "Small",
+          "state": "Focus",
+          "selector": ".btn.btn--destructive.btn--sm",
+          "rule": ".btn:focus-visible",
+          "mechanism": ":focus-visible pseudo-class (rule shared by all styles)"
+        },
+        {
+          "style": "Destructive",
+          "size": "Small",
+          "state": "Disabled",
+          "selector": ".btn.btn--destructive.btn--sm",
+          "rule": ".btn.btn:disabled",
+          "mechanism": "disabled attribute or aria-disabled=\"true\" (rule shared by all styles)"
         }
       ]
     },
     "IconButton": {
-      "figmaVariants": 8,
-      "implemented": 8,
+      "figmaVariants": 32,
+      "implemented": 32,
       "base": ".icon-btn",
       "stateMechanisms": {
         "hover": "pseudo-class :hover",
@@ -221,6 +349,7 @@
       "variants": [
         {
           "style": "Primary",
+          "size": "Medium",
           "state": "Default",
           "selector": ".icon-btn.icon-btn--primary",
           "rule": ".icon-btn--primary",
@@ -228,6 +357,7 @@
         },
         {
           "style": "Primary",
+          "size": "Medium",
           "state": "Hover",
           "selector": ".icon-btn.icon-btn--primary",
           "rule": ".icon-btn--primary:hover",
@@ -235,6 +365,7 @@
         },
         {
           "style": "Primary",
+          "size": "Medium",
           "state": "Focus",
           "selector": ".icon-btn.icon-btn--primary",
           "rule": ".icon-btn:focus-visible",
@@ -242,13 +373,111 @@
         },
         {
           "style": "Primary",
+          "size": "Medium",
           "state": "Disabled",
           "selector": ".icon-btn.icon-btn--primary",
           "rule": ".icon-btn--primary:disabled",
           "mechanism": "disabled attribute, no opacity"
         },
         {
+          "style": "Primary",
+          "size": "Small",
+          "state": "Default",
+          "selector": ".icon-btn.icon-btn--primary.icon-btn--sm",
+          "rule": ".icon-btn--sm",
+          "mechanism": "size modifier .icon-btn--sm"
+        },
+        {
+          "style": "Primary",
+          "size": "Small",
+          "state": "Hover",
+          "selector": ".icon-btn.icon-btn--primary.icon-btn--sm",
+          "rule": ".icon-btn--primary:hover",
+          "mechanism": "pseudo-class :hover"
+        },
+        {
+          "style": "Primary",
+          "size": "Small",
+          "state": "Focus",
+          "selector": ".icon-btn.icon-btn--primary.icon-btn--sm",
+          "rule": ".icon-btn:focus-visible",
+          "mechanism": "pseudo-class :focus-visible, outline 2px with 2px offset"
+        },
+        {
+          "style": "Primary",
+          "size": "Small",
+          "state": "Disabled",
+          "selector": ".icon-btn.icon-btn--primary.icon-btn--sm",
+          "rule": ".icon-btn--primary:disabled",
+          "mechanism": "disabled attribute, no opacity"
+        },
+        {
+          "style": "Secondary",
+          "size": "Medium",
+          "state": "Default",
+          "selector": ".icon-btn.icon-btn--secondary",
+          "rule": ".icon-btn--secondary",
+          "mechanism": "base modifier"
+        },
+        {
+          "style": "Secondary",
+          "size": "Medium",
+          "state": "Hover",
+          "selector": ".icon-btn.icon-btn--secondary",
+          "rule": ".icon-btn--secondary:hover",
+          "mechanism": "pseudo-class :hover"
+        },
+        {
+          "style": "Secondary",
+          "size": "Medium",
+          "state": "Focus",
+          "selector": ".icon-btn.icon-btn--secondary",
+          "rule": ".icon-btn:focus-visible",
+          "mechanism": "pseudo-class :focus-visible, outline 2px with 2px offset"
+        },
+        {
+          "style": "Secondary",
+          "size": "Medium",
+          "state": "Disabled",
+          "selector": ".icon-btn.icon-btn--secondary",
+          "rule": ".icon-btn--secondary:disabled",
+          "mechanism": "disabled attribute, no opacity"
+        },
+        {
+          "style": "Secondary",
+          "size": "Small",
+          "state": "Default",
+          "selector": ".icon-btn.icon-btn--secondary.icon-btn--sm",
+          "rule": ".icon-btn--sm",
+          "mechanism": "size modifier .icon-btn--sm"
+        },
+        {
+          "style": "Secondary",
+          "size": "Small",
+          "state": "Hover",
+          "selector": ".icon-btn.icon-btn--secondary.icon-btn--sm",
+          "rule": ".icon-btn--secondary:hover",
+          "mechanism": "pseudo-class :hover"
+        },
+        {
+          "style": "Secondary",
+          "size": "Small",
+          "state": "Focus",
+          "selector": ".icon-btn.icon-btn--secondary.icon-btn--sm",
+          "rule": ".icon-btn:focus-visible",
+          "mechanism": "pseudo-class :focus-visible, outline 2px with 2px offset"
+        },
+        {
+          "style": "Secondary",
+          "size": "Small",
+          "state": "Disabled",
+          "selector": ".icon-btn.icon-btn--secondary.icon-btn--sm",
+          "rule": ".icon-btn--secondary:disabled",
+          "mechanism": "disabled attribute, no opacity"
+        },
+        {
           "style": "Ghost",
+          "size": "Medium",
           "state": "Default",
           "selector": ".icon-btn.icon-btn--ghost",
           "rule": ".icon-btn--ghost",
@@ -256,6 +485,7 @@
         },
         {
           "style": "Ghost",
+          "size": "Medium",
           "state": "Hover",
           "selector": ".icon-btn.icon-btn--ghost",
           "rule": ".icon-btn--ghost:hover",
@@ -263,6 +493,7 @@
         },
         {
           "style": "Ghost",
+          "size": "Medium",
           "state": "Focus",
           "selector": ".icon-btn.icon-btn--ghost",
           "rule": ".icon-btn:focus-visible",
@@ -270,9 +501,106 @@
         },
         {
           "style": "Ghost",
+          "size": "Medium",
           "state": "Disabled",
           "selector": ".icon-btn.icon-btn--ghost",
           "rule": ".icon-btn--ghost:disabled",
+          "mechanism": "disabled attribute, no opacity"
+        },
+        {
+          "style": "Ghost",
+          "size": "Small",
+          "state": "Default",
+          "selector": ".icon-btn.icon-btn--ghost.icon-btn--sm",
+          "rule": ".icon-btn--sm",
+          "mechanism": "size modifier .icon-btn--sm"
+        },
+        {
+          "style": "Ghost",
+          "size": "Small",
+          "state": "Hover",
+          "selector": ".icon-btn.icon-btn--ghost.icon-btn--sm",
+          "rule": ".icon-btn--ghost:hover",
+          "mechanism": "pseudo-class :hover"
+        },
+        {
+          "style": "Ghost",
+          "size": "Small",
+          "state": "Focus",
+          "selector": ".icon-btn.icon-btn--ghost.icon-btn--sm",
+          "rule": ".icon-btn:focus-visible",
+          "mechanism": "pseudo-class :focus-visible, outline 2px with 2px offset"
+        },
+        {
+          "style": "Ghost",
+          "size": "Small",
+          "state": "Disabled",
+          "selector": ".icon-btn.icon-btn--ghost.icon-btn--sm",
+          "rule": ".icon-btn--ghost:disabled",
+          "mechanism": "disabled attribute, no opacity"
+        },
+        {
+          "style": "Destructive",
+          "size": "Medium",
+          "state": "Default",
+          "selector": ".icon-btn.icon-btn--destructive",
+          "rule": ".icon-btn--destructive",
+          "mechanism": "base modifier"
+        },
+        {
+          "style": "Destructive",
+          "size": "Medium",
+          "state": "Hover",
+          "selector": ".icon-btn.icon-btn--destructive",
+          "rule": ".icon-btn--destructive:hover",
+          "mechanism": "pseudo-class :hover"
+        },
+        {
+          "style": "Destructive",
+          "size": "Medium",
+          "state": "Focus",
+          "selector": ".icon-btn.icon-btn--destructive",
+          "rule": ".icon-btn:focus-visible",
+          "mechanism": "pseudo-class :focus-visible, outline 2px with 2px offset"
+        },
+        {
+          "style": "Destructive",
+          "size": "Medium",
+          "state": "Disabled",
+          "selector": ".icon-btn.icon-btn--destructive",
+          "rule": ".icon-btn--destructive:disabled",
+          "mechanism": "disabled attribute, no opacity"
+        },
+        {
+          "style": "Destructive",
+          "size": "Small",
+          "state": "Default",
+          "selector": ".icon-btn.icon-btn--destructive.icon-btn--sm",
+          "rule": ".icon-btn--sm",
+          "mechanism": "size modifier .icon-btn--sm"
+        },
+        {
+          "style": "Destructive",
+          "size": "Small",
+          "state": "Hover",
+          "selector": ".icon-btn.icon-btn--destructive.icon-btn--sm",
+          "rule": ".icon-btn--destructive:hover",
+          "mechanism": "pseudo-class :hover"
+        },
+        {
+          "style": "Destructive",
+          "size": "Small",
+          "state": "Focus",
+          "selector": ".icon-btn.icon-btn--destructive.icon-btn--sm",
+          "rule": ".icon-btn:focus-visible",
+          "mechanism": "pseudo-class :focus-visible, outline 2px with 2px offset"
+        },
+        {
+          "style": "Destructive",
+          "size": "Small",
+          "state": "Disabled",
+          "selector": ".icon-btn.icon-btn--destructive.icon-btn--sm",
+          "rule": ".icon-btn--destructive:disabled",
           "mechanism": "disabled attribute, no opacity"
         }
       ],
@@ -536,8 +864,8 @@
       ]
     },
     "Input": {
-      "figmaVariants": 10,
-      "implemented": 10,
+      "figmaVariants": 20,
+      "implemented": 20,
       "base": ".input",
       "stateMechanisms": {
         "hover": "see each variant",
@@ -547,6 +875,7 @@
       "variants": [
         {
           "value": "Empty",
+          "size": "Medium",
           "state": "Default",
           "selector": ".input",
           "rule": ".input::placeholder",
@@ -554,6 +883,7 @@
         },
         {
           "value": "Empty",
+          "size": "Medium",
           "state": "Hover",
           "selector": ".input",
           "rule": ".input:hover",
@@ -561,6 +891,7 @@
         },
         {
           "value": "Empty",
+          "size": "Medium",
           "state": "Focus",
           "selector": ".input",
           "rule": ".input:focus-visible",
@@ -568,6 +899,7 @@
         },
         {
           "value": "Empty",
+          "size": "Medium",
           "state": "Error",
           "selector": ".input",
           "rule": ".input[aria-invalid=\"true\"]",
@@ -575,6 +907,7 @@
         },
         {
           "value": "Empty",
+          "size": "Medium",
           "state": "Disabled",
           "selector": ".input",
           "rule": ".input:disabled::placeholder",
@@ -582,6 +915,7 @@
         },
         {
           "value": "Filled",
+          "size": "Medium",
           "state": "Default",
           "selector": ".input",
           "rule": ".input",
@@ -589,6 +923,7 @@
         },
         {
           "value": "Filled",
+          "size": "Medium",
           "state": "Hover",
           "selector": ".input",
           "rule": ".input:hover",
@@ -596,6 +931,7 @@
         },
         {
           "value": "Filled",
+          "size": "Medium",
           "state": "Focus",
           "selector": ".input",
           "rule": ".input:focus-visible",
@@ -603,6 +939,7 @@
         },
         {
           "value": "Filled",
+          "size": "Medium",
           "state": "Error",
           "selector": ".input",
           "rule": ".input[aria-invalid=\"true\"]",
@@ -610,8 +947,89 @@
         },
         {
           "value": "Filled",
+          "size": "Medium",
           "state": "Disabled",
           "selector": ".input",
+          "rule": ".input:disabled",
+          "mechanism": "disabled attribute, no opacity"
+        },
+        {
+          "value": "Empty",
+          "size": "Small",
+          "state": "Default",
+          "selector": ".input.input--sm",
+          "rule": ".input::placeholder",
+          "mechanism": "placeholder or empty option, base box"
+        },
+        {
+          "value": "Empty",
+          "size": "Small",
+          "state": "Hover",
+          "selector": ".input.input--sm",
+          "rule": ".input:hover",
+          "mechanism": "pseudo-class :hover, border Border/Default/Strong"
+        },
+        {
+          "value": "Empty",
+          "size": "Small",
+          "state": "Focus",
+          "selector": ".input.input--sm",
+          "rule": ".input:focus-visible",
+          "mechanism": "pseudo-class :focus-visible, 2px outline with 2px offset"
+        },
+        {
+          "value": "Empty",
+          "size": "Small",
+          "state": "Error",
+          "selector": ".input.input--sm",
+          "rule": ".input[aria-invalid=\"true\"]",
+          "mechanism": "aria-invalid=\"true\", Danger border at 1.5px; the value text does not change"
+        },
+        {
+          "value": "Empty",
+          "size": "Small",
+          "state": "Disabled",
+          "selector": ".input.input--sm",
+          "rule": ".input:disabled::placeholder",
+          "mechanism": "disabled attribute, no opacity"
+        },
+        {
+          "value": "Filled",
+          "size": "Small",
+          "state": "Default",
+          "selector": ".input.input--sm",
+          "rule": ".input",
+          "mechanism": "base box, the control own color"
+        },
+        {
+          "value": "Filled",
+          "size": "Small",
+          "state": "Hover",
+          "selector": ".input.input--sm",
+          "rule": ".input:hover",
+          "mechanism": "pseudo-class :hover, border Border/Default/Strong"
+        },
+        {
+          "value": "Filled",
+          "size": "Small",
+          "state": "Focus",
+          "selector": ".input.input--sm",
+          "rule": ".input:focus-visible",
+          "mechanism": "pseudo-class :focus-visible, 2px outline with 2px offset"
+        },
+        {
+          "value": "Filled",
+          "size": "Small",
+          "state": "Error",
+          "selector": ".input.input--sm",
+          "rule": ".input[aria-invalid=\"true\"]",
+          "mechanism": "aria-invalid=\"true\", Danger border at 1.5px; the value text does not change"
+        },
+        {
+          "value": "Filled",
+          "size": "Small",
+          "state": "Disabled",
+          "selector": ".input.input--sm",
           "rule": ".input:disabled",
           "mechanism": "disabled attribute, no opacity"
         }
@@ -702,8 +1120,8 @@
       "renderOnPage": "textarea"
     },
     "Select": {
-      "figmaVariants": 10,
-      "implemented": 10,
+      "figmaVariants": 20,
+      "implemented": 20,
       "base": ".select",
       "stateMechanisms": {
         "hover": "see each variant",
@@ -713,6 +1131,7 @@
       "variants": [
         {
           "value": "Empty",
+          "size": "Medium",
           "state": "Default",
           "selector": ".select",
           "rule": ".select:invalid",
@@ -720,6 +1139,7 @@
         },
         {
           "value": "Empty",
+          "size": "Medium",
           "state": "Hover",
           "selector": ".select",
           "rule": ".select:hover",
@@ -727,6 +1147,7 @@
         },
         {
           "value": "Empty",
+          "size": "Medium",
           "state": "Focus",
           "selector": ".select",
           "rule": ".select:focus-visible",
@@ -734,6 +1155,7 @@
         },
         {
           "value": "Empty",
+          "size": "Medium",
           "state": "Error",
           "selector": ".select",
           "rule": ".select[aria-invalid=\"true\"]",
@@ -741,6 +1163,7 @@
         },
         {
           "value": "Empty",
+          "size": "Medium",
           "state": "Disabled",
           "selector": ".select",
           "rule": ".select:disabled:invalid",
@@ -748,6 +1171,7 @@
         },
         {
           "value": "Filled",
+          "size": "Medium",
           "state": "Default",
           "selector": ".select",
           "rule": ".select",
@@ -755,6 +1179,7 @@
         },
         {
           "value": "Filled",
+          "size": "Medium",
           "state": "Hover",
           "selector": ".select",
           "rule": ".select:hover",
@@ -762,6 +1187,7 @@
         },
         {
           "value": "Filled",
+          "size": "Medium",
           "state": "Focus",
           "selector": ".select",
           "rule": ".select:focus-visible",
@@ -769,6 +1195,7 @@
         },
         {
           "value": "Filled",
+          "size": "Medium",
           "state": "Error",
           "selector": ".select",
           "rule": ".select[aria-invalid=\"true\"]",
@@ -776,8 +1203,89 @@
         },
         {
           "value": "Filled",
+          "size": "Medium",
           "state": "Disabled",
           "selector": ".select",
+          "rule": ".select:disabled",
+          "mechanism": "disabled attribute, no opacity"
+        },
+        {
+          "value": "Empty",
+          "size": "Small",
+          "state": "Default",
+          "selector": ".select.select--sm",
+          "rule": ".select:invalid",
+          "mechanism": "placeholder or empty option, base box"
+        },
+        {
+          "value": "Empty",
+          "size": "Small",
+          "state": "Hover",
+          "selector": ".select.select--sm",
+          "rule": ".select:hover",
+          "mechanism": "pseudo-class :hover, border Border/Default/Strong"
+        },
+        {
+          "value": "Empty",
+          "size": "Small",
+          "state": "Focus",
+          "selector": ".select.select--sm",
+          "rule": ".select:focus-visible",
+          "mechanism": "pseudo-class :focus-visible, 2px outline with 2px offset"
+        },
+        {
+          "value": "Empty",
+          "size": "Small",
+          "state": "Error",
+          "selector": ".select.select--sm",
+          "rule": ".select[aria-invalid=\"true\"]",
+          "mechanism": "aria-invalid=\"true\", Danger border at 1.5px; the value text does not change"
+        },
+        {
+          "value": "Empty",
+          "size": "Small",
+          "state": "Disabled",
+          "selector": ".select.select--sm",
+          "rule": ".select:disabled:invalid",
+          "mechanism": "disabled attribute, no opacity"
+        },
+        {
+          "value": "Filled",
+          "size": "Small",
+          "state": "Default",
+          "selector": ".select.select--sm",
+          "rule": ".select",
+          "mechanism": "base box, the control own color"
+        },
+        {
+          "value": "Filled",
+          "size": "Small",
+          "state": "Hover",
+          "selector": ".select.select--sm",
+          "rule": ".select:hover",
+          "mechanism": "pseudo-class :hover, border Border/Default/Strong"
+        },
+        {
+          "value": "Filled",
+          "size": "Small",
+          "state": "Focus",
+          "selector": ".select.select--sm",
+          "rule": ".select:focus-visible",
+          "mechanism": "pseudo-class :focus-visible, 2px outline with 2px offset"
+        },
+        {
+          "value": "Filled",
+          "size": "Small",
+          "state": "Error",
+          "selector": ".select.select--sm",
+          "rule": ".select[aria-invalid=\"true\"]",
+          "mechanism": "aria-invalid=\"true\", Danger border at 1.5px; the value text does not change"
+        },
+        {
+          "value": "Filled",
+          "size": "Small",
+          "state": "Disabled",
+          "selector": ".select.select--sm",
           "rule": ".select:disabled",
           "mechanism": "disabled attribute, no opacity"
         }

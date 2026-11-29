@@ -132,7 +132,7 @@
         <div class="docs-ds-content">
           <header class="docs-ds-head">
             <h1 class="text-h1">Icon Button</h1>
-            <p class="docs-ds-desc">A 44 by 44 round button with one 24px icon, in Primary and Ghost, with Default, Hover, Focus and Disabled. It has no visible text, so it needs an accessible name.</p>
+            <p class="docs-ds-desc">A round button with one 24px icon, 44 by 44 (Medium) or 36 by 36 (Small), in Primary, Secondary, Ghost and Destructive, with Default, Hover, Focus and Disabled. It has no visible text, so it needs an accessible name.</p>
           </header>
 
           <section class="docs-ds-section" id="example" aria-labelledby="example-title">
@@ -150,6 +150,24 @@
                   </button>
                   <button type="button" class="icon-btn icon-btn--ghost" disabled aria-label="Add item">
                     <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg>
+                  </button>
+                  <button type="button" class="icon-btn icon-btn--secondary" aria-label="Add item">
+                    <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg>
+                  </button>
+                  <button type="button" class="icon-btn icon-btn--destructive" aria-label="Delete item">
+                    <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg>
+                  </button>
+                  <button type="button" class="icon-btn icon-btn--primary icon-btn--sm" aria-label="Add item">
+                    <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg>
+                  </button>
+                  <button type="button" class="icon-btn icon-btn--secondary icon-btn--sm" aria-label="Add item">
+                    <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg>
+                  </button>
+                  <button type="button" class="icon-btn icon-btn--ghost icon-btn--sm" aria-label="Add item">
+                    <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg>
+                  </button>
+                  <button type="button" class="icon-btn icon-btn--destructive icon-btn--sm" aria-label="Delete item">
+                    <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg>
                   </button><!-- demo:end -->
               </div>
             </div>
@@ -166,13 +184,31 @@
 &lt;/button&gt;
 &lt;button type=&quot;button&quot; class=&quot;icon-btn icon-btn--ghost&quot; disabled aria-label=&quot;Add item&quot;&gt;
   &lt;svg class=&quot;icon&quot; viewBox=&quot;0 0 256 256&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z&quot;/&gt;&lt;/svg&gt;
+&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;icon-btn icon-btn--secondary&quot; aria-label=&quot;Add item&quot;&gt;
+  &lt;svg class=&quot;icon&quot; viewBox=&quot;0 0 256 256&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z&quot;/&gt;&lt;/svg&gt;
+&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;icon-btn icon-btn--destructive&quot; aria-label=&quot;Delete item&quot;&gt;
+  &lt;svg class=&quot;icon&quot; viewBox=&quot;0 0 256 256&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z&quot;/&gt;&lt;/svg&gt;
+&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;icon-btn icon-btn--primary icon-btn--sm&quot; aria-label=&quot;Add item&quot;&gt;
+  &lt;svg class=&quot;icon&quot; viewBox=&quot;0 0 256 256&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z&quot;/&gt;&lt;/svg&gt;
+&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;icon-btn icon-btn--secondary icon-btn--sm&quot; aria-label=&quot;Add item&quot;&gt;
+  &lt;svg class=&quot;icon&quot; viewBox=&quot;0 0 256 256&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z&quot;/&gt;&lt;/svg&gt;
+&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;icon-btn icon-btn--ghost icon-btn--sm&quot; aria-label=&quot;Add item&quot;&gt;
+  &lt;svg class=&quot;icon&quot; viewBox=&quot;0 0 256 256&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z&quot;/&gt;&lt;/svg&gt;
+&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;icon-btn icon-btn--destructive icon-btn--sm&quot; aria-label=&quot;Delete item&quot;&gt;
+  &lt;svg class=&quot;icon&quot; viewBox=&quot;0 0 256 256&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z&quot;/&gt;&lt;/svg&gt;
 &lt;/button&gt;</pre>
             </details>
           </section>
 
           <section class="docs-ds-section" id="when" aria-labelledby="when-title">
             <h2 class="text-body-xs-semibold text-tertiary" id="when-title">When to use</h2>
-            <ul class="docs-ds-list"><li>A compact action whose icon is well known, such as add or close.</li><li>Primary for the one main action of a group, Ghost for secondary actions.</li></ul>
+            <ul class="docs-ds-list"><li>A compact action whose icon is well known, such as add or close.</li><li>Primary for the one main action of a group, Ghost and Secondary for secondary actions, Destructive for an action that deletes.</li></ul>
           </section>
 
           <section class="docs-ds-section" id="variants" aria-labelledby="variants-title">
@@ -189,14 +225,44 @@
     </thead>
     <tbody>
       <tr>
-        <th scope="row" class="data-table__row-header">Primary</th>
+        <th scope="row" class="data-table__row-header">Primary, Medium</th>
         <td class="data-table__cell"><code>.icon-btn.icon-btn--primary</code></td>
         <td class="data-table__cell"><code>--icon-color-neutral</code> <code>--color-bg-neutral-default</code></td>
       </tr>
       <tr>
-        <th scope="row" class="data-table__row-header">Ghost</th>
+        <th scope="row" class="data-table__row-header">Primary, Small</th>
+        <td class="data-table__cell"><code>.icon-btn.icon-btn--primary.icon-btn--sm</code></td>
+        <td class="data-table__cell"><code>--size-control-sm</code></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header">Secondary, Medium</th>
+        <td class="data-table__cell"><code>.icon-btn.icon-btn--secondary</code></td>
+        <td class="data-table__cell"><code>--icon-color-default</code> <code>--border-width-normal</code> <code>--color-border-strong</code></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header">Secondary, Small</th>
+        <td class="data-table__cell"><code>.icon-btn.icon-btn--secondary.icon-btn--sm</code></td>
+        <td class="data-table__cell"><code>--size-control-sm</code></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header">Ghost, Medium</th>
         <td class="data-table__cell"><code>.icon-btn.icon-btn--ghost</code></td>
         <td class="data-table__cell"><code>--icon-color-secondary</code></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header">Ghost, Small</th>
+        <td class="data-table__cell"><code>.icon-btn.icon-btn--ghost.icon-btn--sm</code></td>
+        <td class="data-table__cell"><code>--size-control-sm</code></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header">Destructive, Medium</th>
+        <td class="data-table__cell"><code>.icon-btn.icon-btn--destructive</code></td>
+        <td class="data-table__cell"><code>--color-text-danger-inverse</code> <code>--color-error</code></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header">Destructive, Small</th>
+        <td class="data-table__cell"><code>.icon-btn.icon-btn--destructive.icon-btn--sm</code></td>
+        <td class="data-table__cell"><code>--size-control-sm</code></td>
       </tr>
     </tbody>
   </table>

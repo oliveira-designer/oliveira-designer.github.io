@@ -170,6 +170,14 @@
                       <svg class="field__icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
                     </div>
                     <p class="field__help" id="se-disabled-help">Helper text</p>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="se-small">Country</label>
+                    <div class="field__control">
+                      <select class="select select--sm" id="se-small" required aria-describedby="se-small-help"><option value="" selected disabled hidden>Choose</option><option value="br">Brazil</option><option value="pt">Portugal</option><option value="us">United States</option></select>
+                      <svg class="field__icon" viewBox="0 0 256 256" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg>
+                    </div>
+                    <p class="field__help" id="se-small-help">Helper text</p>
                   </div><!-- demo:end -->
               </div>
             </div>
@@ -206,6 +214,14 @@
     &lt;svg class=&quot;field__icon&quot; viewBox=&quot;0 0 256 256&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z&quot;/&gt;&lt;/svg&gt;
   &lt;/div&gt;
   &lt;p class=&quot;field__help&quot; id=&quot;se-disabled-help&quot;&gt;Helper text&lt;/p&gt;
+&lt;/div&gt;
+&lt;div class=&quot;field&quot;&gt;
+  &lt;label class=&quot;field__label&quot; for=&quot;se-small&quot;&gt;Country&lt;/label&gt;
+  &lt;div class=&quot;field__control&quot;&gt;
+    &lt;select class=&quot;select select--sm&quot; id=&quot;se-small&quot; required aria-describedby=&quot;se-small-help&quot;&gt;&lt;option value=&quot;&quot; selected disabled hidden&gt;Choose&lt;/option&gt;&lt;option value=&quot;br&quot;&gt;Brazil&lt;/option&gt;&lt;option value=&quot;pt&quot;&gt;Portugal&lt;/option&gt;&lt;option value=&quot;us&quot;&gt;United States&lt;/option&gt;&lt;/select&gt;
+    &lt;svg class=&quot;field__icon&quot; viewBox=&quot;0 0 256 256&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z&quot;/&gt;&lt;/svg&gt;
+  &lt;/div&gt;
+  &lt;p class=&quot;field__help&quot; id=&quot;se-small-help&quot;&gt;Helper text&lt;/p&gt;
 &lt;/div&gt;</pre>
             </details>
           </section>
@@ -229,14 +245,24 @@
     </thead>
     <tbody>
       <tr>
-        <th scope="row" class="data-table__row-header">Empty</th>
+        <th scope="row" class="data-table__row-header">Empty, Medium</th>
         <td class="data-table__cell"><code>.select</code></td>
         <td class="data-table__cell"><code>--color-text-3</code></td>
       </tr>
       <tr>
-        <th scope="row" class="data-table__row-header">Filled</th>
+        <th scope="row" class="data-table__row-header">Filled, Medium</th>
         <td class="data-table__cell"><code>.select</code></td>
-        <td class="data-table__cell"><code>--border-width-normal</code> <code>--color-border-input</code> <code>--space-3</code> <code>--field-border-width</code> <code>--space-6</code> <code>--fs-body-sm</code> <code>--lh-160</code> <code>--font-body</code> <code>--fw-regular</code> <code>--color-text-1</code> <code>--color-bg</code> <code>--field-border-color</code> <code>--radius-sm</code> <code>--duration-normal</code> <code>--ease-out</code></td>
+        <td class="data-table__cell"><code>--border-width-normal</code> <code>--color-border-input</code> <code>--space-3</code> <code>--field-border-width</code> <code>--font-body</code> <code>--fs-body-sm</code> <code>--fw-regular</code> <code>--lh-160</code> <code>--color-text-1</code> <code>--color-bg</code> <code>--field-border-color</code> <code>--radius-sm</code> <code>--duration-normal</code> <code>--ease-out</code></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header">Empty, Small</th>
+        <td class="data-table__cell"><code>.select.select--sm</code></td>
+        <td class="data-table__cell"><code>--color-text-3</code></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header">Filled, Small</th>
+        <td class="data-table__cell"><code>.select.select--sm</code></td>
+        <td class="data-table__cell"><code>--border-width-normal</code> <code>--color-border-input</code> <code>--space-3</code> <code>--field-border-width</code> <code>--font-body</code> <code>--fs-body-sm</code> <code>--fw-regular</code> <code>--lh-160</code> <code>--color-text-1</code> <code>--color-bg</code> <code>--field-border-color</code> <code>--radius-sm</code> <code>--duration-normal</code> <code>--ease-out</code></td>
       </tr>
     </tbody>
   </table>
