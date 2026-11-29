@@ -85,18 +85,6 @@
   color: var(--color-text-neutral-default);
 }
 
-/* Accent (Figma Core: Brand fill) */
-.btn--accent {
-  background-color: var(--color-bg-brand-default);
-  color: var(--color-text-inverse);
-  border-color: var(--color-bg-brand-default);
-}
-.btn--accent:hover {
-  background-color: var(--color-bg-brand-secondary);
-  border-color: var(--color-bg-brand-secondary);
-  color: var(--color-text-brand-hover);
-}
-
 /* Solar (site-only variant, not in Figma Core) */
 .btn--solar {
   background-color: var(--color-solar);
