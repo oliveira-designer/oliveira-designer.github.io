@@ -1,6 +1,6 @@
 # Hope DS: diário de decisões (material de case)
 
-Versão 0.51 · 2026-11-29 · Rascunho vivo, uso interno (Renan e agentes)
+Versão 0.52 · 2026-11-29 · Rascunho vivo, uso interno (Renan e agentes)
 
 ## Como ler este documento
 
@@ -806,6 +806,19 @@ Versão 0.51 · 2026-11-29 · Rascunho vivo, uso interno (Renan e agentes)
 - **Perguntas abertas do Code, com a minha leitura (Inferência, a decidir por Renan):** (1) onde registrar a isenção do coming soon: uma nota curta na prosa do case card no `DESIGN.md`, que é o que exige menos estrutura; a chave `case-card` com página de docs seguiria o formato existente mas cria uma página que a auditoria A1 já listava como faltando; o `accepted-divergences.json` não é para isso. (2) marcar o card como inativo no markup: deixar como está, porque o card não tem elemento interativo, o botão já é `disabled aria-disabled` e o rótulo diz "coming soon"; marcar o `li` com `aria-disabled` seria uma mudança de markup e eu não confirmei que esse atributo é suportado nesse papel. (3) linha do placeholder no `contrastText` do input: adicionar, por ser dado já medido e caber no esquema. [Inferência]
 - **Pendências:** Renan mescla a `hope-feedback-v` e commita o diário v0.51; as três perguntas acima ficam para o próximo ciclo, junto com as evoluções do Figma que ele vai fazer. [Registrado]
 
+### D-76 Prompt 50 (2.20.9): nota do card coming soon no `DESIGN.md` e linha do placeholder no Input, relatório do Code e revisão
+- **Decisões de Renan que o prompt executou (2026-11-29), respondendo à D-75:** (1) a isenção do card coming soon é registrada como nota na prosa do `DESIGN.md`, sem chave nova em `components-content.json`, sem página de docs e sem entrada em `accepted-divergences.json`; (2) o card não é marcado como inativo no markup; (3) a linha do placeholder entra no `contrastText` do Input. [Registrado]
+- **Base:** `hope-feedback-v` já estava na `main` (`e865207`, `10a9476`, `735ae05` são ancestrais); `hope-feedback-w` criada da `main` em `89a2d68`. Nada enviado. Commits: `dedd9bc` (nota), `4e33295` (linha do placeholder), `6d4fca9` (2.20.9). [Registrado: relatório]
+- **Nota no `DESIGN.md`:** três parágrafos em português na seção `### Card`, depois de "Hover: borda Âncora + sombra `md`. Sem transform." e antes de `### Input` (a única seção de prosa do case card). Valores relidos no código: `case-card.css:244-256` com canvas `opacity: 0.50` e `grayscale(55%)`, conteúdo `opacity: 0.65`, `.metric__value` em `--color-text-3` e `.case-card__tag` com `opacity: 0.55`; `index.html:376-415` com `<li ... aria-label="Gas Stations Map ... case study coming soon">`, sem link, e `<button class="btn btn--primary" disabled aria-disabled="true">Coming soon</button>`. A nota diz o que o card é, o que a marcação faz hoje, a sua decisão de 29/11/2026 (componente inativo, texto isento do SC 1.4.3 pela mesma regra dos controles desabilitados) com a URL do W3C e a ressalva de que a página nomeia componentes de interface inativos, dá como exemplo um botão de envio desabilitado e não nomeia cards, e por fim a consequência (o axe continua acusando o texto) e o limite (se o card ganhar link ou controle ativo, o par passa a exigir 4,5:1, ou 3:1 em texto grande). [Registrado: relatório]
+- **Erro de atribuição na nota (meu, vindo do prompt):** o relatório diz que a nota afirma que a opacidade é igual à da variante `State=Coming soon` do Figma "segundo Renan" e que o Code não conferiu. Essa afirmação não veio de Renan: eu li o Figma em 29/11/2026 (frame `content` a 0,65 e `visual` a 0,5; D-74) e o prompt a apresentou sem dizer isso. A fonte correta é a minha leitura do Figma, e a nota precisa ser corrigida. [Registrado: relatório; a correção é minha]
+- **Axe de novo (`index.html`, 1366, só `color-contrast`):** sem mudança em relação à D-74. Light, `.case-card__meta` 3,87 e `.metric__value` e `.metric__label` 2,89; Dark, `.case-card__meta` 4,29 e `.metric__label` 3,09, com `.metric__value` não acusado em Dark (a nota registra essa exceção). Não rodou a 390. [Registrado: relatório]
+- **Linha do placeholder** (`components-content.json:343`, entrada do Input com resumo "Single-line text field..."): `{"case": "Placeholder (empty value) on the field fill, .input and .textarea (Text/Default/Tertiary)", "light": 6.27, "dark": 5.48}`, no formato das linhas do botão (chaves `case`, `light`, `dark`, duas casas, texto em inglês). Remedido no Chromium em `docs/components/input.html` e `textarea.html`: 6,27 Light (`#5f5f6e` sobre `#ffffff`) e 5,48 Dark (`#9090a8` sobre `#1a1a2e`), opacidade 1. Não foi adicionada linha do placeholder desabilitado (2,41 e 2,48); o Code acha que caberia ao lado. [Registrado: relatório]
+- **Achado:** nenhum gerador lê `contrastText` (sem ocorrência em `scripts/`), e a própria página do botão não mostra suas linhas; as linhas vivem só no JSON, então a nova não aparece em nenhuma página, e os docs gerados não mudaram (só fins de linha, revertidos). Isso também vale para os números que eu e o Code descrevemos antes como "registrados" nesse arquivo: estão registrados como dado, não exibidos. [Registrado: relatório]
+- **Versão:** 2.20.9 PATCH, sem analogia, por correspondência literal na seção 3 do `GOVERNANCE.md`: "Adição de exemplo ou regra ao prosa do DESIGN.md" para a nota e "Melhoria de documentação sem mudança técnica" para a nota e a linha de dados. Versão em `DESIGN.md` e no cabeçalho do `tokens.css`; `hope.css` reconstruído (só o cabeçalho). CHANGELOG em português: "v2.20.9 · 29 de novembro de 2026 · Nota do card "coming soon" e linha do placeholder no Input (PATCH)", com a nota e sua decisão e data, a linha do placeholder e que nenhuma página gerada mudou, e o que segue aberto (texto de ajuda do campo desabilitado 3,11 e 3,18, dois nós da `design-system.html` 1,58 e 3,63, 70 órfãos, `typography.code.note`, mapa `motion`, sem teste de leitor de tela nos cards `ul > li`). `docs:check` sem erros; `design:lint` 0 erros, 78 avisos, 1 info. GOVERNANCE e o diário intocados. A classificação é decisão de Renan. [Registrado: relatório]
+- **Não verificado (relatório):** nenhuma ferramenta do Figma usada pelo Code; a página do W3C não foi buscada pelo Code (o texto parafraseia o SC 1.4.3; eu li a página na D-74); axe só a 1366; sem teste de leitor de tela. [Registrado]
+- **Perguntas abertas do Code, com a minha leitura (Inferência, a decidir por Renan):** (1) tabelas de `contrastText` sem renderização: deixar o JSON como está por agora, já que renderizá-las é uma funcionalidade nova dos docs e não um defeito, e entra no backlog dos docs. (2) números de linha na nota: trocar por nomes de seletor, porque os números de linha de `case-card.css` e `index.html` vão deslocar quando esses arquivos mudarem. Juntar essa troca à correção da atribuição do Figma num prompt pequeno. [Inferência]
+- **Pendências:** Renan mescla a `hope-feedback-w` (2.20.9) e commita o diário v0.52. Correção pequena da nota (fonte do Figma e seletores no lugar de linhas) fica para o próximo ciclo, junto com as evoluções do Figma. [Registrado]
+
 ## Pendências para o case
 
 - Confirmar com Renan o motivo das decisões marcadas como Inferência.
@@ -831,12 +844,13 @@ Versão 0.51 · 2026-11-29 · Rascunho vivo, uso interno (Renan e agentes)
 - Decisão de versão: 2.14.0 MINOR mantido e 2.13.1 PATCH, com a diferença registrada (D-45, D-46).
 - Verificar o texto do SC 2.5.8 sobre a exceção de espaçamento; o flip e o posicionamento de Menu, Popover e Breadcrumb foram feitos no Prompt 35 (D-58); Lote C (D-59, D-60, D-61): tooltip e seta feitos, regra C3 no Figma, corte do Tooltip em diálogo resolvido pelo Prompt 37 (D-62), falta a decisão de versão e o git.
 
-### Estado em 29/11/2026 (após a D-75)
+### Estado em 29/11/2026 (após a D-76)
 
-As linhas acima desta subseção são históricas e não foram reverificadas item a item. O que está aberto agora, segundo os relatórios das D-70 a D-75:
+As linhas acima desta subseção são históricas e não foram reverificadas item a item. O que está aberto agora, segundo os relatórios das D-70 a D-76:
 
-- Merge da `hope-feedback-v` (2.20.8) e commit do diário v0.51 (Renan).
-- Decidir onde registrar a isenção do card coming soon, se o card deve ser marcado inativo no markup e se entra a linha do placeholder no `contrastText` do input (D-75).
+- Merge da `hope-feedback-w` (2.20.9) e commit do diário v0.52 (Renan).
+- Corrigir a nota do card coming soon no `DESIGN.md`: a opacidade igual à do Figma vem da minha leitura do Figma em 29/11/2026, não de Renan, e os números de linha devem virar nomes de seletor (D-76).
+- Tabelas `contrastText` dos componentes não são renderizadas por nenhum gerador; decidir mais tarde se entram nos docs (D-76).
 - Texto de ajuda do campo desabilitado em `docs/components/input.html`: 3,11 Light e 3,18 Dark, 11px, acusado pelo axe; não li esse texto no Figma (D-74).
 - Dois nós do axe em `design-system.html` Light: `.ds-swatch__note` 1,58 e `.logo-strip__item span` 3,63; falta saber se a página é pública (D-74).
 - Lint não ligado a contraste: 70 tokens órfãos (27 com `-dark`, esperados), `typography.code.note` e o mapa `motion` ignorado na exportação (D-74).
