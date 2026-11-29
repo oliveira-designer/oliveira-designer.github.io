@@ -5,6 +5,27 @@ Formato definido em `GOVERNANCE.md` (seção 3). Este arquivo é o changelog sep
 
 ---
 
+## v2.20.10 · 29 de novembro de 2026 · Botão Accent removido (PATCH)
+
+**Versão escolhida: PATCH (2.20.9 para 2.20.10), por analogia.** Nenhuma cláusula da seção 3 do `GOVERNANCE.md` (v1.8) nomeia a remoção de uma variante de componente. A lista do MAJOR fala de "quebra compatibilidade reversa de tokens" (a D-41 leu assim a remoção do `--z-overlay`), e aqui nenhum token foi removido, só a classe `.btn--accent` e o que a documenta; nenhuma página do site a usava. A lista do MINOR trata de expansão ("mais variantes"), e esta é uma contração. A analogia mais próxima é a v2.20.6, em que o Renan classificou como PATCH a remoção do `header__status-badge` (sem uso, sem token removido). As remoções do `.badge--draft` (v2.7.0) e do Default do Toast (v2.11.0) entraram dentro de versões MINOR por outros motivos, então não são precedente de uma remoção isolada. Alternativa: MINOR 2.21.0, se o Renan ler a retirada de uma variante de um componente como mudança de superfície do DS. `GOVERNANCE.md` não foi alterado.
+
+**Alterado**
+- `css/components/button.css` (commit `3bbe51f`): saem `.btn--accent` e `.btn--accent:hover`. A variante não tinha regra própria de disabled (usava a regra comum de `.btn.btn:disabled`). Decisão do Renan em 29/11/2026: a cor da ação principal é o preto do Primary, então o Accent não tem papel próprio; o Inverse fica, porque o rodapé o usa (D-24). O Figma Core remove as variantes Accent do conjunto Button (trabalho feito à parte).
+- `docs/data/components-content.json` (commit `d104f78`): a opção `Accent` do eixo Style, a linha de tokens do Accent, as duas linhas de `contrastText` ("Accent Default" 6,46 e 12,23, "Accent Hover" 8,78 e 10,72), a lacuna `button-accent-text-token-as-fill` e o item "Accent: emphasis." da lista de uso. `docs/data/components-map.json`: as quatro variantes Accent (Default, Hover, Focus, Disabled), `figmaVariants` e `implemented` do Button de 28 para 24, e o texto do mecanismo de hover. `docs/data/components-code-notes.json`: as contagens do Button (28 para 24), a nota "all 7 styles" (agora 6) e a nota do `.btn--solar`, que dizia "Not the same as Figma's Accent" e agora diz que o Solar é só do site. As páginas `docs/components/button.html` (os dois botões de exemplo, o código e a linha da tabela de tokens), `docs/components/index.html` (28 para 24) e as de tokens foram regeradas.
+- `DESIGN.md`: nada a remover (o front matter não tinha chave do Accent e a prosa dos botões não o listava). Versão 2.20.10 no `DESIGN.md` e no cabeçalho do `css/tokens.css`; `css/hope.css` reconstruído.
+
+**Tokens (nenhum removido)**
+- Os tokens que o Accent usava seguem definidos. Usos fora do botão: `--color-bg-brand-secondary` (`.badge--anchor`) e `--color-text-brand-hover` (`auth.css`, `testimonial-card.css`, `reset.css`) continuam em uso. `--color-bg-brand-default` e `--color-text-inverse` não têm mais nenhum uso em `css/`; o `docs:tokens` agora os marca como sem uso (55 para 57). Não foram removidos.
+
+**Medido**
+- Estilo computado de todos os elementos, com `::before` e `::after`, por HTTP, Chromium, contra o `hope.css` da `main` servido no lugar do novo (mesmo HTML; os `.btn--accent` ficaram fora): `docs/components/button.html`, `index.html`, `design-system.html` e `case-studies/dotz.html`, 1366 e 390, Light e Dark: 16 execuções, 6.888 elementos, 4.930.248 propriedades, 120 botões; 0 diferenças; controle base contra base, 0. Primary, Secondary, Ghost, Ghost Small, Inverse e Destructive, nos estados Default e Disabled, têm o mesmo fundo, cor, borda e altura (44,80px; 36,80px no Small) antes e depois.
+
+**Pendente (precisa de uma releitura do Figma)**
+- `docs/data/figma-components-inventory.json` (snapshot de 19/11/2026) ainda diz que o Button tem 28 variantes e lista `Accent` em `props.Style`. O `docs:review` compara essa contagem com a do `components-map.json` e para com "components-map.json: Button says 24 Figma variants, the inventory says 28", então o `docs/components/review.html` não foi regerado e ainda mostra dois botões `btn--accent`; por isso o `docs:check` falha com 2 erros (`review.html:220` e `:226`). O snapshot não foi editado à mão. Numa cópia da árvore fora do repositório, com o snapshot em 24 variantes e sem `Accent`, o `docs:review` regera a página e o `docs:check` passa com 0 erros.
+
+**Ainda em aberto (não faz parte desta versão)**
+- O texto de ajuda do campo desabilitado (3,11 Light e 3,18 Dark no axe), os dois nós do `design-system.html` que o axe marca, os 70 avisos `orphaned-tokens`, o `typography.code.note`, o mapa `motion` e a falta de teste com leitor de tela.
+
 ## v2.20.9 · 29 de novembro de 2026 · Nota do card "coming soon" e linha do placeholder no Input (PATCH)
 
 **Versão escolhida: PATCH (2.20.8 para 2.20.9).** Cláusulas da seção 3 do `GOVERNANCE.md` (v1.8), em "PATCH (v1.1.X)", cujo subtítulo é "refinamento": "Adição de exemplo ou regra ao prosa do DESIGN.md" para a nota do card, e "Melhoria de documentação sem mudança técnica" para a nota e para a linha de dados. Correspondência literal; nenhuma leitura por analogia nesta versão. Nenhum CSS, token, marcação ou página mudou. `GOVERNANCE.md` não foi alterado.
