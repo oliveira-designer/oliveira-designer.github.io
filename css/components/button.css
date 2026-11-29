@@ -18,12 +18,12 @@
      states. A style with "no border" sets border-color to its fill (or
      transparent when it has no fill). */
   border: 1px solid transparent;
-  border-radius: var(--radius-md);
-  /* Figma Core draws the 1px stroke inside the box (Medium is 12px 20px of padding). In CSS the
-     border adds to the box, so it is subtracted from the padding: 11px 19px plus the 1px border
-     gives the Figma size. */
-  padding: calc(var(--space-3) - var(--border-width-normal)) calc(var(--space-5) - var(--border-width-normal));
-  min-height: 44px;              /* target size >= 44px (WCAG 2.5.5) */
+  border-radius: var(--radius-sm);
+  /* Figma Core fixes the height (Size/control-md, 44px, WCAG 2.5.5) and centers the label: no vertical padding.
+     The 1px stroke is drawn inside the box in Figma; in CSS the border adds to the width, so it is subtracted from the
+     horizontal padding (20px, 19px plus the 1px border). box-sizing is border-box (reset), so the height is the outer one. */
+  height: var(--size-control-md);
+  padding: 0 calc(var(--space-5) - var(--border-width-normal));
   white-space: nowrap;
   cursor: pointer;
   transition:
@@ -38,9 +38,15 @@
 .btn:focus-visible {
   outline: var(--focus-ring-width) solid var(--color-border-focus-ring);
   outline-offset: var(--focus-ring-gap);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
 }
 .btn:active        { transform: scale(0.98); }
+
+/* Small (Figma Size=Small, every style): Size/control-sm, 36px, 16px of horizontal padding (15px plus the 1px border). */
+.btn--sm {
+  height: var(--size-control-sm);
+  padding: 0 calc(var(--space-4) - var(--border-width-normal));
+}
 
 /* Icons inside a button are 16px and follow the text colour in every state */
 .btn .icon {
@@ -133,12 +139,10 @@
   color: var(--color-text-danger-inverse);
 }
 
-/* Small Ghost: Ghost colours and states, smaller box, pill radius */
+/* Small Ghost: Ghost colours and states with the Small box. Same as .btn--ghost.btn--sm; the older name stays. */
 .btn--ghost-sm {
-  /* Figma 8px 16px with the border inside the box: 7px 15px plus the 1px border. */
-  padding: calc(var(--space-2) - var(--border-width-normal)) calc(var(--space-4) - var(--border-width-normal));
-  border-radius: var(--radius-pill);
-  min-height: 0;
+  height: var(--size-control-sm);
+  padding: 0 calc(var(--space-4) - var(--border-width-normal));
   background-color: transparent;
   color: var(--color-text-2);
   border-color: transparent;
@@ -148,7 +152,6 @@
   border-color: var(--color-bg-neutral-hover);
   color: var(--color-text-neutral-default);
 }
-.btn--ghost-sm:focus-visible { border-radius: var(--radius-pill); }
 
 /* Disabled state: tokens, never opacity. Specificity is (0,3,0) so it also
    beats every :hover rule above, whatever the source order. */

@@ -340,6 +340,12 @@
   --radius-xl:   24px;
   --radius-pill: 999px;
 
+  /* Control heights (Figma Foundation, Primitives: Size/control-md and Size/control-sm, scope width and height).
+     Button, Icon Button, Input and Select are exactly this high: Medium 44px, Small 36px. WCAG 2.5.8 Target Size (Minimum)
+     asks for 24px; Medium also meets 2.5.5 (44px). */
+  --size-control-md: 44px;
+  --size-control-sm: 36px;
+
   /* Stroke scale (Figma Stroke/*). Intentional name offset: CSS "thin" is
      Figma Stroke/hairline (0.8px), CSS "normal" and "strong" are Figma
      Stroke/thin (1px). Strength of --border-strong comes from colour. */
