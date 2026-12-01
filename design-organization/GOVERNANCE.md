@@ -1,6 +1,8 @@
 # GOVERNANCE.md
 # Hope Design System — Regras de Evolução
-# Versão 1.8 · novembro de 2026
+# Versão 1.9 · dezembro de 2026
+
+**Changelog v1.9 (MINOR, 01/12/2026)**: a seção 3 ganha uma cláusula para remover um componente: remover um que nenhuma página publicada usa é MINOR; remover um que alguma página usa quebra compatibilidade reversa e é MAJOR, com plano de migração. Entra uma regra, por isso MINOR, pela cláusula da v1.7. O precedente é o Banner, removido do Figma e do CSS em dezembro de 2026 (2.22.0), sem instâncias e sem uso no site. Três citações do Banner ficaram velhas e foram alinhadas, sem mudar regra: a linha de `Text` na tabela da seção 12.1, o exemplo de eixo com um único valor na seção 12.2 e a lista de quem mora no Core na seção 12.7. Decisão de Renan.
 
 **Changelog v1.8 (MINOR, 27/11/2026)**: o `DESIGN-IMPLEMENTATION.md` deixa de existir (decisão de Renan em 26/11/2026: o CSS em `css/` é a fonte, e as regras que só o arquivo tinha foram para o `DESIGN.md`). Saem a regra que mandava anexar o arquivo ao agente (seção 5, e o template de prompt passa a anexar `DESIGN.md`, `GOVERNANCE.md` e o CSS do componente) e o nível 3 da precedência da seção 7 (o `PATTERNS.md` passa a ser o 3). Uma regra é removida, por isso MINOR, pela cláusula da v1.7. Nenhuma outra regra mudou.
 
@@ -124,10 +126,18 @@ Muda quando:
 
 Cadência: contínua. Quando algo melhora, atualize.
 
+### Remover um componente
+
+A remoção também tem classe, e ela depende de quem usa o componente:
+- **MINOR:** o componente não é usado por nenhuma página publicada nem por instância nos arquivos do Figma. A remoção só tira peso do sistema (o Banner, em dezembro de 2026, tinha um único valor de `Type`, nenhuma instância e nenhum uso no site).
+- **MAJOR:** alguma página ou instância usa o componente. Remover quebra compatibilidade reversa e exige plano de migração documentado (seção 4, pergunta B) antes de a remoção sair.
+
+Em qualquer dos casos, a remoção vai para o changelog como BREAKING ou como remoção, e as menções ao componente em `DESIGN.md`, `PATTERNS.md` e neste documento são alinhadas na mesma entrega.
+
 ### Mudanças no próprio GOVERNANCE.md
 
 A mesma escala vale para este documento:
-- **MINOR:** uma regra é adicionada ou removida (a v1.6 removeu o "teste do projeto real"; esta cláusula entrou na v1.7; a v1.8 removeu uma regra de contexto do agente e um nível da precedência).
+- **MINOR:** uma regra é adicionada ou removida (a v1.6 removeu o "teste do projeto real"; esta cláusula entrou na v1.7; a v1.8 removeu uma regra de contexto do agente e um nível da precedência; a v1.9 adicionou a regra de remoção de componente).
 - **PATCH:** o texto é alinhado a uma regra já decidida, sem mudar a regra (a v1.6.1 reescreveu três trechos que ainda diziam o contrário da v1.6).
 
 ### Changelog
@@ -463,7 +473,7 @@ Vale para os arquivos Hope DS | Core Components e Hope DS | Portfolio Components
 | Papel | Nome | Observação |
 |---|---|---|
 | Texto que nomeia um controle ou item (botão, link, tab, badge, tag, item de menu) | `Label` | Link e Header Link passaram de `Text` para `Label` na revisão. |
-| Texto corrido, que é o conteúdo do componente (Tooltip, Banner) | `Text` | Não é rótulo de nada, é o próprio conteúdo. |
+| Texto corrido, que é o conteúdo do componente (Tooltip) | `Text` | Não é rótulo de nada, é o próprio conteúdo. |
 | Texto de ajuda de campo (Input, Textarea, Select, Checkbox, Radio, Switch) | `Helper text` | Input, Textarea e Select passaram de `Description` para `Helper text`. O booleano correspondente é `Show helper text`. |
 | Descrição de conteúdo (Alert, Toast, Empty state) | `Description` | Aqui é conteúdo, não ajuda de campo. |
 | Ícone único opcional | `Show icon` + `Icon` | Toast, Empty state. |
@@ -479,7 +489,7 @@ Renomear uma propriedade é mudança que quebra quem usa as instâncias. Fazer e
 - O estado de foco se chama **`Focus`** (nunca `Active`).
 - **Seleção é um eixo próprio, não um valor de State.** Booleano quando é liga/desliga (`Selected` em Tabs, `Open` em Accordion); eixo nomeado quando tem mais de dois valores (`Checked` com Unchecked, Checked e Indeterminate).
 - Exceções registradas, por terem comportamento próprio e não só aparência: Pagination usa `State=Current` e Menu item usa `State=Selected`. Se um deles precisar de hover e foco quando selecionado, migrar para eixo próprio.
-- Eixo com um único valor não é eixo. O Banner tem só `Type=Notice` (renomeado de `Warning` em novembro de 2026 para não ser confundido com status). Manter o eixo apenas enquanto houver chance de um segundo tipo; se não houver, remover.
+- Eixo com um único valor não é eixo. O Banner, que tinha só `Type=Notice` (renomeado de `Warning` em novembro de 2026 para não ser confundido com status), foi removido em dezembro de 2026. Manter um eixo apenas enquanto houver chance de um segundo valor; se não houver, remover.
 
 ### 12.3 Nada cru dentro de componente
 
@@ -520,7 +530,7 @@ Componente sem decisão fica numa seção "Em revisão", com o nome sufixado `(l
 ### 12.7 Bibliotecas e páginas
 
 **Quem mora onde**
-- **Hope DS | Core Components**: só componentes genéricos, que servem a qualquer produto (Button, Icon Button, Link, Badge, Input, Modal, Tabs e afins). Banner e Icon Button ficam aqui.
+- **Hope DS | Core Components**: só componentes genéricos, que servem a qualquer produto (Button, Icon Button, Link, Badge, Input, Modal, Tabs e afins). O Icon Button fica aqui.
 - **Hope DS | Portfolio Components**: componentes específicos do site renanmoura.dev (Header, Footer, Hero, Case Card, Persona e os demais). Consome Foundation, Core Components, Phosphor Icons e Helper Components como bibliotecas.
 - Regra de dependência: o Core nunca usa componente do Portfolio. O Portfolio pode usar o Core.
 - Critério para um componente novo: se faria sentido em outro produto sem mudança, é Core. Se carrega conteúdo ou layout do portfólio, é Portfolio.
@@ -533,4 +543,4 @@ Componente sem decisão fica numa seção "Em revisão", com o nome sufixado `(l
 
 ---
 
-*Hope Design System · GOVERNANCE.md · v1.8 · novembro de 2026 · Renan Moura*
+*Hope Design System · GOVERNANCE.md · v1.9 · dezembro de 2026 · Renan Moura*
