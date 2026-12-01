@@ -92,6 +92,7 @@
               <a class="docs-ds-nav__link" href="../components/badge.html" aria-current="page">Badge</a>
               <a class="docs-ds-nav__link" href="../components/link.html">Link</a>
               <a class="docs-ds-nav__link" href="../components/separator.html">Separator</a>
+              <a class="docs-ds-nav__link" href="../components/logo.html">Logo</a>
               <a class="docs-ds-nav__link" href="../components/input.html">Input</a>
               <a class="docs-ds-nav__link" href="../components/textarea.html">Textarea</a>
               <a class="docs-ds-nav__link" href="../components/select.html">Select</a>
@@ -142,7 +143,12 @@
                   <span class="badge badge--anchor">Ancora</span>
                   <span class="badge badge--solar">Solar</span>
                   <span class="badge badge--success">Success</span>
-                  <span class="badge badge--danger">Danger</span><!-- demo:end -->
+                  <span class="badge badge--danger">Danger</span>
+                  <span class="badge badge--neutral badge--sm">Neutral Small</span>
+                  <span class="badge badge--anchor badge--sm">Ancora Small</span>
+                  <span class="badge badge--solar badge--sm">Solar Small</span>
+                  <span class="badge badge--success badge--sm">Success Small</span>
+                  <span class="badge badge--danger badge--sm">Danger Small</span><!-- demo:end -->
               </div>
             </div>
             <details class="docs-ds-code">
@@ -151,7 +157,12 @@
 &lt;span class=&quot;badge badge--anchor&quot;&gt;Ancora&lt;/span&gt;
 &lt;span class=&quot;badge badge--solar&quot;&gt;Solar&lt;/span&gt;
 &lt;span class=&quot;badge badge--success&quot;&gt;Success&lt;/span&gt;
-&lt;span class=&quot;badge badge--danger&quot;&gt;Danger&lt;/span&gt;</pre>
+&lt;span class=&quot;badge badge--danger&quot;&gt;Danger&lt;/span&gt;
+&lt;span class=&quot;badge badge--neutral badge--sm&quot;&gt;Neutral Small&lt;/span&gt;
+&lt;span class=&quot;badge badge--anchor badge--sm&quot;&gt;Ancora Small&lt;/span&gt;
+&lt;span class=&quot;badge badge--solar badge--sm&quot;&gt;Solar Small&lt;/span&gt;
+&lt;span class=&quot;badge badge--success badge--sm&quot;&gt;Success Small&lt;/span&gt;
+&lt;span class=&quot;badge badge--danger badge--sm&quot;&gt;Danger Small&lt;/span&gt;</pre>
             </details>
           </section>
 
@@ -175,31 +186,61 @@
     </thead>
     <tbody>
       <tr>
-        <th scope="row" class="data-table__row-header">Neutral</th>
+        <th scope="row" class="data-table__row-header">Neutral, Medium</th>
         <td class="data-table__cell"><code>.badge--neutral</code></td>
         <td class="data-table__cell"><code>--color-bg-alt</code><span class="docs-token__note">Background/Default/Secondary</span></td>
         <td class="data-table__cell"><code>--color-text-2</code><span class="docs-token__note">Text/Default/Secondary</span></td>
       </tr>
       <tr>
-        <th scope="row" class="data-table__row-header">Ancora</th>
+        <th scope="row" class="data-table__row-header">Ancora, Medium</th>
         <td class="data-table__cell"><code>.badge--anchor</code></td>
         <td class="data-table__cell"><code>--color-bg-brand-secondary</code><span class="docs-token__note">Background/Brand/Secondary</span></td>
         <td class="data-table__cell"><code>--color-text-brand-secondary</code><span class="docs-token__note">Text/Brand/Secondary</span></td>
       </tr>
       <tr>
-        <th scope="row" class="data-table__row-header">Solar</th>
+        <th scope="row" class="data-table__row-header">Solar, Medium</th>
         <td class="data-table__cell"><code>.badge--solar</code></td>
         <td class="data-table__cell"><code>--color-bg-accent-secondary</code><span class="docs-token__note">Background/Accent/Secondary</span></td>
         <td class="data-table__cell"><code>--color-text-accent-default</code><span class="docs-token__note">Text/Accent/Default</span></td>
       </tr>
       <tr>
-        <th scope="row" class="data-table__row-header">Success</th>
+        <th scope="row" class="data-table__row-header">Success, Medium</th>
         <td class="data-table__cell"><code>.badge--success</code></td>
         <td class="data-table__cell"><code>--color-bg-positive-secondary</code><span class="docs-token__note">Background/Positive/Secondary (12% in Light, solid in Dark)</span></td>
         <td class="data-table__cell"><code>--color-text-positive-default</code><span class="docs-token__note">Text/Positive/Default</span></td>
       </tr>
       <tr>
-        <th scope="row" class="data-table__row-header">Danger</th>
+        <th scope="row" class="data-table__row-header">Danger, Medium</th>
+        <td class="data-table__cell"><code>.badge--danger</code></td>
+        <td class="data-table__cell"><code>--color-bg-danger-secondary</code><span class="docs-token__note">Background/Danger/Secondary (10% in Light, solid in Dark)</span></td>
+        <td class="data-table__cell"><code>--color-text-danger-default</code><span class="docs-token__note">Text/Danger/Default</span></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header">Neutral, Small</th>
+        <td class="data-table__cell"><code>.badge--neutral</code></td>
+        <td class="data-table__cell"><code>--color-bg-alt</code><span class="docs-token__note">Background/Default/Secondary</span></td>
+        <td class="data-table__cell"><code>--color-text-2</code><span class="docs-token__note">Text/Default/Secondary</span></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header">Ancora, Small</th>
+        <td class="data-table__cell"><code>.badge--anchor</code></td>
+        <td class="data-table__cell"><code>--color-bg-brand-secondary</code><span class="docs-token__note">Background/Brand/Secondary</span></td>
+        <td class="data-table__cell"><code>--color-text-brand-secondary</code><span class="docs-token__note">Text/Brand/Secondary</span></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header">Solar, Small</th>
+        <td class="data-table__cell"><code>.badge--solar</code></td>
+        <td class="data-table__cell"><code>--color-bg-accent-secondary</code><span class="docs-token__note">Background/Accent/Secondary</span></td>
+        <td class="data-table__cell"><code>--color-text-accent-default</code><span class="docs-token__note">Text/Accent/Default</span></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header">Success, Small</th>
+        <td class="data-table__cell"><code>.badge--success</code></td>
+        <td class="data-table__cell"><code>--color-bg-positive-secondary</code><span class="docs-token__note">Background/Positive/Secondary (12% in Light, solid in Dark)</span></td>
+        <td class="data-table__cell"><code>--color-text-positive-default</code><span class="docs-token__note">Text/Positive/Default</span></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header">Danger, Small</th>
         <td class="data-table__cell"><code>.badge--danger</code></td>
         <td class="data-table__cell"><code>--color-bg-danger-secondary</code><span class="docs-token__note">Background/Danger/Secondary (10% in Light, solid in Dark)</span></td>
         <td class="data-table__cell"><code>--color-text-danger-default</code><span class="docs-token__note">Text/Danger/Default</span></td>

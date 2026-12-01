@@ -613,6 +613,13 @@
   max-width: 22.5rem;
 }
 
+/* The Dark logo is white: it needs a dark surface to be seen. The box is part of the docs page, not of .logo. */
+.docs-ds-preview > .logo[src$="logo-dark-mode.svg"] {
+  box-sizing: content-box;
+  padding: var(--space-4);
+  background-color: var(--color-bg-inverse);
+}
+
 .docs-ds-preview > :is(.alert, .toast, .empty-state) {
   align-self: flex-start;
 }
@@ -623,13 +630,14 @@
   max-width: 20rem;
 }
 
-.docs-ds-preview > [aria-busy="true"],
+/* [aria-busy] here is the Skeleton container; the Button and Icon Button Loading specimens use the same attribute and are left alone. */
+.docs-ds-preview > [aria-busy="true"]:not(.btn, .icon-btn),
 .docs-ds-preview > .skeleton:not(.skeleton--avatar) {
   flex: 0 1 15rem;
   width: 15rem;
 }
 
-.docs-ds-preview > [aria-busy="true"] {
+.docs-ds-preview > [aria-busy="true"]:not(.btn, .icon-btn) {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);

@@ -6,13 +6,14 @@
   },
   "components": {
     "Button": {
-      "figmaVariants": 40,
-      "implemented": 40,
+      "figmaVariants": 50,
+      "implemented": 50,
       "base": ".btn",
       "stateMechanisms": {
         "hover": "Pseudo-class :hover on each style class (.btn--primary:hover, .btn--secondary:hover, .btn--ghost:hover, .btn--inverse:hover, .btn--destructive:hover, .btn--ghost-sm:hover).",
         "focus": "Pseudo-class .btn:focus-visible: outline var(--focus-ring-width) solid var(--color-border-focus-ring) with offset var(--focus-ring-gap), one rule shared by every style. No state class.",
-        "disabled": ".btn.btn:disabled and .btn.btn[aria-disabled=\"true\"] (specificity 0,3,0, so it also beats :hover). Secondary, Ghost and Small Ghost have their own disabled rules (no fill). Background, text and border use the disabled tokens. No state class."
+        "disabled": ".btn.btn:disabled and .btn.btn[aria-disabled=\"true\"] (specificity 0,3,0, so it also beats :hover). Secondary, Ghost and Small Ghost have their own disabled rules (no fill). Background, text and border use the disabled tokens. No state class.",
+        "loading": "aria-busy=\"true\" on the control: the Default paints stay, the label and icons turn transparent, a 24px spinner is centered over them. No hover, no CSS block on keyboard activation."
       },
       "variants": [
         {
@@ -22,6 +23,14 @@
           "selector": ".btn.btn--primary",
           "rule": ".btn--primary",
           "mechanism": "none (base class)"
+        },
+        {
+          "style": "Primary",
+          "size": "Medium",
+          "state": "Loading",
+          "selector": ".btn.btn--primary",
+          "rule": ".btn--primary[aria-busy=\"true\"]",
+          "mechanism": "aria-busy=\"true\" set by the author (pointer-events off, label hidden, 24px spinner)"
         },
         {
           "style": "Primary",
@@ -54,6 +63,14 @@
           "selector": ".btn.btn--primary.btn--sm",
           "rule": ".btn--sm",
           "mechanism": "size modifier .btn--sm (the style class gives the paints)"
+        },
+        {
+          "style": "Primary",
+          "size": "Small",
+          "state": "Loading",
+          "selector": ".btn.btn--primary.btn--sm",
+          "rule": ".btn--primary[aria-busy=\"true\"]",
+          "mechanism": "aria-busy=\"true\" set by the author (pointer-events off, label hidden, 24px spinner)"
         },
         {
           "style": "Primary",
@@ -90,6 +107,14 @@
         {
           "style": "Secondary",
           "size": "Medium",
+          "state": "Loading",
+          "selector": ".btn.btn--secondary",
+          "rule": ".btn--secondary[aria-busy=\"true\"]",
+          "mechanism": "aria-busy=\"true\" set by the author (pointer-events off, label hidden, 24px spinner)"
+        },
+        {
+          "style": "Secondary",
+          "size": "Medium",
           "state": "Hover",
           "selector": ".btn.btn--secondary",
           "rule": ".btn--secondary:hover",
@@ -118,6 +143,14 @@
           "selector": ".btn.btn--secondary.btn--sm",
           "rule": ".btn--sm",
           "mechanism": "size modifier .btn--sm (the style class gives the paints)"
+        },
+        {
+          "style": "Secondary",
+          "size": "Small",
+          "state": "Loading",
+          "selector": ".btn.btn--secondary.btn--sm",
+          "rule": ".btn--secondary[aria-busy=\"true\"]",
+          "mechanism": "aria-busy=\"true\" set by the author (pointer-events off, label hidden, 24px spinner)"
         },
         {
           "style": "Secondary",
@@ -154,6 +187,14 @@
         {
           "style": "Ghost",
           "size": "Medium",
+          "state": "Loading",
+          "selector": ".btn.btn--ghost",
+          "rule": ".btn--ghost[aria-busy=\"true\"]",
+          "mechanism": "aria-busy=\"true\" set by the author (pointer-events off, label hidden, 24px spinner)"
+        },
+        {
+          "style": "Ghost",
+          "size": "Medium",
           "state": "Hover",
           "selector": ".btn.btn--ghost",
           "rule": ".btn--ghost:hover",
@@ -182,6 +223,14 @@
           "selector": ".btn.btn--ghost-sm",
           "rule": ".btn--ghost-sm",
           "mechanism": "none (base class)"
+        },
+        {
+          "style": "Ghost",
+          "size": "Small",
+          "state": "Loading",
+          "selector": ".btn.btn--ghost-sm",
+          "rule": ".btn--ghost-sm[aria-busy=\"true\"]",
+          "mechanism": "aria-busy=\"true\" set by the author (pointer-events off, label hidden, 24px spinner)"
         },
         {
           "style": "Ghost",
@@ -218,6 +267,14 @@
         {
           "style": "Inverse",
           "size": "Medium",
+          "state": "Loading",
+          "selector": ".btn.btn--inverse",
+          "rule": ".btn--inverse[aria-busy=\"true\"]",
+          "mechanism": "aria-busy=\"true\" set by the author (pointer-events off, label hidden, 24px spinner)"
+        },
+        {
+          "style": "Inverse",
+          "size": "Medium",
           "state": "Hover",
           "selector": ".btn.btn--inverse",
           "rule": ".btn--inverse:hover",
@@ -246,6 +303,14 @@
           "selector": ".btn.btn--inverse.btn--sm",
           "rule": ".btn--sm",
           "mechanism": "size modifier .btn--sm (the style class gives the paints)"
+        },
+        {
+          "style": "Inverse",
+          "size": "Small",
+          "state": "Loading",
+          "selector": ".btn.btn--inverse.btn--sm",
+          "rule": ".btn--inverse[aria-busy=\"true\"]",
+          "mechanism": "aria-busy=\"true\" set by the author (pointer-events off, label hidden, 24px spinner)"
         },
         {
           "style": "Inverse",
@@ -282,6 +347,14 @@
         {
           "style": "Destructive",
           "size": "Medium",
+          "state": "Loading",
+          "selector": ".btn.btn--destructive",
+          "rule": ".btn--destructive[aria-busy=\"true\"]",
+          "mechanism": "aria-busy=\"true\" set by the author (pointer-events off, label hidden, 24px spinner)"
+        },
+        {
+          "style": "Destructive",
+          "size": "Medium",
           "state": "Hover",
           "selector": ".btn.btn--destructive",
           "rule": ".btn--destructive:hover",
@@ -314,6 +387,14 @@
         {
           "style": "Destructive",
           "size": "Small",
+          "state": "Loading",
+          "selector": ".btn.btn--destructive.btn--sm",
+          "rule": ".btn--destructive[aria-busy=\"true\"]",
+          "mechanism": "aria-busy=\"true\" set by the author (pointer-events off, label hidden, 24px spinner)"
+        },
+        {
+          "style": "Destructive",
+          "size": "Small",
           "state": "Hover",
           "selector": ".btn.btn--destructive.btn--sm",
           "rule": ".btn--destructive:hover",
@@ -338,13 +419,14 @@
       ]
     },
     "IconButton": {
-      "figmaVariants": 32,
-      "implemented": 32,
+      "figmaVariants": 40,
+      "implemented": 40,
       "base": ".icon-btn",
       "stateMechanisms": {
         "hover": "pseudo-class :hover",
         "focus": "pseudo-class :focus-visible, outline 2px with 2px offset",
-        "disabled": "the native disabled attribute"
+        "disabled": "the native disabled attribute",
+        "loading": "aria-busy=\"true\" on the control: the glyph turns invisible and a 24px spinner is centered over it."
       },
       "variants": [
         {
@@ -354,6 +436,14 @@
           "selector": ".icon-btn.icon-btn--primary",
           "rule": ".icon-btn--primary",
           "mechanism": "base modifier"
+        },
+        {
+          "style": "Primary",
+          "size": "Medium",
+          "state": "Loading",
+          "selector": ".icon-btn.icon-btn--primary",
+          "rule": ".icon-btn--primary[aria-busy=\"true\"]",
+          "mechanism": "aria-busy=\"true\" set by the author (pointer-events off, glyph hidden, 24px spinner)"
         },
         {
           "style": "Primary",
@@ -386,6 +476,14 @@
           "selector": ".icon-btn.icon-btn--primary.icon-btn--sm",
           "rule": ".icon-btn--sm",
           "mechanism": "size modifier .icon-btn--sm"
+        },
+        {
+          "style": "Primary",
+          "size": "Small",
+          "state": "Loading",
+          "selector": ".icon-btn.icon-btn--primary.icon-btn--sm",
+          "rule": ".icon-btn--primary[aria-busy=\"true\"]",
+          "mechanism": "aria-busy=\"true\" set by the author (pointer-events off, glyph hidden, 24px spinner)"
         },
         {
           "style": "Primary",
@@ -422,6 +520,14 @@
         {
           "style": "Secondary",
           "size": "Medium",
+          "state": "Loading",
+          "selector": ".icon-btn.icon-btn--secondary",
+          "rule": ".icon-btn--secondary[aria-busy=\"true\"]",
+          "mechanism": "aria-busy=\"true\" set by the author (pointer-events off, glyph hidden, 24px spinner)"
+        },
+        {
+          "style": "Secondary",
+          "size": "Medium",
           "state": "Hover",
           "selector": ".icon-btn.icon-btn--secondary",
           "rule": ".icon-btn--secondary:hover",
@@ -450,6 +556,14 @@
           "selector": ".icon-btn.icon-btn--secondary.icon-btn--sm",
           "rule": ".icon-btn--sm",
           "mechanism": "size modifier .icon-btn--sm"
+        },
+        {
+          "style": "Secondary",
+          "size": "Small",
+          "state": "Loading",
+          "selector": ".icon-btn.icon-btn--secondary.icon-btn--sm",
+          "rule": ".icon-btn--secondary[aria-busy=\"true\"]",
+          "mechanism": "aria-busy=\"true\" set by the author (pointer-events off, glyph hidden, 24px spinner)"
         },
         {
           "style": "Secondary",
@@ -486,6 +600,14 @@
         {
           "style": "Ghost",
           "size": "Medium",
+          "state": "Loading",
+          "selector": ".icon-btn.icon-btn--ghost",
+          "rule": ".icon-btn--ghost[aria-busy=\"true\"]",
+          "mechanism": "aria-busy=\"true\" set by the author (pointer-events off, glyph hidden, 24px spinner)"
+        },
+        {
+          "style": "Ghost",
+          "size": "Medium",
           "state": "Hover",
           "selector": ".icon-btn.icon-btn--ghost",
           "rule": ".icon-btn--ghost:hover",
@@ -514,6 +636,14 @@
           "selector": ".icon-btn.icon-btn--ghost.icon-btn--sm",
           "rule": ".icon-btn--sm",
           "mechanism": "size modifier .icon-btn--sm"
+        },
+        {
+          "style": "Ghost",
+          "size": "Small",
+          "state": "Loading",
+          "selector": ".icon-btn.icon-btn--ghost.icon-btn--sm",
+          "rule": ".icon-btn--ghost[aria-busy=\"true\"]",
+          "mechanism": "aria-busy=\"true\" set by the author (pointer-events off, glyph hidden, 24px spinner)"
         },
         {
           "style": "Ghost",
@@ -550,6 +680,14 @@
         {
           "style": "Destructive",
           "size": "Medium",
+          "state": "Loading",
+          "selector": ".icon-btn.icon-btn--destructive",
+          "rule": ".icon-btn--destructive[aria-busy=\"true\"]",
+          "mechanism": "aria-busy=\"true\" set by the author (pointer-events off, glyph hidden, 24px spinner)"
+        },
+        {
+          "style": "Destructive",
+          "size": "Medium",
           "state": "Hover",
           "selector": ".icon-btn.icon-btn--destructive",
           "rule": ".icon-btn--destructive:hover",
@@ -582,6 +720,14 @@
         {
           "style": "Destructive",
           "size": "Small",
+          "state": "Loading",
+          "selector": ".icon-btn.icon-btn--destructive.icon-btn--sm",
+          "rule": ".icon-btn--destructive[aria-busy=\"true\"]",
+          "mechanism": "aria-busy=\"true\" set by the author (pointer-events off, glyph hidden, 24px spinner)"
+        },
+        {
+          "style": "Destructive",
+          "size": "Small",
           "state": "Hover",
           "selector": ".icon-btn.icon-btn--destructive.icon-btn--sm",
           "rule": ".icon-btn--destructive:hover",
@@ -607,8 +753,8 @@
       "renderOnPage": "icon-button"
     },
     "Badge": {
-      "figmaVariants": 5,
-      "implemented": 5,
+      "figmaVariants": 10,
+      "implemented": 10,
       "base": ".badge",
       "stateMechanisms": {
         "hover": "not applicable, badges are static",
@@ -618,33 +764,73 @@
       "variants": [
         {
           "style": "Neutral",
+          "size": "Medium",
           "selector": ".badge.badge--neutral",
           "rule": ".badge--neutral",
           "mechanism": "static, no states"
         },
         {
           "style": "Ancora",
+          "size": "Medium",
           "selector": ".badge.badge--anchor",
           "rule": ".badge--anchor",
           "mechanism": "static, no states"
         },
         {
           "style": "Solar",
+          "size": "Medium",
           "selector": ".badge.badge--solar",
           "rule": ".badge--solar",
           "mechanism": "static, no states"
         },
         {
           "style": "Success",
+          "size": "Medium",
           "selector": ".badge.badge--success",
           "rule": ".badge--success",
           "mechanism": "static, no states"
         },
         {
           "style": "Danger",
+          "size": "Medium",
           "selector": ".badge.badge--danger",
           "rule": ".badge--danger",
           "mechanism": "static, no states"
+        },
+        {
+          "style": "Neutral",
+          "size": "Small",
+          "selector": ".badge.badge--neutral.badge--sm",
+          "rule": ".badge--neutral",
+          "mechanism": "size modifier .badge--sm, 11px Body xs Medium, space-1 and space-2 of padding"
+        },
+        {
+          "style": "Ancora",
+          "size": "Small",
+          "selector": ".badge.badge--anchor.badge--sm",
+          "rule": ".badge--anchor",
+          "mechanism": "size modifier .badge--sm, 11px Body xs Medium, space-1 and space-2 of padding"
+        },
+        {
+          "style": "Solar",
+          "size": "Small",
+          "selector": ".badge.badge--solar.badge--sm",
+          "rule": ".badge--solar",
+          "mechanism": "size modifier .badge--sm, 11px Body xs Medium, space-1 and space-2 of padding"
+        },
+        {
+          "style": "Success",
+          "size": "Small",
+          "selector": ".badge.badge--success.badge--sm",
+          "rule": ".badge--success",
+          "mechanism": "size modifier .badge--sm, 11px Body xs Medium, space-1 and space-2 of padding"
+        },
+        {
+          "style": "Danger",
+          "size": "Small",
+          "selector": ".badge.badge--danger.badge--sm",
+          "rule": ".badge--danger",
+          "mechanism": "size modifier .badge--sm, 11px Body xs Medium, space-1 and space-2 of padding"
         }
       ]
     },
@@ -2167,8 +2353,8 @@
       "note": "An absolutely placed panel opened by js/popover.js, so the review page does not render it."
     },
     "Avatar": {
-      "figmaVariants": 3,
-      "implemented": 3,
+      "figmaVariants": 6,
+      "implemented": 6,
       "base": ".avatar",
       "stateMechanisms": {
         "hover": "not applicable, not interactive",
@@ -2178,21 +2364,45 @@
       "variants": [
         {
           "size": "Small",
+          "type": "Initials",
           "selector": ".avatar.avatar--small",
           "rule": ".avatar--small",
           "mechanism": "32 by 32, Body/SemiBold/body-xs semibold"
         },
         {
           "size": "Medium",
+          "type": "Initials",
           "selector": ".avatar.avatar--medium",
           "rule": ".avatar--medium",
           "mechanism": "40 by 40, Body/SemiBold/body-sm semibold"
         },
         {
           "size": "Large",
+          "type": "Initials",
           "selector": ".avatar.avatar--large",
           "rule": ".avatar--large",
           "mechanism": "56 by 56, Heading/H3"
+        },
+        {
+          "size": "Small",
+          "type": "Image",
+          "selector": ".avatar.avatar--small",
+          "rule": ".avatar__image",
+          "mechanism": "an <img class=\"avatar__image\"> fills the circle (object-fit: cover), the initials are not rendered"
+        },
+        {
+          "size": "Medium",
+          "type": "Image",
+          "selector": ".avatar.avatar--medium",
+          "rule": ".avatar__image",
+          "mechanism": "an <img class=\"avatar__image\"> fills the circle (object-fit: cover), the initials are not rendered"
+        },
+        {
+          "size": "Large",
+          "type": "Image",
+          "selector": ".avatar.avatar--large",
+          "rule": ".avatar__image",
+          "mechanism": "an <img class=\"avatar__image\"> fills the circle (object-fit: cover), the initials are not rendered"
         }
       ],
       "renderOnPage": "avatar"
@@ -2326,6 +2536,32 @@
         }
       ],
       "renderOnPage": "lightbox"
+    },
+    "Logo": {
+      "figmaVariants": 2,
+      "implemented": 2,
+      "base": ".logo",
+      "stateMechanisms": {
+        "hover": "not applicable",
+        "focus": "not applicable",
+        "disabled": "not applicable"
+      },
+      "variants": [
+        {
+          "style": "Light",
+          "selector": ".logo",
+          "rule": ".logo",
+          "mechanism": "the file logos/logo-light-mode.svg, for light surfaces"
+        },
+        {
+          "style": "Dark",
+          "selector": ".logo",
+          "rule": ".logo",
+          "mechanism": "the file logos/logo-dark-mode.svg, for dark surfaces"
+        }
+      ],
+      "renderOnPage": "logo",
+      "note": "The two styles are two image files with the same .logo class (130 by 36). The site header keeps its own .nav__logo-light and .nav__logo-dark swap."
     }
   },
   "codeOnly": [

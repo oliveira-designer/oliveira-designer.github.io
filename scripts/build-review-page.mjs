@@ -50,6 +50,7 @@ const MAP_KEY = {
   Link: 'Link',
   Badge: 'Badge',
   Separator: 'Separator',
+  Logo: 'Logo',
   Lightbox: 'Lightbox',
   'Lightbox close': 'LightboxClose',
   Alert: 'Alert',

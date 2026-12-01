@@ -92,6 +92,7 @@
               <a class="docs-ds-nav__link" href="../components/badge.html">Badge</a>
               <a class="docs-ds-nav__link" href="../components/link.html">Link</a>
               <a class="docs-ds-nav__link" href="../components/separator.html">Separator</a>
+              <a class="docs-ds-nav__link" href="../components/logo.html">Logo</a>
               <a class="docs-ds-nav__link" href="../components/input.html">Input</a>
               <a class="docs-ds-nav__link" href="../components/textarea.html">Textarea</a>
               <a class="docs-ds-nav__link" href="../components/select.html">Select</a>
@@ -100,7 +101,6 @@
               <a class="docs-ds-nav__link" href="../components/switch.html">Switch</a>
               <a class="docs-ds-nav__link" href="../components/alert.html">Alert</a>
               <a class="docs-ds-nav__link" href="../components/toast.html">Toast</a>
-              <a class="docs-ds-nav__link" href="../components/banner.html">Banner</a>
               <a class="docs-ds-nav__link" href="../components/empty-state.html">Empty state</a>
               <a class="docs-ds-nav__link" href="../components/tooltip.html">Tooltip</a>
               <a class="docs-ds-nav__link" href="../components/progress.html">Progress</a>
@@ -133,21 +133,21 @@
           <header class="docs-pagehead">
             <p class="text-label text-tertiary">Review</p>
             <h1 class="text-h1">Component review</h1>
-            <p class="text-body text-secondary docs-lead">Every unit of the Figma components inventory (Hope DS | Core Components, read 2026-11-19) in inventory order, with the real CSS variants where they exist.</p>
+            <p class="text-body text-secondary docs-lead">Every unit of the Figma components inventory (Hope DS | Core Components, read 2026-12-01) in inventory order, with the real CSS variants where they exist.</p>
           </header>
 
           <aside class="docs-note docs-note--banner" role="note">
             <p><strong>Temporary page.</strong> It exists to review what is built and what is missing while the CSS is being restructured. It will be removed once the components are created. Nothing here is a design decision: coverage comes from <code>docs/data/components-map.json</code>, the inventory from <code>docs/data/figma-components-inventory.json</code>, and the stylesheets from <code>docs/data/css-sources.json</code>.</p>
-            <p>35 components, 206 Figma variants, 206 with a CSS class: 35 Complete, 0 Partial, 0 Not created.</p>
+            <p>39 components, 303 Figma variants, 289 with a CSS class: 35 Complete, 0 Partial, 4 Not created.</p>
           </aside>
 
           <section class="docs-group" id="group-primitives" aria-labelledby="group-primitives-title">
-            <h2 class="text-h2" id="group-primitives-title">Primitives <span class="docs-muted">(5 components)</span></h2>
+            <h2 class="text-h2" id="group-primitives-title">Primitives <span class="docs-muted">(6 components)</span></h2>
           <section class="docs-section docs-unit" id="unit-button" aria-labelledby="unit-button-title">
             <h3 class="text-h3" id="unit-button-title">Button</h3>
-            <p class="docs-badges"><span class="badge badge--anchor">28 Figma variants</span> <span class="badge badge--success">CSS 28 / 28</span> <span class="badge badge--success">Complete</span> <a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=11-105" rel="noopener noreferrer">Figma node 11:105</a></p>
-            <h4 class="text-body docs-subhead">Covered variants (28 of 28)</h4>
-            <p class="docs-section__desc">Showing 14: Default and Disabled. Hover and Focus are shared rules per style, see the Button page.</p>
+            <p class="docs-badges"><span class="badge badge--anchor">50 Figma variants</span> <span class="badge badge--success">CSS 50 / 50</span> <span class="badge badge--success">Complete</span> <a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=11-105" rel="noopener noreferrer">Figma node 11:105</a></p>
+            <h4 class="text-body docs-subhead">Covered variants (50 of 50)</h4>
+            <p class="docs-section__desc">Showing 20: Default and Disabled. Hover and Focus are shared rules per style, see the Button page.</p>
             <div class="docs-demo-stack">
             <div class="docs-demo">
               <p class="docs-demo__label text-body-xs-semibold">Style: Primary, Size: Medium, State: Default</p>
@@ -163,6 +163,19 @@
               <p class="docs-demo__caption">Native disabled attribute.</p>
             </div>
             <div class="docs-demo">
+              <p class="docs-demo__label text-body-xs-semibold">Style: Primary, Size: Small, State: Default</p>
+              <div class="docs-demo__stage">
+                <!-- demo:start --><button type="button" class="btn btn--primary btn--sm">View case study</button><!-- demo:end -->
+              </div>
+            </div>
+            <div class="docs-demo">
+              <p class="docs-demo__label text-body-xs-semibold">Style: Primary, Size: Small, State: Disabled</p>
+              <div class="docs-demo__stage">
+                <!-- demo:start --><button type="button" class="btn btn--primary btn--sm" disabled>View case study</button><!-- demo:end -->
+              </div>
+              <p class="docs-demo__caption">Native disabled attribute.</p>
+            </div>
+            <div class="docs-demo">
               <p class="docs-demo__label text-body-xs-semibold">Style: Secondary, Size: Medium, State: Default</p>
               <div class="docs-demo__stage">
                 <!-- demo:start --><button type="button" class="btn btn--secondary">View case study</button><!-- demo:end -->
@@ -172,6 +185,19 @@
               <p class="docs-demo__label text-body-xs-semibold">Style: Secondary, Size: Medium, State: Disabled</p>
               <div class="docs-demo__stage">
                 <!-- demo:start --><button type="button" class="btn btn--secondary" disabled>View case study</button><!-- demo:end -->
+              </div>
+              <p class="docs-demo__caption">Native disabled attribute.</p>
+            </div>
+            <div class="docs-demo">
+              <p class="docs-demo__label text-body-xs-semibold">Style: Secondary, Size: Small, State: Default</p>
+              <div class="docs-demo__stage">
+                <!-- demo:start --><button type="button" class="btn btn--secondary btn--sm">View case study</button><!-- demo:end -->
+              </div>
+            </div>
+            <div class="docs-demo">
+              <p class="docs-demo__label text-body-xs-semibold">Style: Secondary, Size: Small, State: Disabled</p>
+              <div class="docs-demo__stage">
+                <!-- demo:start --><button type="button" class="btn btn--secondary btn--sm" disabled>View case study</button><!-- demo:end -->
               </div>
               <p class="docs-demo__caption">Native disabled attribute.</p>
             </div>
@@ -215,15 +241,15 @@
               <p class="docs-demo__caption">Native disabled attribute.</p>
             </div>
             <div class="docs-demo">
-              <p class="docs-demo__label text-body-xs-semibold">Style: Accent, Size: Medium, State: Default</p>
+              <p class="docs-demo__label text-body-xs-semibold">Style: Inverse, Size: Small, State: Default</p>
               <div class="docs-demo__stage">
-                <!-- demo:start --><button type="button" class="btn btn--accent">View case study</button><!-- demo:end -->
+                <!-- demo:start --><button type="button" class="btn btn--inverse btn--sm">View case study</button><!-- demo:end -->
               </div>
             </div>
             <div class="docs-demo">
-              <p class="docs-demo__label text-body-xs-semibold">Style: Accent, Size: Medium, State: Disabled</p>
+              <p class="docs-demo__label text-body-xs-semibold">Style: Inverse, Size: Small, State: Disabled</p>
               <div class="docs-demo__stage">
-                <!-- demo:start --><button type="button" class="btn btn--accent" disabled>View case study</button><!-- demo:end -->
+                <!-- demo:start --><button type="button" class="btn btn--inverse btn--sm" disabled>View case study</button><!-- demo:end -->
               </div>
               <p class="docs-demo__caption">Native disabled attribute.</p>
             </div>
@@ -240,13 +266,26 @@
               </div>
               <p class="docs-demo__caption">Native disabled attribute.</p>
             </div>
+            <div class="docs-demo">
+              <p class="docs-demo__label text-body-xs-semibold">Style: Destructive, Size: Small, State: Default</p>
+              <div class="docs-demo__stage">
+                <!-- demo:start --><button type="button" class="btn btn--destructive btn--sm">View case study</button><!-- demo:end -->
+              </div>
+            </div>
+            <div class="docs-demo">
+              <p class="docs-demo__label text-body-xs-semibold">Style: Destructive, Size: Small, State: Disabled</p>
+              <div class="docs-demo__stage">
+                <!-- demo:start --><button type="button" class="btn btn--destructive btn--sm" disabled>View case study</button><!-- demo:end -->
+              </div>
+              <p class="docs-demo__caption">Native disabled attribute.</p>
+            </div>
             </div>
           </section>
 
           <section class="docs-section docs-unit" id="unit-icon-button" aria-labelledby="unit-icon-button-title">
             <h3 class="text-h3" id="unit-icon-button-title">Icon Button</h3>
-            <p class="docs-badges"><span class="badge badge--anchor">8 Figma variants</span> <span class="badge badge--success">CSS 8 / 8</span> <span class="badge badge--success">Complete</span> <a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2016-307" rel="noopener noreferrer">Figma node 2016:307</a></p>
-            <p class="docs-section__desc">The 8 covered variants are rendered on <a href="icon-button.html">the Icon Button page</a>.</p>
+            <p class="docs-badges"><span class="badge badge--anchor">40 Figma variants</span> <span class="badge badge--success">CSS 40 / 40</span> <span class="badge badge--success">Complete</span> <a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2016-307" rel="noopener noreferrer">Figma node 2016:307</a></p>
+            <p class="docs-section__desc">The 40 covered variants are rendered on <a href="icon-button.html">the Icon Button page</a>.</p>
           </section>
 
           <section class="docs-section docs-unit" id="unit-link" aria-labelledby="unit-link-title">
@@ -286,37 +325,67 @@
 
           <section class="docs-section docs-unit" id="unit-badge" aria-labelledby="unit-badge-title">
             <h3 class="text-h3" id="unit-badge-title">Badge</h3>
-            <p class="docs-badges"><span class="badge badge--anchor">5 Figma variants</span> <span class="badge badge--success">CSS 5 / 5</span> <span class="badge badge--success">Complete</span> <a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=12-12" rel="noopener noreferrer">Figma node 12:12</a></p>
-            <h4 class="text-body docs-subhead">Covered variants (5 of 5)</h4>
+            <p class="docs-badges"><span class="badge badge--anchor">10 Figma variants</span> <span class="badge badge--success">CSS 10 / 10</span> <span class="badge badge--success">Complete</span> <a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=12-12" rel="noopener noreferrer">Figma node 12:12</a></p>
+            <h4 class="text-body docs-subhead">Covered variants (10 of 10)</h4>
             <div class="docs-demo-stack">
             <div class="docs-demo">
-              <p class="docs-demo__label text-body-xs-semibold">Style: Neutral</p>
+              <p class="docs-demo__label text-body-xs-semibold">Style: Neutral, Size: Medium</p>
               <div class="docs-demo__stage">
                 <!-- demo:start --><span class="badge badge--neutral">Product Strategy</span><!-- demo:end -->
               </div>
             </div>
             <div class="docs-demo">
-              <p class="docs-demo__label text-body-xs-semibold">Style: Ancora</p>
+              <p class="docs-demo__label text-body-xs-semibold">Style: Ancora, Size: Medium</p>
               <div class="docs-demo__stage">
                 <!-- demo:start --><span class="badge badge--anchor">Product Strategy</span><!-- demo:end -->
               </div>
             </div>
             <div class="docs-demo">
-              <p class="docs-demo__label text-body-xs-semibold">Style: Solar</p>
+              <p class="docs-demo__label text-body-xs-semibold">Style: Solar, Size: Medium</p>
               <div class="docs-demo__stage">
                 <!-- demo:start --><span class="badge badge--solar">Product Strategy</span><!-- demo:end -->
               </div>
             </div>
             <div class="docs-demo">
-              <p class="docs-demo__label text-body-xs-semibold">Style: Success</p>
+              <p class="docs-demo__label text-body-xs-semibold">Style: Success, Size: Medium</p>
               <div class="docs-demo__stage">
                 <!-- demo:start --><span class="badge badge--success">Product Strategy</span><!-- demo:end -->
               </div>
             </div>
             <div class="docs-demo">
-              <p class="docs-demo__label text-body-xs-semibold">Style: Danger</p>
+              <p class="docs-demo__label text-body-xs-semibold">Style: Danger, Size: Medium</p>
               <div class="docs-demo__stage">
                 <!-- demo:start --><span class="badge badge--danger">Product Strategy</span><!-- demo:end -->
+              </div>
+            </div>
+            <div class="docs-demo">
+              <p class="docs-demo__label text-body-xs-semibold">Style: Neutral, Size: Small</p>
+              <div class="docs-demo__stage">
+                <!-- demo:start --><span class="badge badge--neutral badge--sm">Product Strategy</span><!-- demo:end -->
+              </div>
+            </div>
+            <div class="docs-demo">
+              <p class="docs-demo__label text-body-xs-semibold">Style: Ancora, Size: Small</p>
+              <div class="docs-demo__stage">
+                <!-- demo:start --><span class="badge badge--anchor badge--sm">Product Strategy</span><!-- demo:end -->
+              </div>
+            </div>
+            <div class="docs-demo">
+              <p class="docs-demo__label text-body-xs-semibold">Style: Solar, Size: Small</p>
+              <div class="docs-demo__stage">
+                <!-- demo:start --><span class="badge badge--solar badge--sm">Product Strategy</span><!-- demo:end -->
+              </div>
+            </div>
+            <div class="docs-demo">
+              <p class="docs-demo__label text-body-xs-semibold">Style: Success, Size: Small</p>
+              <div class="docs-demo__stage">
+                <!-- demo:start --><span class="badge badge--success badge--sm">Product Strategy</span><!-- demo:end -->
+              </div>
+            </div>
+            <div class="docs-demo">
+              <p class="docs-demo__label text-body-xs-semibold">Style: Danger, Size: Small</p>
+              <div class="docs-demo__stage">
+                <!-- demo:start --><span class="badge badge--danger badge--sm">Product Strategy</span><!-- demo:end -->
               </div>
             </div>
             </div>
@@ -335,14 +404,20 @@
             </div>
             </div>
           </section>
+
+          <section class="docs-section docs-unit" id="unit-logo" aria-labelledby="unit-logo-title">
+            <h3 class="text-h3" id="unit-logo-title">Logo</h3>
+            <p class="docs-badges"><span class="badge badge--anchor">2 Figma variants</span> <span class="badge badge--success">CSS 2 / 2</span> <span class="badge badge--success">Complete</span> <a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2674-13" rel="noopener noreferrer">Figma node 2674:13</a></p>
+            <p class="docs-section__desc">The 2 covered variants are rendered on <a href="logo.html">the Logo page</a>.</p>
+          </section>
           </section>
 
           <section class="docs-group" id="group-forms" aria-labelledby="group-forms-title">
             <h2 class="text-h2" id="group-forms-title">Forms <span class="docs-muted">(6 components)</span></h2>
           <section class="docs-section docs-unit" id="unit-input" aria-labelledby="unit-input-title">
             <h3 class="text-h3" id="unit-input-title">Input</h3>
-            <p class="docs-badges"><span class="badge badge--anchor">10 Figma variants</span> <span class="badge badge--success">CSS 10 / 10</span> <span class="badge badge--success">Complete</span> <a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2323-317" rel="noopener noreferrer">Figma node 2323:317</a></p>
-            <p class="docs-section__desc">The 10 covered variants are rendered on <a href="input.html">the Input page</a>.</p>
+            <p class="docs-badges"><span class="badge badge--anchor">20 Figma variants</span> <span class="badge badge--success">CSS 20 / 20</span> <span class="badge badge--success">Complete</span> <a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2323-317" rel="noopener noreferrer">Figma node 2323:317</a></p>
+            <p class="docs-section__desc">The 20 covered variants are rendered on <a href="input.html">the Input page</a>.</p>
           </section>
 
           <section class="docs-section docs-unit" id="unit-textarea" aria-labelledby="unit-textarea-title">
@@ -353,8 +428,8 @@
 
           <section class="docs-section docs-unit" id="unit-select" aria-labelledby="unit-select-title">
             <h3 class="text-h3" id="unit-select-title">Select</h3>
-            <p class="docs-badges"><span class="badge badge--anchor">10 Figma variants</span> <span class="badge badge--success">CSS 10 / 10</span> <span class="badge badge--success">Complete</span> <a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2402-315" rel="noopener noreferrer">Figma node 2402:315</a></p>
-            <p class="docs-section__desc">The 10 covered variants are rendered on <a href="select.html">the Select page</a>.</p>
+            <p class="docs-badges"><span class="badge badge--anchor">20 Figma variants</span> <span class="badge badge--success">CSS 20 / 20</span> <span class="badge badge--success">Complete</span> <a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2402-315" rel="noopener noreferrer">Figma node 2402:315</a></p>
+            <p class="docs-section__desc">The 20 covered variants are rendered on <a href="select.html">the Select page</a>.</p>
           </section>
 
           <section class="docs-section docs-unit" id="unit-checkbox" aria-labelledby="unit-checkbox-title">
@@ -377,21 +452,7 @@
           </section>
 
           <section class="docs-group" id="group-feedback" aria-labelledby="group-feedback-title">
-            <h2 class="text-h2" id="group-feedback-title">Feedback <span class="docs-muted">(8 components)</span></h2>
-          <section class="docs-section docs-unit" id="unit-banner" aria-labelledby="unit-banner-title">
-            <h3 class="text-h3" id="unit-banner-title">Banner</h3>
-            <p class="docs-badges"><span class="badge badge--anchor">1 Figma variant</span> <span class="badge badge--success">CSS 1 / 1</span> <span class="badge badge--success">Complete</span> <a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2044-618" rel="noopener noreferrer">Figma node 2044:618</a></p>
-            <h4 class="text-body docs-subhead">Covered variants (1 of 1)</h4>
-            <div class="docs-demo-stack">
-            <div class="docs-demo">
-              <p class="docs-demo__label text-body-xs-semibold">Type: Notice</p>
-              <div class="docs-demo__stage">
-                <!-- demo:start --><div class="banner" role="status"><span class="banner__text">This case study is being finalized.</span></div><!-- demo:end -->
-              </div>
-            </div>
-            </div>
-          </section>
-
+            <h2 class="text-h2" id="group-feedback-title">Feedback <span class="docs-muted">(7 components)</span></h2>
           <section class="docs-section docs-unit" id="unit-alert" aria-labelledby="unit-alert-title">
             <h3 class="text-h3" id="unit-alert-title">Alert</h3>
             <p class="docs-badges"><span class="badge badge--anchor">4 Figma variants</span> <span class="badge badge--success">CSS 4 / 4</span> <span class="badge badge--success">Complete</span> <a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2407-277" rel="noopener noreferrer">Figma node 2407:277</a></p>
@@ -436,11 +497,19 @@
           </section>
 
           <section class="docs-group" id="group-navigation" aria-labelledby="group-navigation-title">
-            <h2 class="text-h2" id="group-navigation-title">Navigation <span class="docs-muted">(5 components)</span></h2>
+            <h2 class="text-h2" id="group-navigation-title">Navigation <span class="docs-muted">(7 components)</span></h2>
           <section class="docs-section docs-unit" id="unit-tab" aria-labelledby="unit-tab-title">
             <h3 class="text-h3" id="unit-tab-title">Tab</h3>
             <p class="docs-badges"><span class="badge badge--anchor">8 Figma variants</span> <span class="badge badge--success">CSS 8 / 8</span> <span class="badge badge--success">Complete</span> <a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2412-20" rel="noopener noreferrer">Figma node 2412:20</a></p>
             <p class="docs-section__desc">The 8 covered variants are rendered on <a href="tabs.html">the Tab page</a>.</p>
+          </section>
+
+          <section class="docs-section docs-unit" id="unit-tab-group" aria-labelledby="unit-tab-group-title">
+            <h3 class="text-h3" id="unit-tab-group-title">Tab group</h3>
+            <p class="docs-badges"><span class="badge badge--anchor">1 Figma variant</span> <span class="badge badge--neutral">CSS 0 / 1</span> <span class="badge badge--neutral">Not created</span> <a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2648-1494" rel="noopener noreferrer">Figma node 2648:1494</a></p>
+            <p class="docs-placeholder">Not created</p>
+            <h4 class="text-body docs-subhead">Missing variants</h4>
+            <p class="docs-section__desc">All 1 variant (other properties: ).</p>
           </section>
 
           <section class="docs-section docs-unit" id="unit-breadcrumb-item" aria-labelledby="unit-breadcrumb-item-title">
@@ -453,6 +522,14 @@
             <h3 class="text-h3" id="unit-pagination-item-title">Pagination item</h3>
             <p class="docs-badges"><span class="badge badge--anchor">14 Figma variants</span> <span class="badge badge--success">CSS 14 / 14</span> <span class="badge badge--success">Complete</span> <a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2413-261" rel="noopener noreferrer">Figma node 2413:261</a></p>
             <p class="docs-section__desc">The 14 covered variants are rendered on <a href="pagination.html">the Pagination item page</a>.</p>
+          </section>
+
+          <section class="docs-section docs-unit" id="unit-pagination" aria-labelledby="unit-pagination-title">
+            <h3 class="text-h3" id="unit-pagination-title">Pagination</h3>
+            <p class="docs-badges"><span class="badge badge--anchor">1 Figma variant</span> <span class="badge badge--neutral">CSS 0 / 1</span> <span class="badge badge--neutral">Not created</span> <a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2648-1549" rel="noopener noreferrer">Figma node 2648:1549</a></p>
+            <p class="docs-placeholder">Not created</p>
+            <h4 class="text-body docs-subhead">Missing variants</h4>
+            <p class="docs-section__desc">All 1 variant (other properties: ).</p>
           </section>
 
           <section class="docs-section docs-unit" id="unit-menu-item" aria-labelledby="unit-menu-item-title">
@@ -469,7 +546,7 @@
           </section>
 
           <section class="docs-group" id="group-overlays-and-data" aria-labelledby="group-overlays-and-data-title">
-            <h2 class="text-h2" id="group-overlays-and-data-title">Overlays and data <span class="docs-muted">(11 components)</span></h2>
+            <h2 class="text-h2" id="group-overlays-and-data-title">Overlays and data <span class="docs-muted">(13 components)</span></h2>
           <section class="docs-section docs-unit" id="unit-modal" aria-labelledby="unit-modal-title">
             <h3 class="text-h3" id="unit-modal-title">Modal</h3>
             <p class="docs-badges"><span class="badge badge--anchor">1 Figma variant</span> <span class="badge badge--success">CSS 1 / 1</span> <span class="badge badge--success">Complete</span> <a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2413-472" rel="noopener noreferrer">Figma node 2413:472</a></p>
@@ -502,8 +579,8 @@
 
           <section class="docs-section docs-unit" id="unit-avatar" aria-labelledby="unit-avatar-title">
             <h3 class="text-h3" id="unit-avatar-title">Avatar</h3>
-            <p class="docs-badges"><span class="badge badge--anchor">3 Figma variants</span> <span class="badge badge--success">CSS 3 / 3</span> <span class="badge badge--success">Complete</span> <a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2413-755" rel="noopener noreferrer">Figma node 2413:755</a></p>
-            <p class="docs-section__desc">The 3 covered variants are rendered on <a href="avatar.html">the Avatar page</a>.</p>
+            <p class="docs-badges"><span class="badge badge--anchor">6 Figma variants</span> <span class="badge badge--success">CSS 6 / 6</span> <span class="badge badge--success">Complete</span> <a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2413-755" rel="noopener noreferrer">Figma node 2413:755</a></p>
+            <p class="docs-section__desc">The 6 covered variants are rendered on <a href="avatar.html">the Avatar page</a>.</p>
           </section>
 
           <section class="docs-section docs-unit" id="unit-tag" aria-labelledby="unit-tag-title">
@@ -590,6 +667,22 @@
             </div>
             </div>
           </section>
+
+          <section class="docs-section docs-unit" id="unit-bar-row" aria-labelledby="unit-bar-row-title">
+            <h3 class="text-h3" id="unit-bar-row-title">Bar row</h3>
+            <p class="docs-badges"><span class="badge badge--anchor">11 Figma variants</span> <span class="badge badge--neutral">CSS 0 / 11</span> <span class="badge badge--neutral">Not created</span> <a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2685-58" rel="noopener noreferrer">Figma node 2685:58</a></p>
+            <p class="docs-placeholder">Not created</p>
+            <h4 class="text-body docs-subhead">Missing variants</h4>
+            <p class="docs-section__desc">All 11 variants (Fill: 40, 0, 10, 20, 30, 50, 60, 70, 80, 90, 100; other properties: Label, Value).</p>
+          </section>
+
+          <section class="docs-section docs-unit" id="unit-chart" aria-labelledby="unit-chart-title">
+            <h3 class="text-h3" id="unit-chart-title">Chart</h3>
+            <p class="docs-badges"><span class="badge badge--anchor">1 Figma variant</span> <span class="badge badge--neutral">CSS 0 / 1</span> <span class="badge badge--neutral">Not created</span> <a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2686-2" rel="noopener noreferrer">Figma node 2686:2</a></p>
+            <p class="docs-placeholder">Not created</p>
+            <h4 class="text-body docs-subhead">Missing variants</h4>
+            <p class="docs-section__desc">All 1 variant (other properties: Title, Description, Show description, Footer, Show footer).</p>
+          </section>
           </section>
 
           <section class="docs-section" id="not-static" aria-labelledby="not-static-title">
@@ -621,8 +714,8 @@
       <tr data-unit-row="Button">
         <th scope="row" class="data-table__row-header"><a href="#unit-button">Button</a></th>
         <td class="data-table__cell">Primitives</td>
-        <td class="data-table__cell data-table__cell--end">28</td>
-        <td class="data-table__cell data-table__cell--end">28</td>
+        <td class="data-table__cell data-table__cell--end">50</td>
+        <td class="data-table__cell data-table__cell--end">50</td>
         <td class="data-table__cell"><span class="badge badge--success">Complete</span></td>
         <td class="data-table__cell"><span class="docs-muted">none</span></td>
         <td class="data-table__cell"><a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=11-105" rel="noopener noreferrer">11:105</a></td>
@@ -630,8 +723,8 @@
       <tr data-unit-row="Icon Button">
         <th scope="row" class="data-table__row-header"><a href="#unit-icon-button">Icon Button</a></th>
         <td class="data-table__cell">Primitives</td>
-        <td class="data-table__cell data-table__cell--end">8</td>
-        <td class="data-table__cell data-table__cell--end">8</td>
+        <td class="data-table__cell data-table__cell--end">40</td>
+        <td class="data-table__cell data-table__cell--end">40</td>
         <td class="data-table__cell"><span class="badge badge--success">Complete</span></td>
         <td class="data-table__cell"><span class="docs-muted">none</span></td>
         <td class="data-table__cell"><a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2016-307" rel="noopener noreferrer">2016:307</a></td>
@@ -648,8 +741,8 @@
       <tr data-unit-row="Badge">
         <th scope="row" class="data-table__row-header"><a href="#unit-badge">Badge</a></th>
         <td class="data-table__cell">Primitives</td>
-        <td class="data-table__cell data-table__cell--end">5</td>
-        <td class="data-table__cell data-table__cell--end">5</td>
+        <td class="data-table__cell data-table__cell--end">10</td>
+        <td class="data-table__cell data-table__cell--end">10</td>
         <td class="data-table__cell"><span class="badge badge--success">Complete</span></td>
         <td class="data-table__cell"><span class="docs-muted">none</span></td>
         <td class="data-table__cell"><a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=12-12" rel="noopener noreferrer">12:12</a></td>
@@ -663,11 +756,20 @@
         <td class="data-table__cell"><span class="docs-muted">none</span></td>
         <td class="data-table__cell"><a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2096-1918" rel="noopener noreferrer">2096:1918</a></td>
       </tr>
+      <tr data-unit-row="Logo">
+        <th scope="row" class="data-table__row-header"><a href="#unit-logo">Logo</a></th>
+        <td class="data-table__cell">Primitives</td>
+        <td class="data-table__cell data-table__cell--end">2</td>
+        <td class="data-table__cell data-table__cell--end">2</td>
+        <td class="data-table__cell"><span class="badge badge--success">Complete</span></td>
+        <td class="data-table__cell"><span class="docs-muted">none</span></td>
+        <td class="data-table__cell"><a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2674-13" rel="noopener noreferrer">2674:13</a></td>
+      </tr>
       <tr data-unit-row="Input">
         <th scope="row" class="data-table__row-header"><a href="#unit-input">Input</a></th>
         <td class="data-table__cell">Forms</td>
-        <td class="data-table__cell data-table__cell--end">10</td>
-        <td class="data-table__cell data-table__cell--end">10</td>
+        <td class="data-table__cell data-table__cell--end">20</td>
+        <td class="data-table__cell data-table__cell--end">20</td>
         <td class="data-table__cell"><span class="badge badge--success">Complete</span></td>
         <td class="data-table__cell"><span class="docs-muted">none</span></td>
         <td class="data-table__cell"><a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2323-317" rel="noopener noreferrer">2323:317</a></td>
@@ -684,8 +786,8 @@
       <tr data-unit-row="Select">
         <th scope="row" class="data-table__row-header"><a href="#unit-select">Select</a></th>
         <td class="data-table__cell">Forms</td>
-        <td class="data-table__cell data-table__cell--end">10</td>
-        <td class="data-table__cell data-table__cell--end">10</td>
+        <td class="data-table__cell data-table__cell--end">20</td>
+        <td class="data-table__cell data-table__cell--end">20</td>
         <td class="data-table__cell"><span class="badge badge--success">Complete</span></td>
         <td class="data-table__cell">Input, Menu</td>
         <td class="data-table__cell"><a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2402-315" rel="noopener noreferrer">2402:315</a></td>
@@ -716,15 +818,6 @@
         <td class="data-table__cell"><span class="badge badge--success">Complete</span></td>
         <td class="data-table__cell"><span class="docs-muted">none</span></td>
         <td class="data-table__cell"><a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2402-51" rel="noopener noreferrer">2402:51</a></td>
-      </tr>
-      <tr data-unit-row="Banner">
-        <th scope="row" class="data-table__row-header"><a href="#unit-banner">Banner</a></th>
-        <td class="data-table__cell">Feedback</td>
-        <td class="data-table__cell data-table__cell--end">1</td>
-        <td class="data-table__cell data-table__cell--end">1</td>
-        <td class="data-table__cell"><span class="badge badge--success">Complete</span></td>
-        <td class="data-table__cell">Badge</td>
-        <td class="data-table__cell"><a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2044-618" rel="noopener noreferrer">2044:618</a></td>
       </tr>
       <tr data-unit-row="Alert">
         <th scope="row" class="data-table__row-header"><a href="#unit-alert">Alert</a></th>
@@ -798,6 +891,15 @@
         <td class="data-table__cell"><span class="docs-muted">none</span></td>
         <td class="data-table__cell"><a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2412-20" rel="noopener noreferrer">2412:20</a></td>
       </tr>
+      <tr data-unit-row="Tab group">
+        <th scope="row" class="data-table__row-header"><a href="#unit-tab-group">Tab group</a></th>
+        <td class="data-table__cell">Navigation</td>
+        <td class="data-table__cell data-table__cell--end">1</td>
+        <td class="data-table__cell data-table__cell--end">0</td>
+        <td class="data-table__cell"><span class="badge badge--neutral">Not created</span></td>
+        <td class="data-table__cell"><span class="docs-muted">none</span></td>
+        <td class="data-table__cell"><a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2648-1494" rel="noopener noreferrer">2648:1494</a></td>
+      </tr>
       <tr data-unit-row="Breadcrumb item">
         <th scope="row" class="data-table__row-header"><a href="#unit-breadcrumb-item">Breadcrumb item</a></th>
         <td class="data-table__cell">Navigation</td>
@@ -815,6 +917,15 @@
         <td class="data-table__cell"><span class="badge badge--success">Complete</span></td>
         <td class="data-table__cell"><span class="docs-muted">none</span></td>
         <td class="data-table__cell"><a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2413-261" rel="noopener noreferrer">2413:261</a></td>
+      </tr>
+      <tr data-unit-row="Pagination">
+        <th scope="row" class="data-table__row-header"><a href="#unit-pagination">Pagination</a></th>
+        <td class="data-table__cell">Navigation</td>
+        <td class="data-table__cell data-table__cell--end">1</td>
+        <td class="data-table__cell data-table__cell--end">0</td>
+        <td class="data-table__cell"><span class="badge badge--neutral">Not created</span></td>
+        <td class="data-table__cell"><span class="docs-muted">none</span></td>
+        <td class="data-table__cell"><a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2648-1549" rel="noopener noreferrer">2648:1549</a></td>
       </tr>
       <tr data-unit-row="Menu item">
         <th scope="row" class="data-table__row-header"><a href="#unit-menu-item">Menu item</a></th>
@@ -849,7 +960,7 @@
         <td class="data-table__cell data-table__cell--end">1</td>
         <td class="data-table__cell data-table__cell--end">1</td>
         <td class="data-table__cell"><span class="badge badge--success">Complete</span></td>
-        <td class="data-table__cell">Button, Modal</td>
+        <td class="data-table__cell"><span class="docs-muted">none</span></td>
         <td class="data-table__cell"><a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2602-134" rel="noopener noreferrer">2602:134</a></td>
       </tr>
       <tr data-unit-row="Popover">
@@ -882,8 +993,8 @@
       <tr data-unit-row="Avatar">
         <th scope="row" class="data-table__row-header"><a href="#unit-avatar">Avatar</a></th>
         <td class="data-table__cell">Overlays and data</td>
-        <td class="data-table__cell data-table__cell--end">3</td>
-        <td class="data-table__cell data-table__cell--end">3</td>
+        <td class="data-table__cell data-table__cell--end">6</td>
+        <td class="data-table__cell data-table__cell--end">6</td>
         <td class="data-table__cell"><span class="badge badge--success">Complete</span></td>
         <td class="data-table__cell"><span class="docs-muted">none</span></td>
         <td class="data-table__cell"><a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2413-755" rel="noopener noreferrer">2413:755</a></td>
@@ -933,12 +1044,30 @@
         <td class="data-table__cell"><span class="docs-muted">none</span></td>
         <td class="data-table__cell"><a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2525-16" rel="noopener noreferrer">2525:16</a></td>
       </tr>
+      <tr data-unit-row="Bar row">
+        <th scope="row" class="data-table__row-header"><a href="#unit-bar-row">Bar row</a></th>
+        <td class="data-table__cell">Overlays and data</td>
+        <td class="data-table__cell data-table__cell--end">11</td>
+        <td class="data-table__cell data-table__cell--end">0</td>
+        <td class="data-table__cell"><span class="badge badge--neutral">Not created</span></td>
+        <td class="data-table__cell"><span class="docs-muted">none</span></td>
+        <td class="data-table__cell"><a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2685-58" rel="noopener noreferrer">2685:58</a></td>
+      </tr>
+      <tr data-unit-row="Chart">
+        <th scope="row" class="data-table__row-header"><a href="#unit-chart">Chart</a></th>
+        <td class="data-table__cell">Overlays and data</td>
+        <td class="data-table__cell data-table__cell--end">1</td>
+        <td class="data-table__cell data-table__cell--end">0</td>
+        <td class="data-table__cell"><span class="badge badge--neutral">Not created</span></td>
+        <td class="data-table__cell">Bar row</td>
+        <td class="data-table__cell"><a href="https://www.figma.com/design/U6ThTndTKYSJKkd0XqaSdV?node-id=2686-2" rel="noopener noreferrer">2686:2</a></td>
+      </tr>
       <tr class="docs-row--total" data-totals-row>
         <th scope="row" class="data-table__row-header">Total</th>
-        <td class="data-table__cell">35 components</td>
-        <td class="data-table__cell data-table__cell--end">206</td>
-        <td class="data-table__cell data-table__cell--end">206</td>
-        <td class="data-table__cell">35 Complete, 0 Partial, 0 Not created</td>
+        <td class="data-table__cell">39 components</td>
+        <td class="data-table__cell data-table__cell--end">303</td>
+        <td class="data-table__cell data-table__cell--end">289</td>
+        <td class="data-table__cell">35 Complete, 0 Partial, 4 Not created</td>
         <td class="data-table__cell"><span class="docs-muted">suggestion, not a Figma fact</span></td>
         <td class="data-table__cell"></td>
       </tr>

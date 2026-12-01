@@ -92,6 +92,7 @@
               <a class="docs-ds-nav__link" href="../components/badge.html">Badge</a>
               <a class="docs-ds-nav__link" href="../components/link.html">Link</a>
               <a class="docs-ds-nav__link" href="../components/separator.html">Separator</a>
+              <a class="docs-ds-nav__link" href="../components/logo.html">Logo</a>
               <a class="docs-ds-nav__link" href="../components/input.html" aria-current="page">Input</a>
               <a class="docs-ds-nav__link" href="../components/textarea.html">Textarea</a>
               <a class="docs-ds-nav__link" href="../components/select.html">Select</a>
@@ -140,12 +141,12 @@
               <div class="docs-ds-preview">
                 <!-- demo:start --><div class="field">
                     <label class="field__label" for="in-empty">Name</label>
-                    <input class="input" id="in-empty" type="text" placeholder="Your name" aria-describedby="in-empty-help">
+                    <input class="input" id="in-empty" type="text" placeholder="Placeholder text" aria-describedby="in-empty-help">
                     <p class="field__help" id="in-empty-help">Helper text</p>
                   </div>
                   <div class="field">
                     <label class="field__label" for="in-filled">Name</label>
-                    <input class="input" id="in-filled" type="text" value="Renan" aria-describedby="in-filled-help">
+                    <input class="input" id="in-filled" type="text" value="Value" aria-describedby="in-filled-help">
                     <p class="field__help" id="in-filled-help">Helper text</p>
                   </div>
                   <div class="field">
@@ -163,17 +164,17 @@
                   </div>
                   <div class="field">
                     <label class="field__label" for="in-disabled">Name</label>
-                    <input class="input" id="in-disabled" type="text" placeholder="Your name" aria-describedby="in-disabled-help" disabled>
+                    <input class="input" id="in-disabled" type="text" placeholder="Placeholder text" aria-describedby="in-disabled-help" disabled>
                     <p class="field__help" id="in-disabled-help">Helper text</p>
                   </div>
                   <div class="field">
                     <label class="field__label" for="in-disabled-filled">Name</label>
-                    <input class="input" id="in-disabled-filled" type="text" value="Renan" aria-describedby="in-disabled-filled-help" disabled>
+                    <input class="input" id="in-disabled-filled" type="text" value="Value" aria-describedby="in-disabled-filled-help" disabled>
                     <p class="field__help" id="in-disabled-filled-help">Helper text</p>
                   </div>
                   <div class="field">
                     <label class="field__label" for="in-small">Name</label>
-                    <input class="input input--sm" id="in-small" type="text" placeholder="Your name" aria-describedby="in-small-help">
+                    <input class="input input--sm" id="in-small" type="text" placeholder="Placeholder text" aria-describedby="in-small-help">
                     <p class="field__help" id="in-small-help">Helper text</p>
                   </div><!-- demo:end -->
               </div>
@@ -182,12 +183,12 @@
               <summary>HTML</summary>
 <pre class="docs-ds-code__block">&lt;div class=&quot;field&quot;&gt;
   &lt;label class=&quot;field__label&quot; for=&quot;in-empty&quot;&gt;Name&lt;/label&gt;
-  &lt;input class=&quot;input&quot; id=&quot;in-empty&quot; type=&quot;text&quot; placeholder=&quot;Your name&quot; aria-describedby=&quot;in-empty-help&quot;&gt;
+  &lt;input class=&quot;input&quot; id=&quot;in-empty&quot; type=&quot;text&quot; placeholder=&quot;Placeholder text&quot; aria-describedby=&quot;in-empty-help&quot;&gt;
   &lt;p class=&quot;field__help&quot; id=&quot;in-empty-help&quot;&gt;Helper text&lt;/p&gt;
 &lt;/div&gt;
 &lt;div class=&quot;field&quot;&gt;
   &lt;label class=&quot;field__label&quot; for=&quot;in-filled&quot;&gt;Name&lt;/label&gt;
-  &lt;input class=&quot;input&quot; id=&quot;in-filled&quot; type=&quot;text&quot; value=&quot;Renan&quot; aria-describedby=&quot;in-filled-help&quot;&gt;
+  &lt;input class=&quot;input&quot; id=&quot;in-filled&quot; type=&quot;text&quot; value=&quot;Value&quot; aria-describedby=&quot;in-filled-help&quot;&gt;
   &lt;p class=&quot;field__help&quot; id=&quot;in-filled-help&quot;&gt;Helper text&lt;/p&gt;
 &lt;/div&gt;
 &lt;div class=&quot;field&quot;&gt;
@@ -205,17 +206,17 @@
 &lt;/div&gt;
 &lt;div class=&quot;field&quot;&gt;
   &lt;label class=&quot;field__label&quot; for=&quot;in-disabled&quot;&gt;Name&lt;/label&gt;
-  &lt;input class=&quot;input&quot; id=&quot;in-disabled&quot; type=&quot;text&quot; placeholder=&quot;Your name&quot; aria-describedby=&quot;in-disabled-help&quot; disabled&gt;
+  &lt;input class=&quot;input&quot; id=&quot;in-disabled&quot; type=&quot;text&quot; placeholder=&quot;Placeholder text&quot; aria-describedby=&quot;in-disabled-help&quot; disabled&gt;
   &lt;p class=&quot;field__help&quot; id=&quot;in-disabled-help&quot;&gt;Helper text&lt;/p&gt;
 &lt;/div&gt;
 &lt;div class=&quot;field&quot;&gt;
   &lt;label class=&quot;field__label&quot; for=&quot;in-disabled-filled&quot;&gt;Name&lt;/label&gt;
-  &lt;input class=&quot;input&quot; id=&quot;in-disabled-filled&quot; type=&quot;text&quot; value=&quot;Renan&quot; aria-describedby=&quot;in-disabled-filled-help&quot; disabled&gt;
+  &lt;input class=&quot;input&quot; id=&quot;in-disabled-filled&quot; type=&quot;text&quot; value=&quot;Value&quot; aria-describedby=&quot;in-disabled-filled-help&quot; disabled&gt;
   &lt;p class=&quot;field__help&quot; id=&quot;in-disabled-filled-help&quot;&gt;Helper text&lt;/p&gt;
 &lt;/div&gt;
 &lt;div class=&quot;field&quot;&gt;
   &lt;label class=&quot;field__label&quot; for=&quot;in-small&quot;&gt;Name&lt;/label&gt;
-  &lt;input class=&quot;input input--sm&quot; id=&quot;in-small&quot; type=&quot;text&quot; placeholder=&quot;Your name&quot; aria-describedby=&quot;in-small-help&quot;&gt;
+  &lt;input class=&quot;input input--sm&quot; id=&quot;in-small&quot; type=&quot;text&quot; placeholder=&quot;Placeholder text&quot; aria-describedby=&quot;in-small-help&quot;&gt;
   &lt;p class=&quot;field__help&quot; id=&quot;in-small-help&quot;&gt;Helper text&lt;/p&gt;
 &lt;/div&gt;</pre>
             </details>

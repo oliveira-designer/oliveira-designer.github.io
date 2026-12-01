@@ -92,6 +92,7 @@
               <a class="docs-ds-nav__link" href="../components/badge.html">Badge</a>
               <a class="docs-ds-nav__link" href="../components/link.html">Link</a>
               <a class="docs-ds-nav__link" href="../components/separator.html">Separator</a>
+              <a class="docs-ds-nav__link" href="../components/logo.html">Logo</a>
               <a class="docs-ds-nav__link" href="../components/input.html">Input</a>
               <a class="docs-ds-nav__link" href="../components/textarea.html">Textarea</a>
               <a class="docs-ds-nav__link" href="../components/select.html">Select</a>
@@ -131,7 +132,7 @@
         <div class="docs-ds-content">
           <header class="docs-ds-head">
             <h1 class="text-h1">Icon Button</h1>
-            <p class="docs-ds-desc">A round button with one 24px icon, 44 by 44 (Medium) or 36 by 36 (Small), in Primary, Secondary, Ghost and Destructive, with Default, Hover, Focus and Disabled. It has no visible text, so it needs an accessible name.</p>
+            <p class="docs-ds-desc">A round button with one 24px icon, 44 by 44 (Medium) or 36 by 36 (Small), in Primary, Secondary, Ghost and Destructive, with Default, Loading, Hover, Focus and Disabled. It has no visible text, so it needs an accessible name.</p>
           </header>
 
           <section class="docs-ds-section" id="example" aria-labelledby="example-title">
@@ -167,6 +168,30 @@
                   </button>
                   <button type="button" class="icon-btn icon-btn--destructive icon-btn--sm" aria-label="Delete item">
                     <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg>
+                  </button>
+                  <button type="button" class="icon-btn icon-btn--primary" aria-busy="true" aria-label="Add item">
+                    <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg>
+                  </button>
+                  <button type="button" class="icon-btn icon-btn--secondary" aria-busy="true" aria-label="Add item">
+                    <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg>
+                  </button>
+                  <button type="button" class="icon-btn icon-btn--ghost" aria-busy="true" aria-label="Add item">
+                    <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg>
+                  </button>
+                  <button type="button" class="icon-btn icon-btn--destructive" aria-busy="true" aria-label="Add item">
+                    <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg>
+                  </button>
+                  <button type="button" class="icon-btn icon-btn--primary icon-btn--sm" aria-busy="true" aria-label="Add item">
+                    <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg>
+                  </button>
+                  <button type="button" class="icon-btn icon-btn--secondary icon-btn--sm" aria-busy="true" aria-label="Add item">
+                    <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg>
+                  </button>
+                  <button type="button" class="icon-btn icon-btn--ghost icon-btn--sm" aria-busy="true" aria-label="Add item">
+                    <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg>
+                  </button>
+                  <button type="button" class="icon-btn icon-btn--destructive icon-btn--sm" aria-busy="true" aria-label="Add item">
+                    <svg class="icon" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"/></svg>
                   </button><!-- demo:end -->
               </div>
             </div>
@@ -200,6 +225,30 @@
   &lt;svg class=&quot;icon&quot; viewBox=&quot;0 0 256 256&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z&quot;/&gt;&lt;/svg&gt;
 &lt;/button&gt;
 &lt;button type=&quot;button&quot; class=&quot;icon-btn icon-btn--destructive icon-btn--sm&quot; aria-label=&quot;Delete item&quot;&gt;
+  &lt;svg class=&quot;icon&quot; viewBox=&quot;0 0 256 256&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z&quot;/&gt;&lt;/svg&gt;
+&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;icon-btn icon-btn--primary&quot; aria-busy=&quot;true&quot; aria-label=&quot;Add item&quot;&gt;
+  &lt;svg class=&quot;icon&quot; viewBox=&quot;0 0 256 256&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z&quot;/&gt;&lt;/svg&gt;
+&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;icon-btn icon-btn--secondary&quot; aria-busy=&quot;true&quot; aria-label=&quot;Add item&quot;&gt;
+  &lt;svg class=&quot;icon&quot; viewBox=&quot;0 0 256 256&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z&quot;/&gt;&lt;/svg&gt;
+&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;icon-btn icon-btn--ghost&quot; aria-busy=&quot;true&quot; aria-label=&quot;Add item&quot;&gt;
+  &lt;svg class=&quot;icon&quot; viewBox=&quot;0 0 256 256&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z&quot;/&gt;&lt;/svg&gt;
+&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;icon-btn icon-btn--destructive&quot; aria-busy=&quot;true&quot; aria-label=&quot;Add item&quot;&gt;
+  &lt;svg class=&quot;icon&quot; viewBox=&quot;0 0 256 256&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z&quot;/&gt;&lt;/svg&gt;
+&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;icon-btn icon-btn--primary icon-btn--sm&quot; aria-busy=&quot;true&quot; aria-label=&quot;Add item&quot;&gt;
+  &lt;svg class=&quot;icon&quot; viewBox=&quot;0 0 256 256&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z&quot;/&gt;&lt;/svg&gt;
+&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;icon-btn icon-btn--secondary icon-btn--sm&quot; aria-busy=&quot;true&quot; aria-label=&quot;Add item&quot;&gt;
+  &lt;svg class=&quot;icon&quot; viewBox=&quot;0 0 256 256&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z&quot;/&gt;&lt;/svg&gt;
+&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;icon-btn icon-btn--ghost icon-btn--sm&quot; aria-busy=&quot;true&quot; aria-label=&quot;Add item&quot;&gt;
+  &lt;svg class=&quot;icon&quot; viewBox=&quot;0 0 256 256&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z&quot;/&gt;&lt;/svg&gt;
+&lt;/button&gt;
+&lt;button type=&quot;button&quot; class=&quot;icon-btn icon-btn--destructive icon-btn--sm&quot; aria-busy=&quot;true&quot; aria-label=&quot;Add item&quot;&gt;
   &lt;svg class=&quot;icon&quot; viewBox=&quot;0 0 256 256&quot; fill=&quot;currentColor&quot; aria-hidden=&quot;true&quot;&gt;&lt;path d=&quot;M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z&quot;/&gt;&lt;/svg&gt;
 &lt;/button&gt;</pre>
             </details>

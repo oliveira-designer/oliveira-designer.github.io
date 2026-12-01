@@ -92,6 +92,7 @@
               <a class="docs-ds-nav__link" href="../components/badge.html">Badge</a>
               <a class="docs-ds-nav__link" href="../components/link.html">Link</a>
               <a class="docs-ds-nav__link" href="../components/separator.html">Separator</a>
+              <a class="docs-ds-nav__link" href="../components/logo.html">Logo</a>
               <a class="docs-ds-nav__link" href="../components/input.html">Input</a>
               <a class="docs-ds-nav__link" href="../components/textarea.html">Textarea</a>
               <a class="docs-ds-nav__link" href="../components/select.html">Select</a>
@@ -139,48 +140,68 @@
             <div class="docs-ds-card">
               <div class="docs-ds-preview">
                 <!-- demo:start --><button class="btn btn--primary" type="button">Primary</button>
+                  <button class="btn btn--primary" type="button" aria-busy="true">Primary Loading</button>
                   <button class="btn btn--primary" type="button" disabled>Primary Disabled</button>
                   <button class="btn btn--primary btn--sm" type="button">Primary Small</button>
+                  <button class="btn btn--primary btn--sm" type="button" aria-busy="true">Primary Small Loading</button>
                   <button class="btn btn--primary btn--sm" type="button" disabled>Primary Small Disabled</button>
                   <button class="btn btn--secondary" type="button">Secondary</button>
+                  <button class="btn btn--secondary" type="button" aria-busy="true">Secondary Loading</button>
                   <button class="btn btn--secondary" type="button" disabled>Secondary Disabled</button>
                   <button class="btn btn--secondary btn--sm" type="button">Secondary Small</button>
+                  <button class="btn btn--secondary btn--sm" type="button" aria-busy="true">Secondary Small Loading</button>
                   <button class="btn btn--secondary btn--sm" type="button" disabled>Secondary Small Disabled</button>
                   <button class="btn btn--ghost" type="button">Ghost</button>
+                  <button class="btn btn--ghost" type="button" aria-busy="true">Ghost Loading</button>
                   <button class="btn btn--ghost" type="button" disabled>Ghost Disabled</button>
                   <button class="btn btn--ghost-sm" type="button">Ghost Small</button>
+                  <button class="btn btn--ghost-sm" type="button" aria-busy="true">Ghost Small Loading</button>
                   <button class="btn btn--ghost-sm" type="button" disabled>Ghost Small Disabled</button>
                   <button class="btn btn--inverse" type="button">Inverse</button>
+                  <button class="btn btn--inverse" type="button" aria-busy="true">Inverse Loading</button>
                   <button class="btn btn--inverse" type="button" disabled>Inverse Disabled</button>
                   <button class="btn btn--inverse btn--sm" type="button">Inverse Small</button>
+                  <button class="btn btn--inverse btn--sm" type="button" aria-busy="true">Inverse Small Loading</button>
                   <button class="btn btn--inverse btn--sm" type="button" disabled>Inverse Small Disabled</button>
                   <button class="btn btn--destructive" type="button">Destructive</button>
+                  <button class="btn btn--destructive" type="button" aria-busy="true">Destructive Loading</button>
                   <button class="btn btn--destructive" type="button" disabled>Destructive Disabled</button>
                   <button class="btn btn--destructive btn--sm" type="button">Destructive Small</button>
+                  <button class="btn btn--destructive btn--sm" type="button" aria-busy="true">Destructive Small Loading</button>
                   <button class="btn btn--destructive btn--sm" type="button" disabled>Destructive Small Disabled</button><!-- demo:end -->
               </div>
             </div>
             <details class="docs-ds-code">
               <summary>HTML</summary>
 <pre class="docs-ds-code__block">&lt;button class=&quot;btn btn--primary&quot; type=&quot;button&quot;&gt;Primary&lt;/button&gt;
+&lt;button class=&quot;btn btn--primary&quot; type=&quot;button&quot; aria-busy=&quot;true&quot;&gt;Primary Loading&lt;/button&gt;
 &lt;button class=&quot;btn btn--primary&quot; type=&quot;button&quot; disabled&gt;Primary Disabled&lt;/button&gt;
 &lt;button class=&quot;btn btn--primary btn--sm&quot; type=&quot;button&quot;&gt;Primary Small&lt;/button&gt;
+&lt;button class=&quot;btn btn--primary btn--sm&quot; type=&quot;button&quot; aria-busy=&quot;true&quot;&gt;Primary Small Loading&lt;/button&gt;
 &lt;button class=&quot;btn btn--primary btn--sm&quot; type=&quot;button&quot; disabled&gt;Primary Small Disabled&lt;/button&gt;
 &lt;button class=&quot;btn btn--secondary&quot; type=&quot;button&quot;&gt;Secondary&lt;/button&gt;
+&lt;button class=&quot;btn btn--secondary&quot; type=&quot;button&quot; aria-busy=&quot;true&quot;&gt;Secondary Loading&lt;/button&gt;
 &lt;button class=&quot;btn btn--secondary&quot; type=&quot;button&quot; disabled&gt;Secondary Disabled&lt;/button&gt;
 &lt;button class=&quot;btn btn--secondary btn--sm&quot; type=&quot;button&quot;&gt;Secondary Small&lt;/button&gt;
+&lt;button class=&quot;btn btn--secondary btn--sm&quot; type=&quot;button&quot; aria-busy=&quot;true&quot;&gt;Secondary Small Loading&lt;/button&gt;
 &lt;button class=&quot;btn btn--secondary btn--sm&quot; type=&quot;button&quot; disabled&gt;Secondary Small Disabled&lt;/button&gt;
 &lt;button class=&quot;btn btn--ghost&quot; type=&quot;button&quot;&gt;Ghost&lt;/button&gt;
+&lt;button class=&quot;btn btn--ghost&quot; type=&quot;button&quot; aria-busy=&quot;true&quot;&gt;Ghost Loading&lt;/button&gt;
 &lt;button class=&quot;btn btn--ghost&quot; type=&quot;button&quot; disabled&gt;Ghost Disabled&lt;/button&gt;
 &lt;button class=&quot;btn btn--ghost-sm&quot; type=&quot;button&quot;&gt;Ghost Small&lt;/button&gt;
+&lt;button class=&quot;btn btn--ghost-sm&quot; type=&quot;button&quot; aria-busy=&quot;true&quot;&gt;Ghost Small Loading&lt;/button&gt;
 &lt;button class=&quot;btn btn--ghost-sm&quot; type=&quot;button&quot; disabled&gt;Ghost Small Disabled&lt;/button&gt;
 &lt;button class=&quot;btn btn--inverse&quot; type=&quot;button&quot;&gt;Inverse&lt;/button&gt;
+&lt;button class=&quot;btn btn--inverse&quot; type=&quot;button&quot; aria-busy=&quot;true&quot;&gt;Inverse Loading&lt;/button&gt;
 &lt;button class=&quot;btn btn--inverse&quot; type=&quot;button&quot; disabled&gt;Inverse Disabled&lt;/button&gt;
 &lt;button class=&quot;btn btn--inverse btn--sm&quot; type=&quot;button&quot;&gt;Inverse Small&lt;/button&gt;
+&lt;button class=&quot;btn btn--inverse btn--sm&quot; type=&quot;button&quot; aria-busy=&quot;true&quot;&gt;Inverse Small Loading&lt;/button&gt;
 &lt;button class=&quot;btn btn--inverse btn--sm&quot; type=&quot;button&quot; disabled&gt;Inverse Small Disabled&lt;/button&gt;
 &lt;button class=&quot;btn btn--destructive&quot; type=&quot;button&quot;&gt;Destructive&lt;/button&gt;
+&lt;button class=&quot;btn btn--destructive&quot; type=&quot;button&quot; aria-busy=&quot;true&quot;&gt;Destructive Loading&lt;/button&gt;
 &lt;button class=&quot;btn btn--destructive&quot; type=&quot;button&quot; disabled&gt;Destructive Disabled&lt;/button&gt;
 &lt;button class=&quot;btn btn--destructive btn--sm&quot; type=&quot;button&quot;&gt;Destructive Small&lt;/button&gt;
+&lt;button class=&quot;btn btn--destructive btn--sm&quot; type=&quot;button&quot; aria-busy=&quot;true&quot;&gt;Destructive Small Loading&lt;/button&gt;
 &lt;button class=&quot;btn btn--destructive btn--sm&quot; type=&quot;button&quot; disabled&gt;Destructive Small Disabled&lt;/button&gt;</pre>
             </details>
           </section>
