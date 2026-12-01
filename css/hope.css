@@ -1,7 +1,7 @@
 /* ============================================================
    HOPE DESIGN SYSTEM: hope.css
    GENERATED FILE. Do not edit by hand.
-   Built by scripts/build-css.mjs (npm run css:build) from 65 source files:
+   Built by scripts/build-css.mjs (npm run css:build) from 64 source files:
    tokens, reset, components/*, site/*. Edit the sources, then rebuild.
    css/auth.css (loaded by js/auth.js) and css/output.css (Tailwind) stay separate.
    ============================================================ */
@@ -1232,69 +1232,6 @@ p { max-width: 70ch; }
 .badge--danger {
   background-color: var(--color-bg-danger-secondary);
   color: var(--color-text-danger-default);
-}
-
-/* ===== css/components/banner.css ===== */
-/* Hope DS: css/components/banner.css
-   Figma: Core, Banner (Type Notice). A brand strip, not a status: statuses use the Alert.
-   Edit this file, then run: npm run css:build
-
-   Markup contract (docs/components/banner.html):
-     <div class="banner">
-       <span class="banner__icon" aria-hidden="true">🚧</span>           optional, decorative
-       <span class="banner__text">Text</span>
-     </div>
-   The emoji uses the same text style as the text, Body/Medium/body-sm medium (Figma now does too). The width is fluid
-   (Figma shows 1206). */
-
-/* ----------------------------------------------------------
-   BANNER
-   No border in Figma, so there is nothing to discount from the padding.
-   ---------------------------------------------------------- */
-.banner {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-4) var(--space-6);
-  background-color: var(--color-bg-accent-secondary);
-  border-radius: var(--radius-md);
-  color: var(--color-text-accent-default);
-  font-size: var(--fs-body-sm);
-  font-family: var(--font-body);
-  font-weight: var(--fw-medium);
-  line-height: var(--lh-160);
-  width: 100%;
-  box-sizing: border-box;
-}
-
-/* Legacy site modifier (case-studies/sb-home-redesign.html): it keeps the look the site has always had, so the page
-   does not change. It is not a Figma variant. */
-.banner--wip {
-  padding: var(--space-3) var(--space-6);
-  margin-bottom: var(--space-6);
-  background-color: var(--color-bg-accent-tertiary);
-  color: var(--color-dusk);
-  border: 1px solid var(--color-amber);
-  font-weight: inherit;
-  line-height: var(--lh-140);
-}
-
-[data-theme="dark"] .banner--wip {
-  background-color: var(--color-bg-accent-tertiary);
-  color: var(--color-daybreak);
-  border-color: var(--color-amber);
-}
-
-.banner__icon {
-  flex-shrink: 0;
-}
-
-.banner--wip .banner__icon {
-  font-size: var(--fs-body);
-}
-
-.banner__text {
-  flex: 1;
 }
 
 /* ===== css/components/bottom-sheet.css ===== */

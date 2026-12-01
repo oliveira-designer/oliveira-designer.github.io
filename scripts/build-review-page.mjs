@@ -50,7 +50,6 @@ const MAP_KEY = {
   Link: 'Link',
   Badge: 'Badge',
   Separator: 'Separator',
-  Banner: 'Banner',
   Lightbox: 'Lightbox',
   'Lightbox close': 'LightboxClose',
   Alert: 'Alert',
@@ -158,8 +157,6 @@ function renderVariant(unit, v) {
       return v.type === 'Row header'
         ? `<div class="data-table"><table class="data-table__grid"><tbody><tr><th scope="row" class="${cls}">Label</th></tr></tbody></table></div>`
         : `<div class="data-table"><table class="data-table__grid"><tbody><tr><td class="${cls}">Label</td></tr></tbody></table></div>`;
-    case 'Banner':
-      return `<div class="${cls}" role="status"><span class="banner__text">This case study is being finalized.</span></div>`;
     default:
       return null;
   }

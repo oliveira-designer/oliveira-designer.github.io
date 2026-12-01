@@ -601,7 +601,7 @@
   color: var(--color-text-1);
 }
 
-/* Message examples: Alert, Toast, Banner and Empty state use the width they would have in a page. */
+/* Message examples: Alert, Toast and Empty state use the width they would have in a page. */
 .docs-ds-preview > .alert {
   flex: 1 1 24rem;
   max-width: 30rem;
@@ -611,10 +611,6 @@
 .docs-ds-preview > .empty-state {
   flex: 1 1 20rem;
   max-width: 22.5rem;
-}
-
-.docs-ds-preview > .banner {
-  flex: 1 1 100%;
 }
 
 .docs-ds-preview > :is(.alert, .toast, .empty-state) {

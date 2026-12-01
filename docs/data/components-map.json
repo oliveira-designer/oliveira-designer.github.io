@@ -735,25 +735,6 @@
       ],
       "note": "Decorative horizontal rule: <hr class=\"separator\" aria-hidden=\"true\">. No vertical variant exists in Figma and none was created."
     },
-    "Banner": {
-      "figmaVariants": 1,
-      "implemented": 1,
-      "base": ".banner",
-      "stateMechanisms": {
-        "hover": "not applicable, static",
-        "focus": "not applicable",
-        "disabled": "not applicable"
-      },
-      "variants": [
-        {
-          "type": "Notice",
-          "selector": ".banner",
-          "rule": ".banner",
-          "mechanism": "static, no states"
-        }
-      ],
-      "note": "The Hope .banner is the Figma Notice. The site keeps a legacy .banner--wip modifier (case-studies/sb-home-redesign.html) so the page does not change."
-    },
     "Lightbox": {
       "figmaVariants": 1,
       "implemented": 1,
@@ -2360,11 +2341,6 @@
     {
       "selector": ".testimonial-card__profile-link",
       "component": "Link"
-    },
-    {
-      "selector": ".banner--wip",
-      "component": "Banner",
-      "assignment": "legacy site modifier, not a Figma variant"
     }
   ]
 }

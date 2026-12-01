@@ -878,8 +878,7 @@
     "Error and Warning when the user needs to act or must not miss it."
   ],
   "whenNotToUse": [
-    "A passing confirmation that disappears by itself: use Toast.",
-    "A brand strip, not a status: use Banner."
+    "A passing confirmation that disappears by itself: use Toast."
   ],
   "properties": [
     {
@@ -1092,78 +1091,6 @@
     },
     {"id": "toast-over-overlay-screen-reader", "status": "unverified", "text": "Whether a screen reader announces a Toast shown over an open Modal or Bottom Sheet was not tested. Verified in the browser: the Toast stays visible above the scrim (layer 500 over 200), a pointer can reach it, and Tab does not."},
     {"id": "toast-dismiss-target-size", "status": "measured", "text": "The dismiss button is 16 by 16 as in Figma. A transparent ::after grows the hit area to 24 by 24 (WCAG 2.5.8). The action sits about 12px from the dismiss, so the grown area (4px beyond the button) does not overlap the action."}
-  ],
-  "unverified": []
-},
-{
-  "slug": "banner",
-  "name": "Banner",
-  "figma": {
-    "pageId": "47:2",
-    "sets": [
-      {
-        "name": "Banner",
-        "id": "2044:618"
-      }
-    ]
-  },
-  "summary": "Brand strip with an optional emoji and one line of text. It is not a status: statuses use Alert. Fluid width (Figma shows 1206).",
-  "whenToUse": [
-    "A page-level notice in the brand voice, such as \"work in progress\"."
-  ],
-  "whenNotToUse": [
-    "A status that needs a role or an action: use Alert."
-  ],
-  "properties": [
-    {
-      "name": "Type",
-      "type": "variant",
-      "options": [
-        "Notice"
-      ],
-      "default": "Notice"
-    },
-    {
-      "name": "Text",
-      "type": "text",
-      "default": "Text"
-    },
-    {
-      "name": "Show emoji",
-      "type": "boolean",
-      "default": "true"
-    }
-  ],
-  "layout": {
-    "all": {
-      "height": 53,
-      "radius": "Radius/radius-md",
-      "padding": "Spacing/space-4 vertical, Spacing/space-6 horizontal",
-      "gap": "Spacing/space-2",
-      "text": "Body/Medium/body-sm medium, Text/Accent/Default"
-    }
-  },
-  "stateTokens": {},
-  "accessibility": {
-    "contrastText": [],
-    "contrastNonText": [],
-    "note": "The text is regular content: it is read in its place in the page.",
-    "meaning": "The emoji is decorative (aria-hidden), so the meaning is in the text."
-  },
-  "example": {
-    "markup": "<div class=\"banner\">\n  <span class=\"banner__icon\" aria-hidden=\"true\">🚧</span>\n  <span class=\"banner__text\">This case study is being finalized. More visuals are coming soon.</span>\n</div>\n<div class=\"banner\">\n  <span class=\"banner__text\">The portfolio is under construction.</span>\n</div>"
-  },
-  "essential": [
-    "when",
-    "variants",
-    "accessibility"
-  ],
-  "knownGaps": [
-    {
-      "id": "banner-legacy-wip",
-      "status": "documented",
-      "text": "The site keeps a legacy .banner--wip modifier (amber border, tertiary fill) on case-studies/sb-home-redesign.html so the page does not change. It is not a Figma variant."
-    }
   ],
   "unverified": []
 },
