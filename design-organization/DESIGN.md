@@ -1,5 +1,5 @@
 ---
-version: v2.22.0
+version: v2.22.1
 name: Hope
 description: >
   Design system pessoal de Renan Moura. Tradução técnica do Brandbook V2.2
@@ -329,7 +329,7 @@ components:
 
   button-ghost:
     backgroundColor: "transparent"
-    textColor: "{colors.text-secondary}"
+    textColor: "{colors.text-primary}"
     typography: "{typography.body-sm}"
     rounded: "{rounded.sm}"
     padding: 12px 24px
@@ -627,7 +627,7 @@ Não tente "consertar" esses warnings adicionando componentes-fantasma. A arquit
 
 O `design:lint` (`@google/design.md` 0.4.0) emite seis avisos `contrast-ratio`: `button-secondary`, `button-ghost`, `button-disabled`, `card-description`, `card-meta` e `input-placeholder`. Eles são esperados, e este bloco registra por quê. Não há correção pendente neles.
 
-- **Cinco vêm de `backgroundColor: "transparent"`.** O linter resolve `transparent` para `#00000000` e usa a luminância desse valor sem o alfa, ou seja, compara o texto com preto. Ele também lê só os tokens do Light que o componente nomeia. O fundo desses componentes depende de onde eles são usados, e por isso o front matter não fixa um token de fundo neles. Os pares reais, medidos no navegador (Chromium, por HTTP) com o fundo efetivo, passam de 4,5:1: `button-secondary` 19,42 no Light e 17,06 no Dark; `button-ghost` 10,76 e 8,37; `input-placeholder` 6,27 e 5,48; `card-description` (`text-primary`, o `.case-card__lead` do cartão) 19,42 e 17,06 na página, e 18,15 e 15,17 sobre as superfícies `#F7F7F9` e `#242438` (esses dois últimos calculados com os hex dos tokens, não medidos num elemento); `card-meta` (`text-secondary`, o `.case-card__meta`) 10,76 e 8,37 na página, e 10,06 e 7,44 sobre as mesmas superfícies. O que o linter imprime hoje para esses dois é 1,08 e 1,95, porque compara com preto.
+- **Cinco vêm de `backgroundColor: "transparent"`.** O linter resolve `transparent` para `#00000000` e usa a luminância desse valor sem o alfa, ou seja, compara o texto com preto. Ele também lê só os tokens do Light que o componente nomeia. O fundo desses componentes depende de onde eles são usados, e por isso o front matter não fixa um token de fundo neles. Os pares reais, medidos no navegador (Chromium, por HTTP) com o fundo efetivo, passam de 4,5:1: `button-secondary` 19,42 no Light e 17,06 no Dark; `button-ghost` 19,42 e 17,06; `input-placeholder` 6,27 e 5,48; `card-description` (`text-primary`, o `.case-card__lead` do cartão) 19,42 e 17,06 na página, e 18,15 e 15,17 sobre as superfícies `#F7F7F9` e `#242438` (esses dois últimos calculados com os hex dos tokens, não medidos num elemento); `card-meta` (`text-secondary`, o `.case-card__meta`) 10,76 e 8,37 na página, e 10,06 e 7,44 sobre as mesmas superfícies. O que o linter imprime hoje para esses dois é 1,08 e 1,95, porque compara com preto.
 - **`button-disabled` fica abaixo de 4,5:1 de propósito:** 2,41 no Light e 2,48 no Dark. Componentes de interface inativos estão isentos do SC 1.4.3 (Contraste mínimo) do WCAG 2.2, que não exige contraste do texto que faz parte de um componente de interface inativo (https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html). A mesma isenção vale para o Secondary e o Ghost desabilitados (3,12 e 3,19), já registrada em `docs/data/components-content.json`.
 
 Esses avisos continuam aparecendo no `design:lint`. A verificação que vale para contraste é a de execução: o axe e a comparação de estilo computado no navegador.
@@ -1243,4 +1243,4 @@ Convenções que o código segue hoje, verificadas em `css/`, `js/` e nos arquiv
 
 **Logos:** `logo-light-mode.svg`, `logo-dark-mode.svg`, `logo-icon.svg` — todos no diretório `/logos`.
 
-*Hope Design System · v2.22.0 · dezembro de 2026 · Renan Moura*
+*Hope Design System · v2.22.1 · dezembro de 2026 · Renan Moura*
