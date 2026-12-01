@@ -1,5 +1,5 @@
 ---
-version: v2.21.0
+version: v2.22.0
 name: Hope
 description: >
   Design system pessoal de Renan Moura. Tradução técnica do Brandbook V2.2
@@ -580,7 +580,7 @@ A paleta é organizada em quatro famílias nomeadas. Cada cor tem papel — não
 - **Lua nunca como cor de texto** — apenas fundo de badges ou destaques
 - Solar e Âncora coexistem mas não competem em uma mesma seção
 - Em dark mode, Solar substitui Âncora como cor de link (melhor contraste sobre Abismo)
-- **Uso do Solar** (decidido em 13/11/2026; substitui a regra "Solar só na marca/logo"): Solar é o acento da marca e do logo, e também pode aparecer em elementos Warning, no Banner e no Solar Badge. Fora desses casos, Solar não vira cor de UI funcional: o preto segue como ação primária e o Âncora como estrutura
+- **Uso do Solar** (decidido em 13/11/2026; substitui a regra "Solar só na marca/logo"): Solar é o acento da marca e do logo, e também pode aparecer em elementos Warning e no Solar Badge. Fora desses casos, Solar não vira cor de UI funcional: o preto segue como ação primária e o Âncora como estrutura
 - Contraste na família Solar: Tinta sobre Solar 12,2:1 e Crepúsculo sobre Aurora 4,78:1 passam para texto de corpo. Crepúsculo sobre Solar dá só 3,2:1, então não use como texto sobre Solar. Texto sobre Solar ou Aurora é sempre Tinta ou Crepúsculo (este só sobre Aurora ou branco)
 
 ### Cores de família — uso narrativo
@@ -1071,6 +1071,8 @@ Estados obrigatórios em todos os botões: `default`, `hover`, `focus-visible` (
 
 **Tamanhos e raios dos controles (v2.21.0).** Button, Icon Button, Input e Select têm dois tamanhos: Medium com 44px e Small com 36px (`--size-control-md` e `--size-control-sm`, os tokens `Size/control-md` e `Size/control-sm` do Foundation). Não há Large. A altura é fixa no CSS (`height`) e não vem mais do line-height, então o Button deixa de medir 44,8px e passa a medir exatamente 44px e 36px. O raio do Button e dos campos é `--radius-sm` (8px); o Icon Button segue circular (`--radius-pill`). O Small existe para os cinco estilos do Button (`.btn--sm`; o `.btn--ghost-sm` antigo continua como o Ghost Small) e para o Icon Button (`.icon-btn--sm`, 36 por 36, com o ícone de 24px). O Icon Button tem Primary, Secondary, Ghost e Destructive, sem Inverse. Input e Select ganham o Small (`.input--sm` e `.select--sm`); o Textarea não tem Small. No alvo de toque, o Small (36px) fica acima do mínimo AA do WCAG 2.5.8 (24px), e o Medium cumpre também o 2.5.5 (44px, AAA). O Ghost Hover é o mesmo no Button e no Icon Button: fundo `--color-bg-neutral-hover` com rótulo ou ícone brancos.
 
+**Estado Loading, Badge Small, ícone do Menu item e Logo (v2.22.0).** O Button e o Icon Button têm o estado Loading: o controle mantém o preenchimento, a borda e o tamanho do Default, o rótulo ou o glifo ficam invisíveis mas continuam no layout e na árvore de acessibilidade, e um spinner de 24px aparece no centro. No CSS o estado é o atributo `aria-busy="true"` (sem hover, `cursor: progress`, `pointer-events` desligado). O controle não é `disabled`: continua focável, com o anel de foco, e a página precisa ignorar Enter e Espaço enquanto ele estiver ocupado, porque o CSS não bloqueia o teclado. O Badge ganha o tamanho Small (`.badge--sm`: 11px Body xs Medium, `space-1` e `space-2` de padding, 26 de altura contra 29 do Medium). O Menu item ganha o ícone à esquerda de 16px (`.menu__icon`), que usa a cor do rótulo em cada tom e estado. O Logo é o componente `.logo` (130 por 36), com dois arquivos de imagem, um para cada estilo; o arquivo Light passou a usar `Neutral/ink` (`#0D0D0F`) no logotipo, no lugar do preto puro. O Banner foi removido do sistema (1 de dezembro de 2026): o Alert cobre o aviso.
+
 ### Badges
 
 Badges são pequenas, mas comunicam categoria, status ou métrica:
@@ -1187,7 +1189,7 @@ Entram neste arquivo e em `css/components/` quando forem implementados no códig
 
 ### Nomenclatura dos componentes no Figma
 
-`State=Active` virou `State=Focus` (Input, Textarea, Select); propriedade `Text` virou `Label` (Link, Header Link); `Description` virou `Helper text` (Input, Textarea, Select); `Input Field` virou `Input`; Banner `Type=Warning` virou `Type=Notice`. Regras completas na seção 12 do `GOVERNANCE.md`.
+`State=Active` virou `State=Focus` (Input, Textarea, Select); propriedade `Text` virou `Label` (Link, Header Link); `Description` virou `Helper text` (Input, Textarea, Select); `Input Field` virou `Input`. Regras completas na seção 12 do `GOVERNANCE.md`.
 
 ### Nomenclatura no código
 
@@ -1241,4 +1243,4 @@ Convenções que o código segue hoje, verificadas em `css/`, `js/` e nos arquiv
 
 **Logos:** `logo-light-mode.svg`, `logo-dark-mode.svg`, `logo-icon.svg` — todos no diretório `/logos`.
 
-*Hope Design System · v2.21.0 · novembro de 2026 · Renan Moura*
+*Hope Design System · v2.22.0 · dezembro de 2026 · Renan Moura*
