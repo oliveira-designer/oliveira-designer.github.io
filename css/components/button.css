@@ -178,3 +178,57 @@
   color: var(--color-text-disabled-default);
   border-color: transparent;
 }
+
+/* Loading (Figma State=Loading): the control keeps its Default paints and its size. The label and icons are is hidden but stays in the layout and in the
+   accessibility tree, so nothing shifts and the accessible name stays; a 24px spinner is centered over it. The state is the attribute
+   aria-busy="true" (author-set, like aria-invalid on the fields). No hover. The focus ring is NOT removed: a busy control that can be
+   focused keeps a visible focus (the control is not disabled). Activation is not blocked by CSS: pointer-events is off for the mouse; the
+   application must ignore Enter and Space while busy. The arc is --loading-arc, the track the same color at 25%. */
+.btn[aria-busy="true"] {
+  position: relative;
+  cursor: progress;
+  pointer-events: none;
+}
+
+.btn[aria-busy="true"]::after {
+  --loading-thickness: 2.4px;  /* same ring as the Spinner: Figma Stroke/thick */
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: var(--space-6);
+  height: var(--space-6);
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--loading-arc) 0deg 99deg, color-mix(in srgb, var(--loading-arc) 25%, transparent) 99deg 360deg);
+  mask: radial-gradient(farthest-side, transparent calc(100% - var(--loading-thickness)), var(--color-ink) calc(100% - var(--loading-thickness)));
+  animation: spinner-rotate 1s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn[aria-busy="true"]::after {
+    animation-name: spinner-pulse !important;
+    animation-duration: 1.6s !important;
+    animation-iteration-count: infinite !important;
+    animation-timing-function: var(--ease-in-out) !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .btn[aria-busy="true"]::after {
+    forced-color-adjust: none;
+    background: conic-gradient(from 0deg, Highlight 0deg 99deg, GrayText 99deg 360deg);
+  }
+}
+
+/* Arc color per style (Figma Loading table). Ghost follows the table (Text/Default/Default), which is not the Ghost Default label (Text/Default/Secondary). */
+.btn--primary[aria-busy="true"] { --loading-arc: var(--color-text-neutral-default); }
+.btn--secondary[aria-busy="true"],
+.btn--ghost[aria-busy="true"],
+.btn--ghost-sm[aria-busy="true"] { --loading-arc: var(--color-text-1); }
+.btn--inverse[aria-busy="true"] { --loading-arc: var(--color-text-neutral-inverse); }
+.btn--destructive[aria-busy="true"] { --loading-arc: var(--color-text-danger-inverse); }
+
+/* The label and the icons are transparent, not removed. */
+.btn[aria-busy="true"] {
+  color: transparent;
+}

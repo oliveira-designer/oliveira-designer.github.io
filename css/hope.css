@@ -1,7 +1,7 @@
 /* ============================================================
    HOPE DESIGN SYSTEM: hope.css
    GENERATED FILE. Do not edit by hand.
-   Built by scripts/build-css.mjs (npm run css:build) from 64 source files:
+   Built by scripts/build-css.mjs (npm run css:build) from 65 source files:
    tokens, reset, components/*, site/*. Edit the sources, then rebuild.
    css/auth.css (loaded by js/auth.js) and css/output.css (Tailwind) stay separate.
    ============================================================ */
@@ -1234,6 +1234,17 @@ p { max-width: 70ch; }
   color: var(--color-text-danger-default);
 }
 
+/* Small (Figma Size=Small): 11px Body xs Medium at 160%, space-1 vertical and space-2 horizontal. Medium is 29 high, Small 26.
+   Neutral draws its 1px stroke inside the box, so the border is discounted again (D-23). */
+.badge--sm {
+  font-size: var(--fs-body-xs);
+  padding: var(--space-1) var(--space-2);
+}
+
+.badge--neutral.badge--sm {
+  padding: calc(var(--space-1) - var(--border-width-normal)) calc(var(--space-2) - var(--border-width-normal));
+}
+
 /* ===== css/components/bottom-sheet.css ===== */
 /* Hope DS: css/components/bottom-sheet.css
    Figma: Core, Bottom Sheet (component 2602:134, page "Bottom Sheet", example on the scrim 2602:175). Edit this file, then run:
@@ -1800,6 +1811,60 @@ p { max-width: 70ch; }
   background-color: transparent;
   color: var(--color-text-disabled-default);
   border-color: transparent;
+}
+
+/* Loading (Figma State=Loading): the control keeps its Default paints and its size. The label and icons are is hidden but stays in the layout and in the
+   accessibility tree, so nothing shifts and the accessible name stays; a 24px spinner is centered over it. The state is the attribute
+   aria-busy="true" (author-set, like aria-invalid on the fields). No hover. The focus ring is NOT removed: a busy control that can be
+   focused keeps a visible focus (the control is not disabled). Activation is not blocked by CSS: pointer-events is off for the mouse; the
+   application must ignore Enter and Space while busy. The arc is --loading-arc, the track the same color at 25%. */
+.btn[aria-busy="true"] {
+  position: relative;
+  cursor: progress;
+  pointer-events: none;
+}
+
+.btn[aria-busy="true"]::after {
+  --loading-thickness: 2.4px;  /* same ring as the Spinner: Figma Stroke/thick */
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: var(--space-6);
+  height: var(--space-6);
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--loading-arc) 0deg 99deg, color-mix(in srgb, var(--loading-arc) 25%, transparent) 99deg 360deg);
+  mask: radial-gradient(farthest-side, transparent calc(100% - var(--loading-thickness)), var(--color-ink) calc(100% - var(--loading-thickness)));
+  animation: spinner-rotate 1s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn[aria-busy="true"]::after {
+    animation-name: spinner-pulse !important;
+    animation-duration: 1.6s !important;
+    animation-iteration-count: infinite !important;
+    animation-timing-function: var(--ease-in-out) !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .btn[aria-busy="true"]::after {
+    forced-color-adjust: none;
+    background: conic-gradient(from 0deg, Highlight 0deg 99deg, GrayText 99deg 360deg);
+  }
+}
+
+/* Arc color per style (Figma Loading table). Ghost follows the table (Text/Default/Default), which is not the Ghost Default label (Text/Default/Secondary). */
+.btn--primary[aria-busy="true"] { --loading-arc: var(--color-text-neutral-default); }
+.btn--secondary[aria-busy="true"],
+.btn--ghost[aria-busy="true"],
+.btn--ghost-sm[aria-busy="true"] { --loading-arc: var(--color-text-1); }
+.btn--inverse[aria-busy="true"] { --loading-arc: var(--color-text-neutral-inverse); }
+.btn--destructive[aria-busy="true"] { --loading-arc: var(--color-text-danger-inverse); }
+
+/* The label and the icons are transparent, not removed. */
+.btn[aria-busy="true"] {
+  color: transparent;
 }
 
 /* ===== css/components/case-card.css ===== */
@@ -3300,6 +3365,56 @@ p { max-width: 70ch; }
   background-color: transparent;
 }
 
+/* Loading (Figma State=Loading): the control keeps its Default paints and its size. The glyph is is hidden but stays in the layout and in the
+   accessibility tree, so nothing shifts and the accessible name stays; a 24px spinner is centered over it. The state is the attribute
+   aria-busy="true" (author-set, like aria-invalid on the fields). No hover. The focus ring is NOT removed: a busy control that can be
+   focused keeps a visible focus (the control is not disabled). Activation is not blocked by CSS: pointer-events is off for the mouse; the
+   application must ignore Enter and Space while busy. The arc is --loading-arc, the track the same color at 25%. */
+.icon-btn[aria-busy="true"] {
+  position: relative;
+  cursor: progress;
+  pointer-events: none;
+}
+
+.icon-btn[aria-busy="true"]::after {
+  --loading-thickness: 2.4px;  /* same ring as the Spinner: Figma Stroke/thick */
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: var(--space-6);
+  height: var(--space-6);
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--loading-arc) 0deg 99deg, color-mix(in srgb, var(--loading-arc) 25%, transparent) 99deg 360deg);
+  mask: radial-gradient(farthest-side, transparent calc(100% - var(--loading-thickness)), var(--color-ink) calc(100% - var(--loading-thickness)));
+  animation: spinner-rotate 1s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon-btn[aria-busy="true"]::after {
+    animation-name: spinner-pulse !important;
+    animation-duration: 1.6s !important;
+    animation-iteration-count: infinite !important;
+    animation-timing-function: var(--ease-in-out) !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .icon-btn[aria-busy="true"]::after {
+    forced-color-adjust: none;
+    background: conic-gradient(from 0deg, Highlight 0deg 99deg, GrayText 99deg 360deg);
+  }
+}
+
+/* Arc color per style (Figma Loading table). The glyph keeps its place and only turns invisible. */
+.icon-btn[aria-busy="true"] .icon {
+  opacity: 0;
+}
+.icon-btn--primary[aria-busy="true"] { --loading-arc: var(--icon-color-neutral); }
+.icon-btn--secondary[aria-busy="true"],
+.icon-btn--ghost[aria-busy="true"] { --loading-arc: var(--color-text-1); }
+.icon-btn--destructive[aria-busy="true"] { --loading-arc: var(--color-text-danger-inverse); }
+
 @media (forced-colors: active) {
   .icon-btn {
     border: 1px solid ButtonText;
@@ -3666,6 +3781,26 @@ p { max-width: 70ch; }
   100% { transform: translate3d(-100%, 0, 0); }
 }
 
+/* ===== css/components/logo.css ===== */
+/* Hope DS: css/components/logo.css
+   Figma: Core, Logo (Style Light|Dark), set 2674:13, 130 by 36 each. Edit this file, then run: npm run css:build
+
+   Markup contract (docs/components/logo.html):
+     <img class="logo" src="logos/logo-light-mode.svg" alt="Renan Moura" width="130" height="36">   for light surfaces
+     <img class="logo" src="logos/logo-dark-mode.svg" alt="Renan Moura" width="130" height="36">    for dark surfaces
+   The two files are the two styles: the mark is Solar/solar in both, the wordmark is Neutral/ink (Light) and Neutral/cloud (Dark). The
+   choice between them is the page's, not this class's (the site header swaps them with its own .nav__logo-light and .nav__logo-dark).
+   130 by 36 is the size of one asset, not a step of the spacing scale; the Brandbook sets 120px as the minimum width. */
+
+/* ----------------------------------------------------------
+   LOGO
+   ---------------------------------------------------------- */
+.logo {
+  display: block;
+  width: 130px;
+  height: 36px;
+}
+
 /* ===== css/components/menu.css ===== */
 /* Hope DS: css/components/menu.css
    Figma: Core, Menu (panel, 2413:381) and Menu item (Tone Default|Danger, State Default|Hover|Focus|Selected|Disabled,
@@ -3729,7 +3864,8 @@ p { max-width: 70ch; }
 
 /* ----------------------------------------------------------
    MENU ITEM
-   36 high, padding 0 12, gap 8, radius 8, label Regular body-sm. The optional 16px check sits on the right.
+   36 high, padding 0 12, gap 8, radius 8, label Regular body-sm. The optional 16px icon (.menu__icon) sits on the left and
+   the optional 16px check (.menu__check) on the right.
    ---------------------------------------------------------- */
 .menu__item {
   box-sizing: border-box;
@@ -3756,6 +3892,15 @@ p { max-width: 70ch; }
 .menu__label {
   flex: 1 1 0;
   min-width: 0;
+}
+
+/* Leading icon (Figma Show icon, 16 by 16, 8px gap = the item gap). It takes the label color of the item in every tone and state
+   (Default Text/Default/Default, Danger Text/Danger/Default, Disabled Text/Disabled/Default): .icon fills with currentColor, so no
+   color is set here. Two classes, as .menu__check: icon.css sets 1em on .icon. */
+.menu__item .menu__icon {
+  flex: none;
+  width: var(--space-4);
+  height: var(--space-4);
 }
 
 /* Two classes: icon.css loads after this file and its .icon sets 1em, so one class would lose. */

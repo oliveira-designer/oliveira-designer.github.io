@@ -46,3 +46,14 @@
   background-color: var(--color-bg-danger-secondary);
   color: var(--color-text-danger-default);
 }
+
+/* Small (Figma Size=Small): 11px Body xs Medium at 160%, space-1 vertical and space-2 horizontal. Medium is 29 high, Small 26.
+   Neutral draws its 1px stroke inside the box, so the border is discounted again (D-23). */
+.badge--sm {
+  font-size: var(--fs-body-xs);
+  padding: var(--space-1) var(--space-2);
+}
+
+.badge--neutral.badge--sm {
+  padding: calc(var(--space-1) - var(--border-width-normal)) calc(var(--space-2) - var(--border-width-normal));
+}

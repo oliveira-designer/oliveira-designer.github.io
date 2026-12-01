@@ -60,7 +60,8 @@
 
 /* ----------------------------------------------------------
    MENU ITEM
-   36 high, padding 0 12, gap 8, radius 8, label Regular body-sm. The optional 16px check sits on the right.
+   36 high, padding 0 12, gap 8, radius 8, label Regular body-sm. The optional 16px icon (.menu__icon) sits on the left and
+   the optional 16px check (.menu__check) on the right.
    ---------------------------------------------------------- */
 .menu__item {
   box-sizing: border-box;
@@ -87,6 +88,15 @@
 .menu__label {
   flex: 1 1 0;
   min-width: 0;
+}
+
+/* Leading icon (Figma Show icon, 16 by 16, 8px gap = the item gap). It takes the label color of the item in every tone and state
+   (Default Text/Default/Default, Danger Text/Danger/Default, Disabled Text/Disabled/Default): .icon fills with currentColor, so no
+   color is set here. Two classes, as .menu__check: icon.css sets 1em on .icon. */
+.menu__item .menu__icon {
+  flex: none;
+  width: var(--space-4);
+  height: var(--space-4);
 }
 
 /* Two classes: icon.css loads after this file and its .icon sets 1em, so one class would lose. */
