@@ -2562,6 +2562,42 @@
       ],
       "renderOnPage": "logo",
       "note": "The two styles are two image files with the same .logo class (130 by 36). The site header keeps its own .nav__logo-light and .nav__logo-dark swap."
+    },
+    "TabGroup": {
+      "figmaVariants": 1,
+      "implemented": 1,
+      "base": ".tabs",
+      "stateMechanisms": {
+        "hover": "not applicable, the tabs take it",
+        "focus": "not applicable, the tabs take the focus",
+        "disabled": "not applicable"
+      },
+      "variants": [
+        {
+          "selector": ".tabs",
+          "rule": ".tabs__list",
+          "mechanism": "the list: a 1px Border/Default/Default line under all the tabs (the tabs are 40 high, the group 41)"
+        }
+      ],
+      "renderOnPage": "tabs"
+    },
+    "Pagination": {
+      "figmaVariants": 1,
+      "implemented": 1,
+      "base": ".pagination",
+      "stateMechanisms": {
+        "hover": "not applicable, the items take it",
+        "focus": "not applicable, the items take the focus",
+        "disabled": "not applicable"
+      },
+      "variants": [
+        {
+          "selector": ".pagination",
+          "rule": ".pagination__list",
+          "mechanism": "the list: items 36 by 36, 4px apart, no padding"
+        }
+      ],
+      "renderOnPage": "pagination"
     }
   },
   "codeOnly": [
