@@ -5,6 +5,63 @@ Formato definido em `GOVERNANCE.md` (seção 3). Este arquivo é o changelog sep
 
 ---
 
+## v2.23.0 · 2 de dezembro de 2026 · Bar row e Chart (MINOR)
+
+**Versão escolhida: MINOR (2.22.4 para 2.23.0).** Cláusula da seção 3 do `GOVERNANCE.md` (v1.9), em "MINOR (v1.X.0)": "Novo componente entra no DESIGN.md". Correspondência literal; nenhuma leitura por analogia. Bar row e Chart entram na mesma versão (decisão do Renan, 2/12/2026). Nenhum número D foi usado. `GOVERNANCE.md`, o inventário do Figma e `docs/case/decisoes-hope.md` não foram alterados. Nenhum token foi criado.
+
+**Decisões do Renan (2/12/2026)**
+- Semântica: só texto. O percentual é escrito ao lado da barra; a barra é decorativa e leva `aria-hidden="true"`. Nada de `role="meter"` nem de `<progress>`.
+- Preenchimento: qualquer valor pela custom property `--bar-value` (número de 0 a 100, sem degraus).
+- Dark: adiado. O preenchimento do Dark não foi desenhado nem ajustado; fica como `TODO dark mode` no `DESIGN.md`.
+- O preenchimento usa `Anchor/anchor` (`--color-anchor`), como no Figma e na D-78, e não `--color-bg-brand-default`.
+
+**Fatos do Figma (Core, página Chart, lidos pelo Claude em 2/12/2026; não conferidos aqui)**
+- Bar row (`2685:58`, Fill=40 é o padrão): linha horizontal de 32 de altura, itens centralizados, gap `Spacing/space-3` (12), sem padding nem preenchimento. Rótulo de 200, `Body/Regular/body-sm`, `Text/Default/Default`, à esquerda. Trilho com o resto da largura, 24 de altura, `Radius/radius-xs`, `Border/Default/Default`. Barra de 24 de altura, `Radius/radius-xs` nos quatro cantos, `Anchor/anchor`, largura em percentual do trilho (Fill=40 é 121,6 de 304; Fill=100 é 304). Valor de 64, `Body/Medium/body-sm medium`, `Text/Default/Default`, à esquerda. Sem transição e sem hover.
+- Chart (`2686:2`, largura 640): card vertical, padding `Spacing/space-6` (24), gap `Spacing/space-4` (16), `Background/Default/Default`, borda de 1px `Border/Default/Default` incluída no layout, `Radius/radius-md` (12), sem sombra. Cabeçalho com gap `Spacing/space-1` (4): título `Heading/H3` em `Text/Default/Default` e descrição opcional em `Body/Regular/body-sm`, `Text/Default/Secondary`. Linhas com gap `Spacing/space-2` (8), no máximo 8 (as de 6 a 8 ficam ocultas na instância padrão). Rodapé opcional em `Body/Regular/body-xs`, `Text/Default/Tertiary`.
+
+**Alterado**
+- `css/components/bar-row.css` (novo): `.bar-row`, `__label`, `__plot`, `__bar`, `__value`. A barra tem `width: calc(var(--bar-value) * 1%)` e `--bar-value` começa em 0, então 0 desenha uma barra de largura zero. As classes `.bar-row--fill-0` a `--fill-100` só ajustam `--bar-value` para os onze valores do Figma. Elas não estavam no pedido: existem porque a verificação 1 do `docs:check` proíbe estilo inline nos exemplos da página de docs, e fazem a página mapear as 11 variantes do Figma (como o Progress faz com `--progress-bar-*`). Se o Renan preferir só a custom property, as classes saem sem afetar o resto. A linha usa `min-height` de 32 (o rótulo do Figma é um texto de 200 com altura automática, então um rótulo longo quebra e a linha cresce, com o trilho e o valor centralizados; lido pelo Claude em 2/12/2026). Um bloco comentado no fim do arquivo traz o layout empilhado (ver abaixo).
+- **Layout empilhado, teste (Prompt 62, só no código):** `@container (width < 420px)` em `bar-row.css`, com `container-type: inline-size` em `.chart__rows` (`chart.css`). Uma Bar row não consulta a si mesma, então o contêiner é o `.chart__rows`; uma Bar row fora de um Chart continua lado a lado, a menos que um ancestral tenha `container-type: inline-size`. Abaixo de 420px: rótulo na linha 1 (largura total, quebra), trilho e valor na linha 2 (gap `--space-3`, valor centralizado no trilho), 4px (`--space-1`) entre as linhas, sem `min-height`, e 16px entre as linhas do Chart (`margin-top` de `--space-4` menos `--space-2`, sobre o gap de 8). Os 420px, os 4px e os 16px são escolhas para o teste visual. Para reverter, apagar o bloco comentado e a linha `container-type`.
+- `css/components/chart.css` (novo): `.chart`, `__header`, `__title`, `__description`, `__rows`, `__footer`. O padding é `calc(var(--space-6) - var(--border-width-normal))` (D-23), para a borda ficar dentro dos 640 e o conteúdo medir 592, como no Figma; sem isso o trilho media 302 em vez de 304. Largura `width: 100%` com `max-width: 640px` (inferência, para telas pequenas). O título é um `h3` no exemplo e leva o estilo Heading/H3; o nível da tag é do autor.
+- Registro: `css/hope.css` reconstruído (67 fontes); `scripts/build-review-page.mjs` ganha as chaves `Bar row` e `Chart`; `docs/data/components-map.json` ganha `BarRow` (11) e `Chart` (1); `docs/data/components-code-notes.json` ganha as contagens; `docs/data/components-content.json` ganha a entrada `chart` (grupo "Overlays and data", uma página para os dois conjuntos, como Tabs); `docs/components/chart.html` é gerada, e a barra de navegação das demais páginas ganha o link Chart. `docs/components/review.html` passa a mostrar 39 componentes, 303 variantes com classe CSS, 39 completos, 0 não criados.
+- `DESIGN.md`: entrada de Bar row e Chart em "Sobreposições e dados no código", a regra "o número sempre aparece em texto" e o `TODO dark mode` do preenchimento no front matter, ao lado de `anchor`. Versão 2.23.0 no `DESIGN.md` e no cabeçalho do `css/tokens.css`.
+
+**Mapa Figma para CSS (todos já existiam; nenhum token novo)**
+- `Spacing/space-3`, `space-6`, `space-4`, `space-1`, `space-2` para `--space-3`, `--space-6`, `--space-4`, `--space-1`, `--space-2`; `Radius/radius-xs` e `radius-md` para `--radius-xs` e `--radius-md`; `Anchor/anchor` para `--color-anchor`; `Border/Default/Default` para `--color-border`; `Background/Default/Default` para `--color-bg`; `Text/Default/Default`, `Secondary` e `Tertiary` para `--color-text-1`, `--color-text-2` e `--color-text-3`. Os tamanhos 32, 24 e 64 usam `--space-8`, `--space-6` e `--space-16`; o 200 do rótulo é o único literal (nenhum token). Estilos de texto: body-sm Regular e Medium (`--fs-body-sm`, `--fw-regular` e `--fw-medium`, `--lh-160`), body-xs (`--fs-body-xs`) e Heading/H3 (`--fs-h3`, `--lh-140`, `--ls-normal`).
+
+**Divergências registradas (na página de docs, estado `accepted`)**
+- Degraus do preenchimento: o Figma desenha 0, 10 a 100; o código aceita qualquer valor de 0 a 100. Intencional, decisão do Renan.
+- Fill=0: o Figma desenha uma barra de 0,8px. Inferência: o Figma não desenha um retângulo de largura zero, então o 0,8 é um artefato. O código desenha 0 de verdade.
+- Layout empilhado (estado `pending`, não `accepted`): teste só do código, a variante do Figma ainda não foi criada. Motivo: "code-first test, Figma variant not created yet".
+
+**Contraste (Light, cálculo a partir dos hex dos tokens)**
+- Preenchimento `#1C5FA8` sobre o trilho `#E2E2E8`: 5,01:1. Preenchimento sobre a página `#FFFFFF`: 6,46:1. Trilho sobre a página: 1,29:1 (decorativo). Texto: rótulo, valor e título 19,42:1; descrição 10,76:1; rodapé 6,27:1.
+- Inferência, não texto do WCAG nem do Figma: como o número está sempre em texto, a barra não é necessária para entender o conteúdo, e o SC 1.4.11 (3:1 para objetos gráficos necessários) não se aplica ao trilho nem ao preenchimento. Nenhuma cor foi mudada para passar.
+- Dark, só para registro: preenchimento sobre o trilho 2,06:1 e sobre a página 2,64:1. Adiado, `TODO dark mode`.
+
+**Medido (Chromium, por HTTP, `docs/components/chart.html`, Light e Dark)**
+- A 1366: Chart de 640, linhas de 592, rótulo 200, trilho 304 por 24, valor 64; barras de 121,59 (40%), 91,19 (30%), 60,8 (20%), 30,39 (10%) e 0 (0%); `--bar-value: 37` dá 37,00% do trilho. Figma: 121,6 de 304 em Fill=40.
+- Estilos computados conferem com a lista do Figma acima (padding 24, gap 16, borda 1px, raio 12, sem sombra; linha 32, gap 12; trilho e barra 24 com raio 4; título 16px, 22,4px de line height, peso 700; rótulo 13px, peso 400; valor peso 500).
+- axe-core 4.14.1 na página, 1366 e 390, Light (e Dark): 0 violações. Incompletas: `hidden-content` nos dois e `color-contrast` a 390.
+- Largura do documento igual à da viewport (1366 e 390). `npm run docs:check`: 0 erros. `npm run design:lint`: 0 erros, 78 avisos e 1 informação, os mesmos números de antes.
+
+**A 390px, antes do layout empilhado (só medido; larguras do rótulo e do valor não mudaram)**
+- Largura real do trilho no Chart da página de docs com a viewport em 390: 0px. O Chart mede 276 (a coluna da página o encolhe), as linhas 228, e rótulo 200 mais valor 64 mais dois gaps de 12 somam 288, mais que a linha. Forçando o Chart a 336 (a largura da coluna), a linha mede 288 e o trilho continua 0. Calculado, não medido: com um Chart de 342 o trilho teria 6px, com 358 teria 22px e com 390 teria 54px.
+
+**Layout empilhado, medido depois (Chromium, `docs/components/chart.html`, Light)**
+- Limite: 420px de largura do `.chart__rows`. Com 419,9px a linha empilha (trilho de 343,9, linha de 48,8); com 420px fica lado a lado (trilho de 132, linha de 32). Num Chart de 640 (conteúdo de 592) o lado a lado vale até um Chart de 468.
+- A 390 (Chart de 276 na página de docs, conteúdo de 228): trilho de 152px, valor de 64, linha de 48,8px (20,8 + 4 + 24), 16px entre as linhas. A 320 (Chart de 206, conteúdo de 158): trilho de 82px, linha de 48,8px. Estas são as larguras do Chart nessa página: a coluna dela o encolhe (276 a 390 e 206 a 320).
+- Sem regressão a 1366: estilos computados e retângulos dos 36 elementos do Chart iguais com e sem o bloco empilhado (0 diferenças; controle base contra base, 0). Lado a lado a 1366: linhas de 592 por 32, trilho de 304, valor de 64, como antes. Rótulo longo a 1366: a linha tem 41,59 de altura e o trilho e o valor ficam centralizados (centros iguais ao da linha).
+- Largura do documento igual à da viewport a 1366, 390 e 320. axe-core 4.14.1 a 1366 e 390: 0 violações (incompleta `hidden-content`).
+- Capturas para o Renan decidir, em `tmp-review/` na raiz (não versionada, o Renan apaga antes de commitar): `chart-390-stacked.png`, `chart-320-stacked.png`, `chart-1366-side-by-side.png` e `chart-390-long-label-row.png`.
+
+**Não foi alterado**
+- Os gráficos do case Cloud Cost (`finding-*-light.png` e `-dark.png`) são imagens PNG e não foram trocados; trocar é outra decisão, mais adiante. Nenhuma página do site usa Bar row ou Chart ainda. O valor de "FinOps support" não foi usado em exemplos de Bar row ou Chart. O texto da página do case dizia 40%, mas o gráfico mostra 6 de 10; em 2/12/2026 o texto foi corrigido para 60% e depois reescrito como contagem ("6 de 10" em inglês na página: "6 of 10"), junto com os demais números da pesquisa.
+- O `h3` da entrada v2.22.4 e as demais entradas antigas ficam como estão.
+
+**Não verificado**
+- Firefox, Safari, aparelho real e leitor de tela. Os valores padrão do Chart no Figma (Title "Chart title"; Description "Short description of what the chart shows"; Show description true; Footer "Note or source, for example: n = 10 respondents."; Show footer true) foram lidos pelo Claude em 2/12/2026 e informados pelo Renan; não conferi no Figma. Container queries não foram testadas fora do Chromium.
+
 ## v2.22.4 · 2 de dezembro de 2026 · Título do Highlight Card em Heading/H3 e regra da escala de títulos (PATCH)
 
 **Versão escolhida: PATCH (2.22.3 para 2.22.4), por analogia.** Nenhuma cláusula da seção 3 do `GOVERNANCE.md` (v1.9) nomeia este caso exato. As mais próximas, em "PATCH (v1.1.X)", cujo subtítulo é "refinamento", são "Ajuste de valor" (o tamanho, o line height e o tracking do título passam a seguir o Figma, sem token novo) e "Melhoria de documentação sem mudança técnica" (a regra da escala de títulos no `DESIGN.md`). É uma leitura por analogia, e o Renan decide se a aceita. Nenhum token, componente ou variante entra ou sai. Nenhum número D foi usado. `GOVERNANCE.md`, o inventário do Figma e `docs/case/decisoes-hope.md` não foram alterados.

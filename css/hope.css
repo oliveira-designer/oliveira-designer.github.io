@@ -1,7 +1,7 @@
 /* ============================================================
    HOPE DESIGN SYSTEM: hope.css
    GENERATED FILE. Do not edit by hand.
-   Built by scripts/build-css.mjs (npm run css:build) from 65 source files:
+   Built by scripts/build-css.mjs (npm run css:build) from 67 source files:
    tokens, reset, components/*, site/*. Edit the sources, then rebuild.
    css/auth.css (loaded by js/auth.js) and css/output.css (Tailwind) stay separate.
    ============================================================ */
@@ -9,7 +9,7 @@
 /* ===== css/tokens.css ===== */
 /* ============================================================
    HOPE DESIGN SYSTEM — tokens.css
-   v2.22.4 · December 2026
+   v2.23.0 · December 2026
    Source of truth: Figma Foundation for VALUES; DESIGN.md
    for prose and rules (GOVERNANCE.md §7)
    ============================================================ */
@@ -1243,6 +1243,103 @@ p { max-width: 70ch; }
 
 .badge--neutral.badge--sm {
   padding: calc(var(--space-1) - var(--border-width-normal)) calc(var(--space-2) - var(--border-width-normal));
+}
+
+/* ===== css/components/bar-row.css ===== */
+/* Hope DS: css/components/bar-row.css
+   Figma: Core, Chart page, Bar row (Fill 0|10|...|100, default 40). One horizontal bar with a label and a value text.
+   Edit this file, then run: npm run css:build
+
+   Markup contract (docs/components/chart.html):
+     <div class="bar-row">
+       <span class="bar-row__label">Label</span>
+       <span class="bar-row__plot" aria-hidden="true"><span class="bar-row__bar"></span></span>
+       <span class="bar-row__value">4 of 10</span>
+     </div>
+   The fill is any number from 0 to 100 in the custom property --bar-value (no fixed steps), set on the row:
+   style="--bar-value: 37". It defaults to 0. The modifier classes .bar-row--fill-0 to .bar-row--fill-100 only set
+   --bar-value to the eleven values Figma draws; they exist so a demo or a page can avoid an inline style.
+   The number is ALWAYS written in the value text: the plot and the bar are decorative and hidden from assistive
+   technology (aria-hidden="true"). There is no role="meter" and no <progress>, by decision (2/12/2026).
+   Figma has no transition and no hover, so neither exists here. */
+
+.bar-row {
+  --bar-value: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--space-8);
+  font-family: var(--font-body);
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-160);
+  letter-spacing: var(--ls-normal);
+  color: var(--color-text-1);
+}
+
+.bar-row__label {
+  flex: none;
+  width: 200px;
+  font-weight: var(--fw-regular);
+  text-align: left;
+}
+
+.bar-row__plot {
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+  height: var(--space-6);
+  overflow: hidden;
+  border-radius: var(--radius-xs);
+  background-color: var(--color-border);
+}
+
+.bar-row__bar {
+  display: block;
+  width: calc(var(--bar-value) * 1%);
+  height: 100%;
+  border-radius: var(--radius-xs);
+  background-color: var(--color-anchor);
+}
+
+.bar-row__value {
+  flex: none;
+  width: var(--space-16);
+  font-weight: var(--fw-medium);
+  text-align: left;
+}
+
+.bar-row--fill-0   { --bar-value: 0; }
+.bar-row--fill-10  { --bar-value: 10; }
+.bar-row--fill-20  { --bar-value: 20; }
+.bar-row--fill-30  { --bar-value: 30; }
+.bar-row--fill-40  { --bar-value: 40; }
+.bar-row--fill-50  { --bar-value: 50; }
+.bar-row--fill-60  { --bar-value: 60; }
+.bar-row--fill-70  { --bar-value: 70; }
+.bar-row--fill-80  { --bar-value: 80; }
+.bar-row--fill-90  { --bar-value: 90; }
+.bar-row--fill-100 { --bar-value: 100; }
+
+/* ----------------------------------------------------------------------
+   STACKED LAYOUT (code-first test, Prompt 62; Figma has no narrow variant, so this is NOT in Figma yet).
+   Inside a container narrower than 420px the row stacks: the label on line 1 (full width, wraps), the plot and the
+   value side by side on line 2 (gap space-3, value centered on the plot), 4px between the lines, no min-height, and
+   16px between rows of a Chart. The side-by-side layout above is untouched. The container is .chart__rows (a Bar row
+   cannot query itself); a Bar row outside a Chart stays side by side unless an ancestor sets container-type: inline-size.
+   To revert, delete this block and the container-type line in chart.css.
+   ---------------------------------------------------------------------- */
+@container (width < 420px) {
+  .bar-row {
+    flex-wrap: wrap;
+    row-gap: var(--space-1);
+    min-height: 0;
+  }
+  .bar-row__label {
+    width: 100%;
+  }
+  .bar-row + .bar-row {
+    margin-top: calc(var(--space-4) - var(--space-2));
+  }
 }
 
 /* ===== css/components/bottom-sheet.css ===== */
@@ -2613,6 +2710,82 @@ p { max-width: 70ch; }
   font-size: var(--fs-label);
   color: var(--color-text-3);
   flex-shrink: 0;
+}
+
+/* ===== css/components/chart.css ===== */
+/* Hope DS: css/components/chart.css
+   Figma: Core, Chart page, Chart (one variant, default width 640). A card with a title, an optional description, up to
+   eight Bar rows and an optional footer. Edit this file, then run: npm run css:build
+
+   Markup contract (docs/components/chart.html):
+     <div class="chart">
+       <div class="chart__header">
+         <h3 class="chart__title">Title</h3>
+         <p class="chart__description">Description</p>
+       </div>
+       <div class="chart__rows">
+         <div class="bar-row bar-row--fill-40"> ... </div>   (see bar-row.css; up to 8 rows)
+       </div>
+       <p class="chart__footer">n = 10 respondents</p>
+     </div>
+   The heading level of .chart__title is the author's choice: the tag is only the semantic level, and the style is
+   Heading/H3. Figma fixes the width at 640; the code is width: 100% up to 640px (inference, for small screens). */
+
+.chart {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 640px;
+  padding: calc(var(--space-6) - var(--border-width-normal)); /* D-23: the 1px border is inside the 640 and the content stays 592 wide, as in Figma */
+  border: var(--border-normal);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg);
+  font-family: var(--font-body);
+}
+
+.chart__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.chart__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-140);
+  letter-spacing: var(--ls-normal);
+  color: var(--color-text-1);
+}
+
+.chart__description {
+  margin: 0;
+  max-width: none;
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-160);
+  letter-spacing: var(--ls-normal);
+  color: var(--color-text-2);
+}
+
+.chart__rows {
+  container-type: inline-size; /* the stacked Bar row layout queries this width (see bar-row.css) */
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.chart__footer {
+  margin: 0;
+  max-width: none;
+  font-size: var(--fs-body-xs);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-160);
+  letter-spacing: var(--ls-normal);
+  color: var(--color-text-3);
 }
 
 /* ===== css/components/checkbox.css ===== */

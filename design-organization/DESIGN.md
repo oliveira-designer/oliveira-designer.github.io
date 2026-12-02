@@ -1,5 +1,5 @@
 ---
-version: v2.22.4
+version: v2.23.0
 name: Hope
 description: >
   Design system pessoal de Renan Moura. Tradução técnica do Brandbook V2.2
@@ -17,7 +17,7 @@ colors:
   # --- Anchor family: profundidades ---
   sky: "#E8F0F9"
   tide: "#8CB4E0"
-  anchor: "#1C5FA8"
+  anchor: "#1C5FA8"  # TODO dark mode: o preenchimento da barra do Bar row é `Anchor/anchor` (`--color-anchor`) nos dois modos; no Dark dá 2,06:1 sobre o trilho (`Border/Default/Default`, `#2E2E40`) e 2,64:1 sobre a página (`#1A1A2E`). Preenchimento do Dark adiado por decisão do Renan (2/12/2026): não foi desenhado nem ajustado.
   deep: "#144278"
   abyss: "#1A1A2E"
 
@@ -1190,6 +1190,7 @@ Entram neste arquivo e em `css/components/` quando forem implementados no códig
 - **Avatar:** `avatar.css` (`.avatar`, `--small`, `--medium`, `--large`, `__image`), 32, 40 e 56.
 - **Tag:** `tag.css` (`.tag`, `__label`, `__dismiss`) e `js/tag.js`. Botão de 28 com borda incluída no layout; Delete ou Backspace remove. A borda é `--color-border-input` (como os campos) em Default, Hover e Focus desde a v2.15.0. Sem versão não interativa: use o Badge.
 - **Accordion:** `accordion.css` (`.accordion`, `__item`, `__trigger`, `__chevron`, `__panel`) e `js/accordion.js`. Item com só a borda inferior, anel de foco em volta do item inteiro por `:has()`.
+- **Bar row e Chart (v2.23.0):** `bar-row.css` (`.bar-row`, `__label`, `__plot`, `__bar`, `__value`, com `.bar-row--fill-0` a `--fill-100`) e `chart.css` (`.chart`, `__header`, `__title`, `__description`, `__rows`, `__footer`). Barras horizontais de uma série. A linha tem 32 de altura (`min-height`), 12 entre as partes, rótulo de 200 em Body sm, trilho de 24 com raio `radius-xs` em `Border/Default/Default`, barra em `Anchor/anchor` e valor de 64 em Body sm Medium. O preenchimento é qualquer número de 0 a 100 na custom property `--bar-value` (padrão 0; sem degraus), na linha: `style="--bar-value: 37"`; as classes `--fill-*` só ajustam `--bar-value` para os onze valores do Figma. O Chart é um card de 640 no máximo (`width: 100%`, inferência para telas pequenas) com 24 de padding, 16 entre cabeçalho, linhas e rodapé, borda de 1px dentro da caixa (D-23), raio `radius-md`, sem sombra, título em Heading/H3, descrição e rodapé opcionais e até 8 linhas. **Regra: o número sempre aparece em texto.** O trilho e a barra são decorativos e levam `aria-hidden="true"`; o valor é texto real ("4 of 10"). Sem `role="meter"` e sem `<progress>` (decisão do Renan, 2/12/2026). Lacuna conhecida e intencional: não há valor programático para tecnologia assistiva. Contraste, no Light: preenchimento sobre trilho 5,01:1, preenchimento sobre a página 6,46:1, trilho sobre a página 1,29:1 (cálculo a partir dos hex dos tokens). Inferência, não texto do WCAG nem do Figma: como o número está em texto, a barra não é necessária para entender o conteúdo, e o SC 1.4.11 (3:1 para objetos gráficos necessários) não se aplica ao trilho nem ao preenchimento. O rótulo é um texto de 200 com altura automática no Figma (lido pelo Claude em 2/12/2026): um rótulo longo quebra em mais linhas e a linha cresce, com o trilho e o valor centralizados na linha. **Layout empilhado (teste, só no código, ainda não existe no Figma):** quando o contêiner das linhas do Chart (`.chart__rows`) tem menos de 420px (container query), a linha empilha: o rótulo na primeira linha, em largura total e quebrando se for longo, e o trilho com o valor na segunda, com `space-3` entre eles, 4px entre as duas linhas, sem `min-height` e 16px entre as linhas do Chart (no lado a lado são 8). Os 420px, os 4px e os 16px são escolhas para um teste visual, não valores do Figma; está registrado como divergência `pending` na página de docs. Figma não tem transição nem hover, então o CSS não tem nenhum dos dois. O Dark do preenchimento está adiado (`TODO dark mode` no front matter, ao lado de `anchor`). Os gráficos do case Cloud Cost são imagens PNG e não foram trocados.
 
 ### Nomenclatura dos componentes no Figma
 
@@ -1247,4 +1248,4 @@ Convenções que o código segue hoje, verificadas em `css/`, `js/` e nos arquiv
 
 **Logos:** `logo-light-mode.svg`, `logo-dark-mode.svg`, `logo-icon.svg` — todos no diretório `/logos`.
 
-*Hope Design System · v2.22.4 · dezembro de 2026 · Renan Moura*
+*Hope Design System · v2.23.0 · dezembro de 2026 · Renan Moura*

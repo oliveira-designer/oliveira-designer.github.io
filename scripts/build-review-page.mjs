@@ -58,6 +58,8 @@ const MAP_KEY = {
   'Empty state': 'EmptyState',
   Tooltip: 'Tooltip',
   Progress: 'Progress',
+  'Bar row': 'BarRow',
+  Chart: 'Chart',
   Spinner: 'Spinner',
   Skeleton: 'Skeleton',
   Tab: 'Tab',

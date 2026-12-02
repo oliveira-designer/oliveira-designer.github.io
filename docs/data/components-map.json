@@ -2598,6 +2598,103 @@
         }
       ],
       "renderOnPage": "pagination"
+    },
+    "BarRow": {
+      "figmaVariants": 11,
+      "implemented": 11,
+      "base": ".bar-row",
+      "stateMechanisms": {
+        "hover": "not applicable, no hover change in Figma",
+        "focus": "not applicable, not focusable",
+        "disabled": "not applicable"
+      },
+      "variants": [
+        {
+          "value": "0",
+          "selector": ".bar-row.bar-row--fill-0",
+          "rule": ".bar-row--fill-0",
+          "mechanism": "modifier sets --bar-value to 0; the bar width reads it (any value from 0 to 100 can be set on the row instead)"
+        },
+        {
+          "value": "10",
+          "selector": ".bar-row.bar-row--fill-10",
+          "rule": ".bar-row--fill-10",
+          "mechanism": "modifier sets --bar-value to 10; the bar width reads it (any value from 0 to 100 can be set on the row instead)"
+        },
+        {
+          "value": "20",
+          "selector": ".bar-row.bar-row--fill-20",
+          "rule": ".bar-row--fill-20",
+          "mechanism": "modifier sets --bar-value to 20; the bar width reads it (any value from 0 to 100 can be set on the row instead)"
+        },
+        {
+          "value": "30",
+          "selector": ".bar-row.bar-row--fill-30",
+          "rule": ".bar-row--fill-30",
+          "mechanism": "modifier sets --bar-value to 30; the bar width reads it (any value from 0 to 100 can be set on the row instead)"
+        },
+        {
+          "value": "40",
+          "selector": ".bar-row.bar-row--fill-40",
+          "rule": ".bar-row--fill-40",
+          "mechanism": "modifier sets --bar-value to 40; the bar width reads it (any value from 0 to 100 can be set on the row instead)"
+        },
+        {
+          "value": "50",
+          "selector": ".bar-row.bar-row--fill-50",
+          "rule": ".bar-row--fill-50",
+          "mechanism": "modifier sets --bar-value to 50; the bar width reads it (any value from 0 to 100 can be set on the row instead)"
+        },
+        {
+          "value": "60",
+          "selector": ".bar-row.bar-row--fill-60",
+          "rule": ".bar-row--fill-60",
+          "mechanism": "modifier sets --bar-value to 60; the bar width reads it (any value from 0 to 100 can be set on the row instead)"
+        },
+        {
+          "value": "70",
+          "selector": ".bar-row.bar-row--fill-70",
+          "rule": ".bar-row--fill-70",
+          "mechanism": "modifier sets --bar-value to 70; the bar width reads it (any value from 0 to 100 can be set on the row instead)"
+        },
+        {
+          "value": "80",
+          "selector": ".bar-row.bar-row--fill-80",
+          "rule": ".bar-row--fill-80",
+          "mechanism": "modifier sets --bar-value to 80; the bar width reads it (any value from 0 to 100 can be set on the row instead)"
+        },
+        {
+          "value": "90",
+          "selector": ".bar-row.bar-row--fill-90",
+          "rule": ".bar-row--fill-90",
+          "mechanism": "modifier sets --bar-value to 90; the bar width reads it (any value from 0 to 100 can be set on the row instead)"
+        },
+        {
+          "value": "100",
+          "selector": ".bar-row.bar-row--fill-100",
+          "rule": ".bar-row--fill-100",
+          "mechanism": "modifier sets --bar-value to 100; the bar width reads it (any value from 0 to 100 can be set on the row instead)"
+        }
+      ],
+      "renderOnPage": "chart"
+    },
+    "Chart": {
+      "figmaVariants": 1,
+      "implemented": 1,
+      "base": ".chart",
+      "stateMechanisms": {
+        "hover": "not applicable, no hover change in Figma",
+        "focus": "not applicable, not focusable",
+        "disabled": "not applicable"
+      },
+      "variants": [
+        {
+          "selector": ".chart",
+          "rule": ".chart",
+          "mechanism": "the card: 24 padding, 16 gap, 1px border inside the box, radius md, up to 8 Bar rows"
+        }
+      ],
+      "renderOnPage": "chart"
     }
   },
   "codeOnly": [

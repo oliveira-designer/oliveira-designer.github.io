@@ -1,0 +1,74 @@
+/* Hope DS: css/components/chart.css
+   Figma: Core, Chart page, Chart (one variant, default width 640). A card with a title, an optional description, up to
+   eight Bar rows and an optional footer. Edit this file, then run: npm run css:build
+
+   Markup contract (docs/components/chart.html):
+     <div class="chart">
+       <div class="chart__header">
+         <h3 class="chart__title">Title</h3>
+         <p class="chart__description">Description</p>
+       </div>
+       <div class="chart__rows">
+         <div class="bar-row bar-row--fill-40"> ... </div>   (see bar-row.css; up to 8 rows)
+       </div>
+       <p class="chart__footer">n = 10 respondents</p>
+     </div>
+   The heading level of .chart__title is the author's choice: the tag is only the semantic level, and the style is
+   Heading/H3. Figma fixes the width at 640; the code is width: 100% up to 640px (inference, for small screens). */
+
+.chart {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 640px;
+  padding: calc(var(--space-6) - var(--border-width-normal)); /* D-23: the 1px border is inside the 640 and the content stays 592 wide, as in Figma */
+  border: var(--border-normal);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg);
+  font-family: var(--font-body);
+}
+
+.chart__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.chart__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-140);
+  letter-spacing: var(--ls-normal);
+  color: var(--color-text-1);
+}
+
+.chart__description {
+  margin: 0;
+  max-width: none;
+  font-size: var(--fs-body-sm);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-160);
+  letter-spacing: var(--ls-normal);
+  color: var(--color-text-2);
+}
+
+.chart__rows {
+  container-type: inline-size; /* the stacked Bar row layout queries this width (see bar-row.css) */
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.chart__footer {
+  margin: 0;
+  max-width: none;
+  font-size: var(--fs-body-xs);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-160);
+  letter-spacing: var(--ls-normal);
+  color: var(--color-text-3);
+}

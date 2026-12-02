@@ -3969,6 +3969,243 @@
   "mapKeys": [
     "AccordionItem"
   ]
+},
+{
+  "slug": "chart",
+  "name": "Chart",
+  "navGroup": "Overlays and data",
+  "figma": {
+    "pageId": "2685:2",
+    "sets": [
+      {
+        "name": "Bar row",
+        "id": "2685:58"
+      },
+      {
+        "name": "Chart",
+        "id": "2686:2"
+      }
+    ]
+  },
+  "summary": "Horizontal bars for one series. A Bar row is a label, a track with a fill and a value text; a Chart is a card with a title, an optional description, up to eight Bar rows and an optional footer. The fill is any number from 0 to 100 in --bar-value. The number is always written as text; the bar is decorative. Below 420px of row width the Bar row stacks (code-first test, not in Figma).",
+  "whenToUse": [
+    "Comparing a few counts or shares of one series, with the number written next to each bar (for example \"4 of 10\").",
+    "A research finding on a case page, where the value must be readable without the bar."
+  ],
+  "whenNotToUse": [
+    "Progress of an operation that has a known percentage: use Progress, which reports its value to assistive technology.",
+    "Data that needs axes, several series, stacked or time-based charts: Figma has none of these.",
+    "A value that exists only as a bar: the number must always be in text."
+  ],
+  "properties": [
+    {
+      "name": "Bar row: Fill",
+      "type": "variant",
+      "options": [
+        "0",
+        "10",
+        "20",
+        "30",
+        "40",
+        "50",
+        "60",
+        "70",
+        "80",
+        "90",
+        "100"
+      ],
+      "default": "40"
+    },
+    {
+      "name": "Bar row: Label",
+      "type": "text",
+      "default": "Label"
+    },
+    {
+      "name": "Bar row: Value",
+      "type": "text",
+      "default": "Value"
+    },
+    {
+      "name": "Chart: Title",
+      "type": "text",
+      "default": "Chart title"
+    },
+    {
+      "name": "Chart: Description",
+      "type": "text",
+      "default": "Short description of what the chart shows"
+    },
+    {
+      "name": "Chart: Show description",
+      "type": "boolean",
+      "default": "true"
+    },
+    {
+      "name": "Chart: Footer",
+      "type": "text",
+      "default": "Note or source, for example: n = 10 respondents."
+    },
+    {
+      "name": "Chart: Show footer",
+      "type": "boolean",
+      "default": "true"
+    }
+  ],
+  "layout": {
+    "Bar row": {
+      "row": "horizontal, items centered, 32 high, Spacing/space-3 (12) between the parts, no padding, no fill",
+      "label": "200 wide, Body/Regular/body-sm, Text/Default/Default, left aligned",
+      "plot": "fills the rest of the row, 24 high, Radius/radius-xs, Border/Default/Default",
+      "bar": "24 high, Radius/radius-xs on all corners, Anchor/anchor; the width is a percentage of the plot (Fill=40 is 121.6 of 304)",
+      "value": "64 wide, Body/Medium/body-sm medium, Text/Default/Default, left aligned"
+    },
+    "Chart": {
+      "card": "vertical, Spacing/space-6 (24) padding, Spacing/space-4 (16) between header, rows and footer, Background/Default/Default, 1px Border/Default/Default inside the box, Radius/radius-md, no shadow",
+      "header": "vertical, Spacing/space-1 (4); title Heading/H3 in Text/Default/Default; description Body/Regular/body-sm in Text/Default/Secondary (optional)",
+      "rows": "vertical, Spacing/space-2 (8), up to 8 Bar rows (rows 6 to 8 are hidden in the default instance)",
+      "footer": "Body/Regular/body-xs, Text/Default/Tertiary (optional)",
+      "width": "640 in Figma; the code is width 100% up to 640px (inference, for small screens)"
+    }
+  },
+  "stateTokens": {
+    "Bar row": {
+      "default": {
+        "plot": "Border/Default/Default",
+        "bar": "Anchor/anchor",
+        "label": "Text/Default/Default",
+        "value": "Text/Default/Default"
+      }
+    },
+    "Chart": {
+      "default": {
+        "fill": "Background/Default/Default",
+        "stroke": "Border/Default/Default",
+        "title": "Text/Default/Default",
+        "description": "Text/Default/Secondary",
+        "footer": "Text/Default/Tertiary"
+      }
+    }
+  },
+  "accessibility": {
+    "contrastText": [
+      {
+        "case": "Label, value and title (Text/Default/Default on the page)",
+        "light": 19.42,
+        "dark": 17.06
+      },
+      {
+        "case": "Description (Text/Default/Secondary on the page)",
+        "light": 10.76,
+        "dark": 8.37
+      },
+      {
+        "case": "Footer (Text/Default/Tertiary on the page)",
+        "light": 6.27,
+        "dark": 5.48
+      }
+    ],
+    "contrastNonText": [
+      {
+        "case": "Fill (Anchor/anchor) vs track (Border/Default/Default)",
+        "light": 5.01,
+        "dark": 2.06
+      },
+      {
+        "case": "Fill vs page",
+        "light": 6.46,
+        "dark": 2.64
+      },
+      {
+        "case": "Track vs page (decorative)",
+        "light": 1.29,
+        "dark": 1.28
+      },
+      {
+        "case": "Card border vs page (decorative)",
+        "light": 1.29,
+        "dark": 1.28
+      }
+    ],
+    "note": "The bar is not required to understand the content: the value is written as text in every row. Inference (not a statement of WCAG or Figma): because the number carries the information, SC 1.4.11 (3:1 for graphical objects required to understand the content) does not apply to the track and the fill. The Light fill reaches 5.01:1 on the track anyway. The Dark column is for the record: the Dark fill is deferred (TODO dark mode).",
+    "meaning": "The plot and the bar are aria-hidden=\"true\". The row is plain text: label and value, for example \"Category A\" and \"4 of 10\". There is no role=\"meter\" and no <progress>, by decision of 2/12/2026. Rule: the number must always be in text. Known gap: there is no programmatic value (aria-valuenow or similar) for assistive technology, by design. A page that sets --bar-value must write the same number in the value text."
+  },
+  "example": {
+    "markup": "<div class=\"chart\">\n  <div class=\"chart__header\">\n    <h3 class=\"chart__title\">Chart title</h3>\n    <p class=\"chart__description\">Short description of what the chart shows</p>\n  </div>\n  <div class=\"chart__rows\">\n    <div class=\"bar-row bar-row--fill-40\">\n      <span class=\"bar-row__label\">Category A</span>\n      <span class=\"bar-row__plot\" aria-hidden=\"true\"><span class=\"bar-row__bar\"></span></span>\n      <span class=\"bar-row__value\">4 of 10</span>\n    </div>\n    <div class=\"bar-row bar-row--fill-30\">\n      <span class=\"bar-row__label\">Category B</span>\n      <span class=\"bar-row__plot\" aria-hidden=\"true\"><span class=\"bar-row__bar\"></span></span>\n      <span class=\"bar-row__value\">3 of 10</span>\n    </div>\n    <div class=\"bar-row bar-row--fill-20\">\n      <span class=\"bar-row__label\">Category C</span>\n      <span class=\"bar-row__plot\" aria-hidden=\"true\"><span class=\"bar-row__bar\"></span></span>\n      <span class=\"bar-row__value\">2 of 10</span>\n    </div>\n    <div class=\"bar-row bar-row--fill-10\">\n      <span class=\"bar-row__label\">Category D</span>\n      <span class=\"bar-row__plot\" aria-hidden=\"true\"><span class=\"bar-row__bar\"></span></span>\n      <span class=\"bar-row__value\">1 of 10</span>\n    </div>\n    <div class=\"bar-row bar-row--fill-0\">\n      <span class=\"bar-row__label\">Category E</span>\n      <span class=\"bar-row__plot\" aria-hidden=\"true\"><span class=\"bar-row__bar\"></span></span>\n      <span class=\"bar-row__value\">0 of 10</span>\n    </div>\n    <div class=\"bar-row bar-row--fill-60\">\n      <span class=\"bar-row__label\">A longer label that wraps onto more than one line</span>\n      <span class=\"bar-row__plot\" aria-hidden=\"true\"><span class=\"bar-row__bar\"></span></span>\n      <span class=\"bar-row__value\">6 of 10</span>\n    </div>\n  </div>\n  <p class=\"chart__footer\">Note or source, for example: n = 10 respondents.</p>\n</div>"
+  },
+  "essential": [
+    "when",
+    "variants",
+    "accessibility"
+  ],
+  "knownGaps": [
+    {
+      "id": "bar-row-no-programmatic-value",
+      "status": "documented",
+      "text": "By design (decision of 2/12/2026) the bar has no programmatic value: the plot and the bar are aria-hidden and the number is text only. No role=\"meter\" and no <progress>."
+    },
+    {
+      "id": "bar-row-fill-steps",
+      "status": "accepted",
+      "acceptedBy": "Renan",
+      "date": "2026-12-02",
+      "reevaluate": "if Figma gets a fill that is not a multiple of 10, or the code drops the modifier classes",
+      "text": "Figma draws Fill as 0, 10 ... 100. In code the fill is any number from 0 to 100 in --bar-value (no fixed steps). The classes .bar-row--fill-0 to --fill-100 only set --bar-value to the eleven Figma values so a demo can avoid an inline style."
+    },
+    {
+      "id": "bar-row-fill-zero",
+      "status": "accepted",
+      "acceptedBy": "Renan",
+      "date": "2026-12-02",
+      "reevaluate": "if Figma draws a true empty bar",
+      "text": "Figma Fill=0 draws a bar 0.8 px wide. Inference: Figma cannot draw a zero-width rectangle, so the 0.8 is an artifact. The code draws a true 0 at --bar-value: 0."
+    },
+    {
+      "id": "bar-row-no-motion",
+      "status": "documented",
+      "text": "Figma has no transition and no hover on the Bar row. The code has none, so there is no prefers-reduced-motion rule."
+    },
+    {
+      "id": "bar-row-dark-fill",
+      "status": "documented",
+      "text": "TODO dark mode. The fill is Anchor/anchor (#1C5FA8) in both themes: 2.06:1 on the Dark track (Border/Default/Default) and 2.64:1 on the Dark page. The Dark fill is deferred by decision of 2/12/2026 and was not designed or tuned. It is also marked in the DESIGN.md front matter."
+    },
+    {
+      "id": "bar-row-min-height",
+      "status": "documented",
+      "text": "Read from Figma (Claude, 2/12/2026): the label is a fixed 200 wide text with automatic height (text auto-resize height), so a long label wraps onto more lines and the row grows. The code matches: the row has min-height 32 (the Figma height) and align-items center, so the row grows with a wrapped label and the plot and the value stay vertically centered on the row. The example on this page has one long label."
+    },
+    {
+      "id": "chart-width",
+      "status": "inference",
+      "text": "Figma fixes the Chart at 640. The code is width: 100% with max-width: 640px, so it fits narrow screens."
+    },
+    {
+      "id": "chart-title-level",
+      "status": "documented",
+      "text": "The title is a heading with the Heading/H3 style. The example uses h3; the tag is the semantic level and the author may use another. The scale stops at H3 (DESIGN.md, Typography)."
+    },
+    {
+      "id": "chart-mobile-plot",
+      "status": "measured",
+      "text": "In side-by-side mode the label (200), the value (64) and two gaps of 12 need 288, so a Chart narrower than 336 left a plot of 0 (measured in the docs page at 390: 0 px). The stacked layout below is the code-first test for this. The label and value widths in side-by-side mode were not changed."
+    },
+    {
+      "id": "bar-row-stacked-layout",
+      "status": "pending",
+      "text": "Code-first test, Figma variant not created yet. Figma has no narrow variant. When the Chart rows container (.chart__rows) is narrower than 420px (a container query), the Bar row stacks: the label on line 1 at full width (it wraps), the plot and the value on line 2 side by side with Spacing/space-3 between them, 4px (Spacing/space-1) between the lines, no min-height (about 49 for a one-line label), and 16px (Spacing/space-4) between rows instead of 8. The 420 is a starting value: side-by-side needs 288 plus roughly 130 of plot. The 16px between rows, the 4px between lines and the threshold are choices made for a visual test, not values from Figma. A Bar row outside a Chart stays side by side unless an ancestor sets container-type: inline-size, because a container cannot query itself. If the test looks bad, the alternative is a flexible label."
+    },
+    {
+      "id": "chart-first-use",
+      "status": "documented",
+      "text": "The first planned use is the Cloud Cost case. Its charts today are PNG images and were not replaced; that is a separate decision."
+    }
+  ],
+  "unverified": [],
+  "mapKeys": [
+    "BarRow",
+    "Chart"
+  ]
 }
 ]
 }

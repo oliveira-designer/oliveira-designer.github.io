@@ -1,0 +1,95 @@
+/* Hope DS: css/components/bar-row.css
+   Figma: Core, Chart page, Bar row (Fill 0|10|...|100, default 40). One horizontal bar with a label and a value text.
+   Edit this file, then run: npm run css:build
+
+   Markup contract (docs/components/chart.html):
+     <div class="bar-row">
+       <span class="bar-row__label">Label</span>
+       <span class="bar-row__plot" aria-hidden="true"><span class="bar-row__bar"></span></span>
+       <span class="bar-row__value">4 of 10</span>
+     </div>
+   The fill is any number from 0 to 100 in the custom property --bar-value (no fixed steps), set on the row:
+   style="--bar-value: 37". It defaults to 0. The modifier classes .bar-row--fill-0 to .bar-row--fill-100 only set
+   --bar-value to the eleven values Figma draws; they exist so a demo or a page can avoid an inline style.
+   The number is ALWAYS written in the value text: the plot and the bar are decorative and hidden from assistive
+   technology (aria-hidden="true"). There is no role="meter" and no <progress>, by decision (2/12/2026).
+   Figma has no transition and no hover, so neither exists here. */
+
+.bar-row {
+  --bar-value: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--space-8);
+  font-family: var(--font-body);
+  font-size: var(--fs-body-sm);
+  line-height: var(--lh-160);
+  letter-spacing: var(--ls-normal);
+  color: var(--color-text-1);
+}
+
+.bar-row__label {
+  flex: none;
+  width: 200px;
+  font-weight: var(--fw-regular);
+  text-align: left;
+}
+
+.bar-row__plot {
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+  height: var(--space-6);
+  overflow: hidden;
+  border-radius: var(--radius-xs);
+  background-color: var(--color-border);
+}
+
+.bar-row__bar {
+  display: block;
+  width: calc(var(--bar-value) * 1%);
+  height: 100%;
+  border-radius: var(--radius-xs);
+  background-color: var(--color-anchor);
+}
+
+.bar-row__value {
+  flex: none;
+  width: var(--space-16);
+  font-weight: var(--fw-medium);
+  text-align: left;
+}
+
+.bar-row--fill-0   { --bar-value: 0; }
+.bar-row--fill-10  { --bar-value: 10; }
+.bar-row--fill-20  { --bar-value: 20; }
+.bar-row--fill-30  { --bar-value: 30; }
+.bar-row--fill-40  { --bar-value: 40; }
+.bar-row--fill-50  { --bar-value: 50; }
+.bar-row--fill-60  { --bar-value: 60; }
+.bar-row--fill-70  { --bar-value: 70; }
+.bar-row--fill-80  { --bar-value: 80; }
+.bar-row--fill-90  { --bar-value: 90; }
+.bar-row--fill-100 { --bar-value: 100; }
+
+/* ----------------------------------------------------------------------
+   STACKED LAYOUT (code-first test, Prompt 62; Figma has no narrow variant, so this is NOT in Figma yet).
+   Inside a container narrower than 420px the row stacks: the label on line 1 (full width, wraps), the plot and the
+   value side by side on line 2 (gap space-3, value centered on the plot), 4px between the lines, no min-height, and
+   16px between rows of a Chart. The side-by-side layout above is untouched. The container is .chart__rows (a Bar row
+   cannot query itself); a Bar row outside a Chart stays side by side unless an ancestor sets container-type: inline-size.
+   To revert, delete this block and the container-type line in chart.css.
+   ---------------------------------------------------------------------- */
+@container (width < 420px) {
+  .bar-row {
+    flex-wrap: wrap;
+    row-gap: var(--space-1);
+    min-height: 0;
+  }
+  .bar-row__label {
+    width: 100%;
+  }
+  .bar-row + .bar-row {
+    margin-top: calc(var(--space-4) - var(--space-2));
+  }
+}
