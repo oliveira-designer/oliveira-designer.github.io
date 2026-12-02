@@ -5,6 +5,27 @@ Formato definido em `GOVERNANCE.md` (seção 3). Este arquivo é o changelog sep
 
 ---
 
+## v2.22.3 · 2 de dezembro de 2026 · Nome acessível do CTA do card de case (PATCH)
+
+**Versão escolhida: PATCH (2.22.2 para 2.22.3), por analogia.** A cláusula da seção 3 do `GOVERNANCE.md` (v1.9) mais próxima é "Correção de bug (contraste WCAG, token órfão, typo)", em "PATCH (v1.1.X)", cujo subtítulo é "refinamento". Não é correspondência literal: o exemplo da cláusula é contraste, e aqui o defeito é o nome acessível do link (SC 2.5.3, Label in Name, WCAG 2.1). É uma correção de acessibilidade do mesmo tipo da v2.20.7, e é essa a leitura por analogia; o Renan decide se a aceita. Nenhum token, componente ou variante entra ou sai, e nenhum valor visual muda. Nenhum número D foi usado. `GOVERNANCE.md`, o inventário do Figma e `docs/case/decisoes-hope.md` não foram alterados.
+
+**Alterado**
+- `index.html`: nos três CTAs `a.btn.btn--primary` dos cards (Shell Box Home Redesign, Cloud Cost Intelligence, CRM Retail Platform) saiu o `aria-label` ("View <título> case study") e entrou `<span class="visually-hidden">: <título></span>` depois do texto visível "View case study". O texto visível não muda. O nome acessível passa a começar pelo texto visível, o que o SC 2.5.3 pede (o texto apresentado visualmente tem de estar contido no nome; o rótulo no início é boa prática, segundo a página Understanding do W3C). O svg da seta segue `aria-hidden`. Os links `a.case-card__visual-link` e o card "coming soon" não mudaram.
+- O `span` fica depois do ícone, e não entre o texto e o ícone. Medido: com o `span` logo depois do texto, o espaço em branco que o segue entra no layout flex do `.btn` e o botão cresce 8px (o `gap`) em 1366 (165,3 para 173,3). Depois do ícone, a largura não muda (165,3 por 44).
+- `DESIGN.md`, seção Card: uma regra em prosa sobre o nome acessível de link com texto visível (contexto em `visually-hidden` depois do texto, não em `aria-label`), com a citação do SC 2.5.3 e a nota sobre a posição do `span` no `.btn`. O link de imagem redundante (dois links por card para o mesmo `href`) fica de fora, é decisão aberta. Versão 2.22.3 no `DESIGN.md` e no cabeçalho do `css/tokens.css`; `css/hope.css` reconstruído; as páginas de docs não mudaram de conteúdo.
+
+**Busca no repositório (páginas HTML renderizadas, 43 páginas; links, botões e controles com `aria-label` ou `aria-labelledby` cujo nome não contém o texto visível)**
+- Os três CTAs do `index.html` (corrigidos aqui). Nenhum outro CTA de card em `about.html`, `case-studies/*` ou `design-system.html` (o bloco do card no `design-system.html` usa `.case-card__action` sem `aria-label`).
+- Fora do escopo, só relatado: `a.nav__linkedin` (em `index.html`, `about.html` e `case-studies/*`) tem `aria-label="LinkedIn"` e só um `span` `visually-hidden` como texto, sem texto visível, então o SC 2.5.3 não se aplica; e uma `tr.sm-row--linked` em `drafts/sigmamd-claims-worklist.html`, que tem `aria-label` e é um rascunho.
+
+**Medido (Chromium, por HTTP)**
+- axe-core 4.14.1 em `index.html` (tags wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa, best-practice, experimental), 1366 e 390, Light e Dark: `label-content-name-mismatch` de 3 nós para 0 em todas as configurações. Os demais números não mudam: `color-contrast` 5 (Light) e 3 (Dark, 1366) e 5 (Dark, 390), 45 regras que passam, 2 incompletas.
+- Nomes calculados pelo navegador (CDP): CTA "View case study : <título>" (o navegador põe um espaço antes dos dois pontos porque o `span` absoluto vira bloco); link de imagem sem mudança, "View case study: <título>".
+- Sem mudança visual: estilos computados de todos os elementos e dos `::before` e `::after` (383 por configuração) iguais à base nas 5 configurações (numa de duas execuções do ramo apareceram 64 diferenças de subpixel e de margem, que sumiram na repetição; a base contra a base deu zero); 15 de 15 capturas dos três cards idênticas byte a byte na repetição; largura do documento igual à da viewport (1366 e 390); CTA 165,3 por 44 (1366) e 342 por 44 (390), iguais; `prefers-reduced-motion: reduce` e `no-preference` iguais.
+- Caixa contida: `.btn` é `position: static`; o ancestral posicionado mais próximo do `span` é o `li.case-card` (`position: relative`, `overflow: hidden`), então o `span` não alarga o documento.
+- `npm run docs:check`: 0 erros. `npm run design:lint`: 0 erros, 78 avisos e 1 informação, os mesmos números de antes.
+- Não verificado: comando de voz e leitor de tela (nenhum foi usado).
+
 ## v2.22.2 · 2 de dezembro de 2026 · Nota do card "coming soon": fonte no Figma e seletores (PATCH)
 
 **Versão escolhida: PATCH (2.22.1 para 2.22.2).** Cláusula da seção 3 do `GOVERNANCE.md` (v1.9), em "PATCH (v1.1.X)", cujo subtítulo é "refinamento": "Melhoria de documentação sem mudança técnica". Correspondência literal; nenhuma leitura por analogia nesta versão. Nenhum CSS, token, marcação ou página mudou. Nenhum número D foi usado. `GOVERNANCE.md` e o inventário do Figma não foram alterados.
