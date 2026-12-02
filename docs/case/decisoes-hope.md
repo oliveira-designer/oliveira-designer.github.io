@@ -1,6 +1,6 @@
 # Hope DS: diário de decisões (material de case)
 
-Versão 0.52 · 2026-11-29 · Rascunho vivo, uso interno (Renan e agentes)
+Versão 0.53 · 2026-12-01 · Rascunho vivo, uso interno (Renan e agentes)
 
 ## Como ler este documento
 
@@ -819,6 +819,31 @@ Versão 0.52 · 2026-11-29 · Rascunho vivo, uso interno (Renan e agentes)
 - **Perguntas abertas do Code, com a minha leitura (Inferência, a decidir por Renan):** (1) tabelas de `contrastText` sem renderização: deixar o JSON como está por agora, já que renderizá-las é uma funcionalidade nova dos docs e não um defeito, e entra no backlog dos docs. (2) números de linha na nota: trocar por nomes de seletor, porque os números de linha de `case-card.css` e `index.html` vão deslocar quando esses arquivos mudarem. Juntar essa troca à correção da atribuição do Figma num prompt pequeno. [Inferência]
 - **Pendências:** Renan mescla a `hope-feedback-w` (2.20.9) e commita o diário v0.52. Correção pequena da nota (fonte do Figma e seletores no lugar de linhas) fica para o próximo ciclo, junto com as evoluções do Figma. [Registrado]
 
+### D-77 Botão Accent removido e alturas e raios dos controles (Prompts 51 e 52, 2.20.10 e 2.21.0)
+- **Decisões de Renan (29/11/2026):** (1) remover o botão Accent, porque a ação principal já é o preto do Primary e o Accent não tinha papel próprio; (2) o Inverse fica, porque o único uso dele é o footer, e Renan não quer remover o Inverse nem criar o modo Neutral surface agora (ele vai criar um novo footer); (3) Button, Input, Select e Textarea com raio `radius-sm` (8px) e Icon Button circular; (4) alturas Medium 44 e Small 36, sem Large, com tokens `Size/control-md` e `Size/control-sm` no Foundation; (5) Button Small para todos os estilos; Icon Button com Primary, Secondary, Ghost e Destructive (sem Inverse) nos dois tamanhos; Input e Select ganham Small, Textarea não; (6) o alvo de toque é lido pelo WCAG 2.5.8, nível AA; (7) o hover correto do Ghost é o do Button (fundo escuro), e o Icon Button o acompanha. [Registrado]
+- **Código:** 2.20.10 PATCH (remoção do Accent, por analogia com a remoção do `header__status-badge`, que Renan classificou como PATCH na 2.20.6; nenhum token removido) e 2.21.0 MINOR (família nova `--size-control-*` e expansão de variantes; o raio de 12 para 8px e a altura de 44,8 para 44px são "Ajuste de valor" dentro de uma versão MINOR). Estilo computado de 8.408 elementos, controle base contra base, 0 diferenças; o único efeito de cor foi o Ghost Hover do Icon Button. Os quatro controles passaram a alinhar em 44,00 e 36,00 (antes 44,80, 44,00, 44,80 e 44,80). [Registrado: CHANGELOG]
+- **Pendências que ficaram:** o inventário do Figma e o `figma-tokens.json` estavam atrás do Figma e travavam o `docs:check` (2 erros dos demos do Accent); resolvidos em 01/12/2026 (D-78). O campo do portão de autenticação (raio 12) e o botão dele (raio 8) deixaram de ter o mesmo raio, mas nenhuma página publicada carrega o portão. [Registrado: CHANGELOG]
+
+### D-78 Banner removido, estado Loading, Badge Small, ícone do Menu item, Logo e Chart (Prompts 53, 54 e 55, 2.22.0)
+- **Decisões de Renan (01/12/2026):**
+  - Banner removido: o Alert atende por ora; se um aviso de página voltar a ser preciso, entra como variação de layout do Alert (inline) ou como Banner novo. Nenhuma página usava o Banner, e o aviso oculto "being finalized" do `sb-home-redesign.html` saiu junto. [Registrado]
+  - Loading do Button: o rótulo some (com ícone no botão ficava confuso), mas o botão mantém a largura do Default. No Figma, as variantes Loading viraram cópias do Default com rótulo e ícones invisíveis e o spinner absoluto e centralizado. [Registrado]
+  - Arco do spinner por estilo, com o token do rótulo de cada estilo (Primary `Text/Neutral/Default`, Secondary e Ghost `Text/Default/Default`, Inverse `Text/Neutral/Inverse`, Destructive `Text/Danger/Inverse`) e trilho a 25%. [Registrado]
+  - Destructive em Loading: o código mantém os paints do Default; no Figma o Dark é `#261616` no fundo e `#F28585` na borda, e o código difere no Dark. Registrado como `TODO dark mode`; o Dark não está no ar. [Registrado]
+  - Loading focável com anel de foco visível (escolha do código, não um fato do Figma); sem script compartilhado: a página ignora clique, Enter e Espaço enquanto `aria-busy="true"`. [Registrado]
+  - Ícone do Menu item de exemplo: Phosphor Gear Regular (traço de 2 numa grade de 32, com `fill="none"` em cada `path` para respeitar a convenção `fill: currentColor` do `.icon`). Select Filled com rótulos genéricos "Option". A propriedade de texto das células da Table se chama `Label`. [Registrado]
+  - Componente de gráfico no Figma (Bar row e Chart): barras horizontais de uma série em `Anchor/anchor` sobre trilho `Border/Default/Default`; contraste da barra 5,01:1 contra o trilho e 6,46:1 contra o branco; o trilho (1,29:1 contra o branco) é decorativo e o valor sempre aparece em texto. Primeiro uso previsto: o case Cloud Cost. Implementação no código ainda não existe. [Registrado; os contrastes são cálculos meus a partir dos hex dos tokens]
+  - Arquitetura: o portfólio segue estático; o Hope ganharia uma camada React como pacote separado, com o app de estudos como gatilho; migrar o portfólio para React fica para avaliar mais adiante. [Registrado]
+- **Erros meus no ciclo, para o case:** (1) disse que o spinner do Icon Button estava verificado, mas o arco ficava invisível no Primary preto no Button e no Icon Button; corrigi ligando o arco ao token do rótulo de cada estilo e conferi por captura; (2) o texto de ajuda padrão de Input, Textarea e Select carregava os textos de placeholder ("Placeholder text", "Select an option"); corrigido e republicado; (3) o Prompt 53 dizia que Input e Select tinham ícone à esquerda e à direita, e só existe o da direita (`Show icon R`); corrigido no Prompt 54. [Registrado]
+- **Código:** 2.22.0 MINOR em três releases (2.20.10, 2.21.0 e 2.22.0) na ordem do histórico, com a ressalva do Code de que não há cláusula literal para remover um componente (alternativa levantada: MAJOR). Medição de 10.920 elementos, base contra base, 0 diferenças; Loading medido em 72 controles; Logo Light no header com 1.969 de 19.240 pixels diferentes (diferença máxima de 15 num canal, o preto de `#000000` para `#0D0D0F`). O fechamento (Prompt 55) trouxe `Size/control-*` para o `figma-tokens.json` (Primitives 88, total 179), os mapas de Tab group e Pagination e a comparação com o CSS, sem diferença de valor. [Registrado: CHANGELOG]
+- **Inventário:** 39 unidades e 303 variantes, lido em 01/12/2026 (entram Logo, Tab group, Pagination, Bottom Sheet, Bar row e Chart; sai o Banner). [Registrado]
+
+### D-79 Regra de remoção de componente (GOVERNANCE v1.9) e rótulo do Ghost alinhado ao Figma (Prompt 56, 2.22.1)
+- **Regra nova:** a seção 3 do `GOVERNANCE.md` ganha "Remover um componente": sem uso em página publicada nem instância no Figma, MINOR; em uso, MAJOR com plano de migração. A proposta foi minha, depois que a 2.22.0 mostrou que nenhuma cláusula cobria a remoção, e Renan confirmou em 01/12/2026. A v1.9 também alinhou três citações do Banner (tabela da 12.1, exemplo de eixo com um único valor na 12.2 e a lista do Core na 12.7), sem mudar regra. Classificação MINOR pela cláusula da v1.7. [Registrado]
+- **Ghost:** o Figma mudou o rótulo do Ghost Default para `Text/Default/Default`, e o código tinha `Text/Default/Secondary` desde o alinhamento anterior (o `DESIGN.md` dizia `text-secondary` e o Figma de 20/11 também). Renan decidiu alinhar o código ao Figma. Li no Figma: Default, Focus e Loading `Text/Default/Default`, Hover `Text/Neutral/Default`, Disabled `Text/Disabled/Default`; o Icon Button Ghost não mudou (glifo `Secondary`, igual ao código); o ícone do Button Ghost segue o rótulo. Li também o raio do Pagination item: 12, igual ao código. [Registrado]
+- **Código:** 2.22.1 PATCH ("Ajuste de valor", correspondência literal). Rótulo do Ghost `rgb(61,61,69)` para `rgb(13,13,15)` no Light e `rgb(180,180,200)` para `rgb(255,255,255)` no Dark; contraste 10,76 para 19,42 e 8,37 para 17,06. O `design:lint` segue em 0 erros e 78 avisos, e o aviso do `button-ghost` passa a comparar o texto com preto (1,08, antes 1,95), porque o fundo é `transparent` (decisão de 29/11, D-75). [Registrado: CHANGELOG]
+- **Em aberto:** os três links dos cards de case têm `aria-label` que não contém o texto visível (`label-content-name-mismatch`, WCAG 2.5.3); decidir junto com o Figma. Texto de ajuda de campo desabilitado e card coming soon continuam como exceção de componente inativo (SC 1.4.3), com a leitura de que a página do W3C não nomeia cards (D-76). [Registrado]
+
 ## Pendências para o case
 
 - Confirmar com Renan o motivo das decisões marcadas como Inferência.
@@ -844,17 +869,21 @@ Versão 0.52 · 2026-11-29 · Rascunho vivo, uso interno (Renan e agentes)
 - Decisão de versão: 2.14.0 MINOR mantido e 2.13.1 PATCH, com a diferença registrada (D-45, D-46).
 - Verificar o texto do SC 2.5.8 sobre a exceção de espaçamento; o flip e o posicionamento de Menu, Popover e Breadcrumb foram feitos no Prompt 35 (D-58); Lote C (D-59, D-60, D-61): tooltip e seta feitos, regra C3 no Figma, corte do Tooltip em diálogo resolvido pelo Prompt 37 (D-62), falta a decisão de versão e o git.
 
-### Estado em 29/11/2026 (após a D-76)
+### Estado em 01/12/2026 (após a D-79)
 
-As linhas acima desta subseção são históricas e não foram reverificadas item a item. O que está aberto agora, segundo os relatórios das D-70 a D-76:
+As linhas acima desta subseção são históricas e não foram reverificadas item a item. O que está aberto agora, segundo os relatórios das D-70 a D-79:
 
-- Merge da `hope-feedback-w` (2.20.9) e commit do diário v0.52 (Renan).
 - Corrigir a nota do card coming soon no `DESIGN.md`: a opacidade igual à do Figma vem da minha leitura do Figma em 29/11/2026, não de Renan, e os números de linha devem virar nomes de seletor (D-76).
-- Tabelas `contrastText` dos componentes não são renderizadas por nenhum gerador; decidir mais tarde se entram nos docs (D-76).
-- Texto de ajuda do campo desabilitado em `docs/components/input.html`: 3,11 Light e 3,18 Dark, 11px, acusado pelo axe; não li esse texto no Figma (D-74).
-- Dois nós do axe em `design-system.html` Light: `.ds-swatch__note` 1,58 e `.logo-strip__item span` 3,63; falta saber se a página é pública (D-74).
-- Lint não ligado a contraste: 70 tokens órfãos (27 com `-dark`, esperados), `typography.code.note` e o mapa `motion` ignorado na exportação (D-74).
-- Teste com leitor de tela (cards como `ul > li` sem `list-style`, Toast sobre Modal) e Safari/WebKit; `viewport-fit=cover`, Toggletip, Bottom Sheet não dispensável, colapso do Breadcrumb, typeahead do Menu, regras do auth-gate, variáveis de line-height e tracking no Figma, WCAG 2.5.8, Neutral surface e dark mode.
+- `label-content-name-mismatch` nos três links dos cards de case (`aria-label` sem o texto visível, WCAG 2.5.3): decidir junto com o Figma (D-79).
+- Destructive em Dark: o código difere do Figma, registrado como `TODO dark mode` (D-78).
+- Texto de ajuda do campo desabilitado (3,11 Light e 3,18 Dark, 11px) e card coming soon: tratados como componente inativo, acusados pelo axe, a decidir se ficam como exceção documentada ou se ganham ajuste de token (D-74, D-76, D-79).
+- Dois nós do axe em `design-system.html` Light (`.ds-swatch__note` 1,58 e `.logo-strip__item span` 3,63): falta saber se a página é pública (D-74).
+- Tabelas `contrastText` dos componentes não são renderizadas por nenhum gerador (D-76).
+- Lint não ligado a contraste: 70 tokens órfãos (27 com `-dark`, esperados), `typography.code.note` e o mapa `motion` (D-74).
+- Gráfico (Bar row e Chart): existe só no Figma. Falta implementar no código e decidir a semântica (`role="meter"`, `<progress>` ou só texto), os degraus de preenchimento e o preenchimento em Dark; conferir com a página do case se o valor de "FinOps support" é 40% ou 60% (D-78).
+- Camada React do Hope como pacote separado, guiada pelo app de estudos; migrar o portfólio para React só se fizer sentido mais adiante (D-78).
+- Teste com leitor de tela (cards como `ul > li` sem `list-style`, Toast sobre Modal, `aria-busy` do Loading) e Safari/WebKit; `viewport-fit=cover`, Toggletip, Bottom Sheet não dispensável, colapso do Breadcrumb, typeahead do Menu, regras do auth-gate, variáveis de line-height e tracking no Figma, Neutral surface e dark mode.
 - Página de docs para o case card (não existe).
+- Para um segundo momento (ordem de Renan: fechar o máximo de decisões do DS antes): comparar o portfólio com o post do LinkedIn sobre portfólios com protótipos funcionais, e montar um loop de QA para o portfólio.
 - Melhorias no Figma que Renan vai fazer e sincronizar com o código, antes de montar o case.
 - Montar o case a partir deste diário, depois do item anterior.
