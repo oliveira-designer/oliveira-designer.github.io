@@ -5,6 +5,16 @@ Formato definido em `GOVERNANCE.md` (seção 3). Este arquivo é o changelog sep
 
 ---
 
+## v2.22.2 · 2 de dezembro de 2026 · Nota do card "coming soon": fonte no Figma e seletores (PATCH)
+
+**Versão escolhida: PATCH (2.22.1 para 2.22.2).** Cláusula da seção 3 do `GOVERNANCE.md` (v1.9), em "PATCH (v1.1.X)", cujo subtítulo é "refinamento": "Melhoria de documentação sem mudança técnica". Correspondência literal; nenhuma leitura por analogia nesta versão. Nenhum CSS, token, marcação ou página mudou. Nenhum número D foi usado. `GOVERNANCE.md` e o inventário do Figma não foram alterados.
+
+**Alterado**
+- `DESIGN.md`, seção Card, parágrafo da variante "coming soon": a frase que dizia que a opacidade é a da variante `State=Coming soon` e se apoiava em "o Renan informa" passa a citar a fonte no Figma, lida pelo Renan em 2/12/2026: Hope DS | Portfolio Components (`eJhyCvGmioTfm4eg4Mlqxo`), página `└ Case Card`, component set `1:458`, variante `State=Coming soon` (`1:495`). Nela, o frame `content` tem opacidade 0,65 e o frame `visual` tem 0,5; nenhum outro nó tem opacidade própria e não há escala de cinza nem desfoque. Os valores `opacity: 0.65` (conteúdo) e `opacity: 0.50` (visual) conferem. O `grayscale(55%)` do visual e o `opacity: 0.55` do `.case-card__tag` são só do código, sem correspondente no Figma; foi dito assim, sem chamá-los de divergência a corrigir. O mapeamento dos frames `content` e `visual` para `.case-card__content` e `.case-card__canvas` está marcado como inferência.
+- Mesmo parágrafo: a referência "`css/components/case-card.css`, linhas 244 a 256" foi trocada pelos nomes dos seletores (`.case-card--placeholder .case-card__content`, `.case-card__canvas`, `.case-card__tag` e `.metric__value`), porque número de linha envelhece. A referência a linhas do `index.html` (376 a 415), no mesmo parágrafo, não estava no pedido e ficou como estava.
+- A decisão do Renan de 29/11/2026 (componente de interface inativo, isenção do SC 1.4.3 por analogia, a página do W3C não nomeia cards) e a consequência com as medidas do axe ficam sem mudança.
+- Versão 2.22.2 no `DESIGN.md` e no cabeçalho do `css/tokens.css`; `css/hope.css` reconstruído.
+
 ## v2.22.1 · 1 de dezembro de 2026 · Rótulo do Button Ghost alinhado ao Figma (PATCH)
 
 **Versão escolhida: PATCH (2.22.0 para 2.22.1).** Cláusula da seção 3 do `GOVERNANCE.md` (v1.9), em "PATCH (v1.1.X)", cujo subtítulo é "refinamento": "Ajuste de valor". Correspondência literal: um valor de cor do componente é alinhado ao Figma, sem token novo, sem variante nova e sem token removido. É uma mudança visível, e por isso tem entrada própria; não é MINOR porque nenhum componente, token, cor ou escala entra, e não é MAJOR porque nenhum token muda de valor ou sai. Nenhum número D foi usado.

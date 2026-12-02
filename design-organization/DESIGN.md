@@ -1,5 +1,5 @@
 ---
-version: v2.22.1
+version: v2.22.2
 name: Hope
 description: >
   Design system pessoal de Renan Moura. Tradução técnica do Brandbook V2.2
@@ -1096,7 +1096,7 @@ Card de case study é o componente mais usado no portfólio. Estrutura padrão:
 
 Hover: borda Âncora + sombra `md`. Sem transform.
 
-**Variante "coming soon" (`.case-card--placeholder`).** É o `case-card--glass case-card--placeholder`, usado para um case que ainda não foi escrito. No CSS (`css/components/case-card.css`, linhas 244 a 256) o conteúdo fica com `opacity: 0.65`, o visual (`.case-card__canvas`) com `opacity: 0.50` e `grayscale(55%)`, o `.case-card__tag` com 0.55, e o `.metric__value` usa `--color-text-3`. O Renan informa que a opacidade é a da variante `State=Coming soon` do Figma (não conferida neste repositório). No `index.html` (linhas 376 a 415) o card não tem link nem elemento focável: o único controle é `<button class="btn btn--primary" disabled aria-disabled="true">Coming soon</button>`, e o `<li>` leva um `aria-label` que diz "coming soon". O próprio card não é `disabled` nem `aria-disabled`.
+**Variante "coming soon" (`.case-card--placeholder`).** É o `case-card--glass case-card--placeholder`, usado para um case que ainda não foi escrito. No CSS (`css/components/case-card.css`, nas regras `.case-card--placeholder .case-card__content`, `.case-card--placeholder .case-card__canvas`, `.case-card--placeholder .case-card__tag` e `.case-card--placeholder .metric__value`) o conteúdo fica com `opacity: 0.65`, o visual (`.case-card__canvas`) com `opacity: 0.50` e `grayscale(55%)`, o `.case-card__tag` com 0.55, e o `.metric__value` usa `--color-text-3`. **Fonte no Figma, lida em 02/12/2026:** Hope DS | Portfolio Components (`eJhyCvGmioTfm4eg4Mlqxo`), página `└ Case Card`, component set `1:458`, variante `State=Coming soon` (`1:495`). Nessa variante o frame `content` tem opacidade 0,65 e o frame `visual` tem opacidade 0,5; nenhum outro nó da variante tem opacidade própria, e não há efeito de escala de cinza nem de desfoque nela. Assim, `opacity: 0.65` (conteúdo) e `opacity: 0.50` (visual) conferem com o Figma. O `grayscale(55%)` do visual e o `opacity: 0.55` do `.case-card__tag` não têm correspondente no Figma: são só do código. A correspondência entre os frames `content` e `visual` do Figma e os seletores `.case-card__content` e `.case-card__canvas` é inferência pelos nomes e pelo papel de cada um (não foi conferida nó a nó contra o CSS). No `index.html` (linhas 376 a 415) o card não tem link nem elemento focável: o único controle é `<button class="btn btn--primary" disabled aria-disabled="true">Coming soon</button>`, e o `<li>` leva um `aria-label` que diz "coming soon". O próprio card não é `disabled` nem `aria-disabled`.
 
 **Decisão do Renan, 29/11/2026:** o card representa um case que ainda não foi escrito, e ele o trata como componente de interface inativo. O texto dele fica isento do contraste mínimo do SC 1.4.3 do WCAG 2.2, pela mesma regra registrada para os controles desabilitados (https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html). A página do W3C fala de componentes de interface inativos e dá como exemplo um botão de envio desabilitado; ela não nomeia cards. Esta é uma leitura do Renan aplicada ao card, e não uma regra da norma.
 
@@ -1243,4 +1243,4 @@ Convenções que o código segue hoje, verificadas em `css/`, `js/` e nos arquiv
 
 **Logos:** `logo-light-mode.svg`, `logo-dark-mode.svg`, `logo-icon.svg` — todos no diretório `/logos`.
 
-*Hope Design System · v2.22.1 · dezembro de 2026 · Renan Moura*
+*Hope Design System · v2.22.2 · dezembro de 2026 · Renan Moura*
