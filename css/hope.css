@@ -9,7 +9,7 @@
 /* ===== css/tokens.css ===== */
 /* ============================================================
    HOPE DESIGN SYSTEM — tokens.css
-   v2.22.3 · December 2026
+   v2.22.4 · December 2026
    Source of truth: Figma Foundation for VALUES; DESIGN.md
    for prose and rules (GOVERNANCE.md §7)
    ============================================================ */
@@ -2885,10 +2885,10 @@ p { max-width: 70ch; }
 
 .highlight-card h3 {
   font-family: var(--font-display);
-  font-size: var(--fs-h1);  /* Figma: Heading/H1 (32px) */
+  font-size: var(--fs-h3);  /* Figma Highlight Card: title is Heading/H3 (16px, 140%, 0); H1 is only the Metric value */
   font-weight: var(--fw-bold);
-  line-height: var(--lh-120);
-  letter-spacing: var(--ls-tight);
+  line-height: var(--lh-140);
+  letter-spacing: var(--ls-normal);
   color: var(--color-accent);
 }
 

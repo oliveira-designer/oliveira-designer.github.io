@@ -1,5 +1,5 @@
 ---
-version: v2.22.3
+version: v2.22.4
 name: Hope
 description: >
   Design system pessoal de Renan Moura. Tradução técnica do Brandbook V2.2
@@ -742,6 +742,8 @@ Valores de referência. Nos estilos fluidos o tamanho é o máximo: no código, 
 | Body xs semibold | 11px | 160% | | SemiBold | `--fs-body-xs` (11px fixo), caixa de frase |
 | Metric | 22px | 140% | | Bold | `--fs-h2`, sem token próprio |
 
+**A escala de títulos para em H3 (decisão do Renan, 2/12/2026).** Os estilos de título do Figma são Display, H1, H2 e H3, e não existem `--fs-h4`, `--fs-h5` nem `--fs-h6`; nenhum será criado. A tag HTML define só o nível semântico (a ordem do documento), e cada componente escolhe o próprio estilo de texto, que não precisa ser o do nível da tag. Quando o HTML pede `h4`, `h5` ou `h6`, o texto reusa um estilo Body em negrito por uma classe (por exemplo Body bold, ou Body sm bold), nunca um token de título novo. Exemplo: o título do `.highlight-card` é um `h3` com o estilo Heading/H3 (16px, 140%, tracking 0, Bold); no Figma (Portfolio Components, `eJhyCvGmioTfm4eg4Mlqxo`, component set `1:516`) o H1 aparece só no valor do `Type=Metric`.
+
 **Token fluido documentado (v2.6.12).** `--fs-body-xl` é o **único token de texto de corpo fluido**: `clamp(16px, 1.7vw, 19px)`. O Figma mostra os dois extremos, Desktop 19px e Mobile 16px. O CSS interpola entre os dois: 16px até cerca de 941px de janela, depois cresce (1,7vw) até 19px em cerca de 1118px, e fica em 19px acima disso. Valores intermediários, como 17,408px em 1024px, são esperados e **não são divergência**. Único consumidor: `.case-lead__text` (peso 500, line height 1,7, tracking -0,01em), 8 instâncias nas 3 páginas de case (5 no `dotz`, 1 no `sb-home-redesign`, 2 no `cloud-cost-intelligence`) mais 1 no `dotz backup.html`. Display, H1 e H2 também são fluidos (`clamp()`), mas são títulos e não entram nesta nota. Fixá-lo em 19px traria de volta o lead grande demais no celular, rejeitado para os heróis (v2.6.6). Não é divergência do Figma: os extremos coincidem.
 
 **Variáveis `size/*` do Figma (v2.6.13).** Mobile é igual a Desktop em H3 (16px), Body (16px), Body sm (13px), Label (11px) e Body xs (11px): por isso esses tokens são fixos no CSS. O lead (Body xl, `size/lead`) é Desktop 19px e Mobile 16px, com code syntax `var(--fs-body-xl)`, e o CSS representa os dois modos com `clamp(16px, 1.7vw, 19px)`. Display, H1 e H2 continuam responsivos (valores diferentes por modo no Figma, `clamp()` no CSS). Nada na documentação trata H3, Body, Body sm, Body xs ou Label como fluidos ou divergentes do Figma.
@@ -1245,4 +1247,4 @@ Convenções que o código segue hoje, verificadas em `css/`, `js/` e nos arquiv
 
 **Logos:** `logo-light-mode.svg`, `logo-dark-mode.svg`, `logo-icon.svg` — todos no diretório `/logos`.
 
-*Hope Design System · v2.22.3 · dezembro de 2026 · Renan Moura*
+*Hope Design System · v2.22.4 · dezembro de 2026 · Renan Moura*

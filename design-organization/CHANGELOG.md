@@ -5,6 +5,48 @@ Formato definido em `GOVERNANCE.md` (seção 3). Este arquivo é o changelog sep
 
 ---
 
+## v2.22.4 · 2 de dezembro de 2026 · Título do Highlight Card em Heading/H3 e regra da escala de títulos (PATCH)
+
+**Versão escolhida: PATCH (2.22.3 para 2.22.4), por analogia.** Nenhuma cláusula da seção 3 do `GOVERNANCE.md` (v1.9) nomeia este caso exato. As mais próximas, em "PATCH (v1.1.X)", cujo subtítulo é "refinamento", são "Ajuste de valor" (o tamanho, o line height e o tracking do título passam a seguir o Figma, sem token novo) e "Melhoria de documentação sem mudança técnica" (a regra da escala de títulos no `DESIGN.md`). É uma leitura por analogia, e o Renan decide se a aceita. Nenhum token, componente ou variante entra ou sai. Nenhum número D foi usado. `GOVERNANCE.md`, o inventário do Figma e `docs/case/decisoes-hope.md` não foram alterados.
+
+**Decisões do Renan (2/12/2026)**
+- O título do Highlight Card continua um `h3` e usa o estilo Heading/H3 (16px, line height 140%, letter-spacing 0, Bold).
+- A escala de títulos para em H3. A tag define o nível semântico e cada componente escolhe o próprio estilo de texto. H4 a H6 no HTML reusam estilos Body em negrito por uma classe, quando preciso. Nenhum token novo.
+
+**Fatos do Figma (Portfolio Components, `eJhyCvGmioTfm4eg4Mlqxo`, component set `1:516`, "Highlight Card", informados pelo Renan; não conferidos aqui)**
+- Duas variantes: `Type=Icon` (título Heading/H3 16px, 140%, tracking 0, mais body-sm) e `Type=Metric` (valor Heading/H1 32px, título Heading/H3, body-sm). O H1 é só do valor da variante Metric.
+- Os estilos de título do Figma são Display, H1, H2 e H3. Não há `--fs-h4`, `--fs-h5` nem `--fs-h6`, e nenhum será criado.
+
+**Alterado**
+- `css/components/cs-figure.css`, `.highlight-card h3`: `font-size` de `var(--fs-h1)` para `var(--fs-h3)`, `line-height` de `var(--lh-120)` para `var(--lh-140)` e `letter-spacing` de `var(--ls-tight)` para `var(--ls-normal)`. Peso bold, fonte display e cor de destaque ficam. Os três tokens já existiam, com esses nomes. Padding, raio, hover, grade e ordem dos cards não mudaram.
+- `case-studies/cloud-cost-intelligence.html`: saíram os dois `<br>` dentro de `h3` de `.highlight-card` ("Better <br>data visualization" e "System <br>recommendations"). Nenhum texto mudou. A busca não achou outro `<br>` em `h3` de `.highlight-card`.
+- `DESIGN.md`, seção Typography, depois da tabela dos estilos de texto do Figma: a regra de que a escala de títulos para em H3 (Display, H1, H2 e H3; a tag é o nível semântico; o componente escolhe o estilo; H4 a H6 reusam Body em negrito por uma classe; sem `--fs-h4` a `--fs-h6`), com o Highlight Card como exemplo. O `DESIGN.md` e `components-content.json` não têm uma entrada do Highlight Card, então não havia o que atualizar além desse exemplo. Versão 2.22.4 no `DESIGN.md` e no cabeçalho do `css/tokens.css`; `css/hope.css` reconstruído; as páginas de docs não mudaram de conteúdo.
+- A linha da v2.4 ("`.highlight-card h3` usa `--fs-h1` (32px), como no Figma") não foi reescrita: o histórico fica, e esta entrada explica a correção.
+
+**Todos os `.highlight-card` do repositório (nenhum em `index.html`, `about.html`, `design-system.html`, `drafts/` nem em `docs/`; em nenhum há número ou métrica no `h3`)**
+- `case-studies/cloud-cost-intelligence.html`, 17 cards em 3 grupos. Stakeholders (5): "CPS PM", "CPS Engineering", "Telemetry Pipelines Engineering", "DIA Engineering", "Program Management". Necessidades (6): "Better data visualization", "Cost allocation and budgeting", "Anomaly detection and alerts", "System recommendations", "References to tools like AWS Trusted Advisor", "Alignment with AWS's Well-Architected framework". Terceiro grupo (6): "Better visualization", "Cost allocation", "Anomaly detection", "System recommendations", "Tool references", "AWS integration".
+- `case-studies/sb-home-redesign.html`, 7 cards em 1 grupo: "Terms and conditions update", "Personalized recommendations", "Logout handling", "Side menu navigation", "Home personalization", "Partner integrations", "Points and loyalty balance".
+- Nenhum outro seletor mira `.highlight-card h3` ou `.highlight-card p`. O `.case-section__row` só define a grade (flex, wrap, gap). O `:where(.case-section__body) p` tem especificidade 0 e não alcança o `h3`. O `.highlight-card p` (bold) não tem uso no HTML.
+
+**Medido (Chromium, por HTTP, mesmo método dos Prompts 57 e 58: `reducedMotion: reduce`, animações desligadas, `data-theme` fixado; altura do card e linhas do `h3` = altura do `h3` dividida pelo line height computado)**
+| Grupo (altura do card, máximo de linhas do `h3`) | 1920 | 1366 | 1024 | 390 |
+|---|---|---|---|---|
+| Cloud: stakeholders (5) | 86,39 a 163,17 px, 3L → 70,39 a 92,78 px, 2L | 86,39 a 163,17 px, 3L → 70,39 a 92,78 px, 2L | 86,39 a 163,17 px, 3L → 70,39 px, 1L | 79,19 a 110,38 px, 2L → 70,39 px, 1L |
+| Cloud: needs (6) | 163,17 a 239,95 px, 5L → 92,78 px, 2L | 163,17 a 239,95 px, 5L → 92,78 px, 2L | 163,17 a 201,56 px, 4L → 70,39 a 92,78 px, 2L | 110,38 a 141,56 px, 3L → 70,39 a 92,78 px, 2L |
+| Cloud: terceiro grupo (6) | 124,78 px, 2L → 70,39 px, 1L | 124,78 px, 2L → 70,39 px, 1L | 86,39 a 124,78 px, 2L → 70,39 px, 1L | 79,19 a 110,38 px, 2L → 70,39 px, 1L |
+| Shell Box: 7 cards | 86,39 a 163,17 px, 3L → 70,39 a 92,78 px, 2L | 86,39 a 163,17 px, 3L → 70,39 a 92,78 px, 2L | 86,39 a 163,17 px, 3L → 70,39 px, 1L | 79,19 a 110,38 px, 2L → 70,39 px, 1L |
+
+- Estilo computado do `h3` depois: 16px, 22,4px de line height, tracking `normal` (0), peso 700. Antes: 32px (26px em 390), 38,4px, -0,32px.
+- A altura de uma linha de cards é a do card mais alto da linha. Dark e Light dão as mesmas alturas e linhas.
+- Contraste do texto de destaque sobre o fundo do card, 16px bold (não é texto grande, então vale 4,5:1): Light `#1C5FA8` sobre `#F7F7F9` = 6,04:1; Dark `#F5C842` sobre `#242438` = 9,55:1. Iguais ao antes (a cor não mudou).
+- Largura do documento igual à da viewport nas duas páginas de case, em Light e Dark, a 1920, 1366, 1024 e 390px.
+- axe-core 4.14.1 nas páginas de case, 1366 e 390, Light e Dark: sem diferença contra o mesmo teste antes da mudança. `cloud-cost-intelligence`: `link-in-text-block` 2 (Light) e 3 (Dark); `sb-home-redesign`: nenhuma violação. O Prompt 58 mediu o `index.html`, não estas páginas, então a base é a medida antes da mudança.
+- `npm run docs:check`: 0 erros. `npm run design:lint`: 0 erros, 78 avisos e 1 informação, os mesmos números de antes.
+- Não verificado: Firefox e Safari, e a aparência em telas reais. Os cards ficaram menores (um card de uma linha tem 70,39px de altura, contra 79 a 163px antes); não corrigi, segundo o pedido, e deixo o Renan decidir.
+
+**Itens que esta correção toca e que não foram editados**
+- v2.4 (linha "`.highlight-card h3` usa `--fs-h1`") e v2.6.15 (linha que lista o `h3` dos `highlight-card` entre os textos que passaram a quebrar em mais linhas): o texto descreve o que era verdade na época. `GOVERNANCE.md`: nenhuma linha afetada.
+
 ## v2.22.3 · 2 de dezembro de 2026 · Nome acessível do CTA do card de case (PATCH)
 
 **Versão escolhida: PATCH (2.22.2 para 2.22.3), por analogia.** A cláusula da seção 3 do `GOVERNANCE.md` (v1.9) mais próxima é "Correção de bug (contraste WCAG, token órfão, typo)", em "PATCH (v1.1.X)", cujo subtítulo é "refinamento". Não é correspondência literal: o exemplo da cláusula é contraste, e aqui o defeito é o nome acessível do link (SC 2.5.3, Label in Name, WCAG 2.1). É uma correção de acessibilidade do mesmo tipo da v2.20.7, e é essa a leitura por analogia; o Renan decide se a aceita. Nenhum token, componente ou variante entra ou sai, e nenhum valor visual muda. Nenhum número D foi usado. `GOVERNANCE.md`, o inventário do Figma e `docs/case/decisoes-hope.md` não foram alterados.
