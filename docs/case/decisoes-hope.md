@@ -1,6 +1,6 @@
 # Hope DS: diário de decisões (material de case)
 
-Versão 0.53 · 2026-12-01 · Rascunho vivo, uso interno (Renan e agentes)
+Versão 0.54 · 2026-12-02 · Rascunho vivo, uso interno (Renan e agentes)
 
 ## Como ler este documento
 
@@ -844,6 +844,17 @@ Versão 0.53 · 2026-12-01 · Rascunho vivo, uso interno (Renan e agentes)
 - **Código:** 2.22.1 PATCH ("Ajuste de valor", correspondência literal). Rótulo do Ghost `rgb(61,61,69)` para `rgb(13,13,15)` no Light e `rgb(180,180,200)` para `rgb(255,255,255)` no Dark; contraste 10,76 para 19,42 e 8,37 para 17,06. O `design:lint` segue em 0 erros e 78 avisos, e o aviso do `button-ghost` passa a comparar o texto com preto (1,08, antes 1,95), porque o fundo é `transparent` (decisão de 29/11, D-75). [Registrado: CHANGELOG]
 - **Em aberto:** os três links dos cards de case têm `aria-label` que não contém o texto visível (`label-content-name-mismatch`, WCAG 2.5.3); decidir junto com o Figma. Texto de ajuda de campo desabilitado e card coming soon continuam como exceção de componente inativo (SC 1.4.3), com a leitura de que a página do W3C não nomeia cards (D-76). [Registrado]
 
+### D-80 Nota do card coming soon corrigida e nome acessível dos CTAs dos cards (Prompts 57 e 58, 2.22.2 e 2.22.3)
+- **Nota do card (2.22.2, `93b0c25`, PATCH por "Melhoria de documentação sem mudança técnica", literal):** a nota da D-76 atribuía a opacidade do card a Renan. Li o Figma em 02/12/2026 (Portfolio Components, página `└ Case Card`, set `1:458`, variante `State=Coming soon` `1:495`): `content` a 0,65 e `visual` a 0,5, sem outro nó com opacidade e sem efeito de grayscale ou blur. O CSS bate nesses dois valores; o `grayscale(55%)` do visual e a opacidade 0,55 da tag existem só no código. O `DESIGN.md` agora cita o nó e diz isso, e os números de linha viraram nomes de seletor. A frase da D-76 ("a opacidade é a do Figma") valia só para dois dos quatro valores. [Registrado: CHANGELOG]
+- **Diagnóstico dos links (Prompt 57, só leitura):** eu supunha que o axe marcava o link da imagem, e supunha que o repo e o site no ar eram iguais. Os dois palpites estavam errados: o axe marca só os três CTAs "View case study", e o repo já tinha `aria-label` nos dois links de cada card (o site no ar estava atrás). O defeito: texto visível "View case study", nome acessível "View <título> case study", que não contém a frase visível de forma contínua. O link da imagem não tem texto visível e não entra na regra. Fonte: página do W3C Understanding SC 2.5.3 (o nome precisa conter o texto apresentado; o texto no começo do nome é boa prática, não exigência). [Registrado]
+- **Decisão de Renan (02/12/2026):** opção B, sem mudança visual: o `aria-label` sai e o título do case entra num `span` `visually-hidden` depois do texto visível. A opção A (`aria-label` "View case study: <título>") foi descartada por ele por preferir manter o texto na fonte do conteúdo; a C (tratar o link duplicado da imagem) ficou fora desta rodada. [Registrado]
+- **Código (2.22.3, `c2298e5`, PATCH por analogia com a 2.20.7, "Correção de bug"):** os três CTAs de `index.html` perdem o `aria-label` e ganham `<span class="visually-hidden">: <título></span>` como último filho do botão, depois do svg da seta. O `label-content-name-mismatch` vai de 3 nós para 0 em 1366 e 390, Light e Dark, sem violação nova e sem mudança de caixa (CTA 165,3 por 44 e 342 por 44). `DESIGN.md` ganhou a regra: link com texto visível leva o contexto em `span` escondido, não em `aria-label`. [Registrado: CHANGELOG]
+- **Dois desvios do que pedi:** (1) o span ficou depois do svg: entre o texto e o svg o botão crescia 8px (o espaço depois do span absoluto vira item do flex). A marcação é frágil se alguém reformatar. (2) o nome computado no Chromium é "View case study : <título>", com espaço antes dos dois-pontos (o span absoluto é blocificado). Ainda começa pelo texto visível e o axe passa; não tentei remover o espaço. [Registrado]
+- **Risco que fica:** `.btn` é `position: static`; o span ancora em `li.case-card` (`position: relative`, `overflow: hidden`). Um `.btn` com esse span fora de um card, sem ancestral posicionado, reabre o risco do ticker da 2.6.10. [Registrado]
+- **Varredura de `aria-label` sem o texto visível (43 páginas renderizadas):** só os três CTAs. Não corrigidos: `a.nav__linkedin` (`aria-label="LinkedIn"`, único texto é um `span` escondido, páginas do site) e uma linha de tabela em `drafts/sigmamd-claims-worklist.html`. Minha leitura é que a 2.5.3 não se aplica ao `nav__linkedin` porque o link só tem ícone e a frase normativa fala de componentes "com texto ou imagens de texto em seus rótulos"; é inferência, e a decisão é de Renan. [Inferência]
+- **Medição:** na primeira rodada da branch houve 64 diferenças de subpixel e margem (nenhuma acima de 0,5px) e 3 de 15 capturas dos cards diferentes (os cards 390 Light); na repetição, 0 diferenças e as 15 capturas idênticas. O Code não achou a causa e leu como ruído. Nada foi testado com leitor de tela nem com comando de voz; o anúncio vem da árvore de acessibilidade do Chromium. [Registrado]
+- **Push:** `x`, `y` e `z` já estão dentro de `origin/main`. `hope-feedback-aa` e `hope-feedback-ab` ainda não foram mescladas (a `ab` nasce da `aa` e carrega o commit do diário v0.53, `9e17833`). [Registrado]
+
 ## Pendências para o case
 
 - Confirmar com Renan o motivo das decisões marcadas como Inferência.
@@ -869,12 +880,13 @@ Versão 0.53 · 2026-12-01 · Rascunho vivo, uso interno (Renan e agentes)
 - Decisão de versão: 2.14.0 MINOR mantido e 2.13.1 PATCH, com a diferença registrada (D-45, D-46).
 - Verificar o texto do SC 2.5.8 sobre a exceção de espaçamento; o flip e o posicionamento de Menu, Popover e Breadcrumb foram feitos no Prompt 35 (D-58); Lote C (D-59, D-60, D-61): tooltip e seta feitos, regra C3 no Figma, corte do Tooltip em diálogo resolvido pelo Prompt 37 (D-62), falta a decisão de versão e o git.
 
-### Estado em 01/12/2026 (após a D-79)
+### Estado em 02/12/2026 (após a D-80)
 
-As linhas acima desta subseção são históricas e não foram reverificadas item a item. O que está aberto agora, segundo os relatórios das D-70 a D-79:
+As linhas acima desta subseção são históricas e não foram reverificadas item a item. O que está aberto agora, segundo os relatórios das D-70 a D-80:
 
-- Corrigir a nota do card coming soon no `DESIGN.md`: a opacidade igual à do Figma vem da minha leitura do Figma em 29/11/2026, não de Renan, e os números de linha devem virar nomes de seletor (D-76).
-- `label-content-name-mismatch` nos três links dos cards de case (`aria-label` sem o texto visível, WCAG 2.5.3): decidir junto com o Figma (D-79).
+- Link duplicado nos cards de case: cada card tem o link da imagem e o CTA para o mesmo `href`. Decidir se o da imagem sai da árvore de acessibilidade e do foco, depois de testar com leitor de tela (D-80).
+- `a.nav__linkedin` (`aria-label="LinkedIn"`, só ícone): minha leitura é que a 2.5.3 não se aplica; decisão de Renan (D-80).
+- Span `visually-hidden` do CTA depende de um ancestral posicionado e fica depois do svg; o nome computado tem um espaço antes dos dois-pontos. Aceito por enquanto (D-80).
 - Destructive em Dark: o código difere do Figma, registrado como `TODO dark mode` (D-78).
 - Texto de ajuda do campo desabilitado (3,11 Light e 3,18 Dark, 11px) e card coming soon: tratados como componente inativo, acusados pelo axe, a decidir se ficam como exceção documentada ou se ganham ajuste de token (D-74, D-76, D-79).
 - Dois nós do axe em `design-system.html` Light (`.ds-swatch__note` 1,58 e `.logo-strip__item span` 3,63): falta saber se a página é pública (D-74).
