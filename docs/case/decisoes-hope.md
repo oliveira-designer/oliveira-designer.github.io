@@ -1,6 +1,6 @@
 # Hope DS: diário de decisões (material de case)
 
-Versão 0.54 · 2026-12-02 · Rascunho vivo, uso interno (Renan e agentes)
+Versão 0.55 · 2026-12-02 · Rascunho vivo, uso interno (Renan e agentes)
 
 ## Como ler este documento
 
@@ -855,6 +855,17 @@ Versão 0.54 · 2026-12-02 · Rascunho vivo, uso interno (Renan e agentes)
 - **Medição:** na primeira rodada da branch houve 64 diferenças de subpixel e margem (nenhuma acima de 0,5px) e 3 de 15 capturas dos cards diferentes (os cards 390 Light); na repetição, 0 diferenças e as 15 capturas idênticas. O Code não achou a causa e leu como ruído. Nada foi testado com leitor de tela nem com comando de voz; o anúncio vem da árvore de acessibilidade do Chromium. [Registrado]
 - **Push:** `x`, `y` e `z` já estão dentro de `origin/main`. `hope-feedback-aa` e `hope-feedback-ab` ainda não foram mescladas (a `ab` nasce da `aa` e carrega o commit do diário v0.53, `9e17833`). [Registrado]
 
+### D-81 Estilo do Highlight Card e regra da escala de headings (Prompt 59, 2.22.4)
+- **Problema:** Renan viu os cards da seção Findings do case Cloud Cost com texto muito grande (3 a 5 linhas por card). Medi na página no ar, a 1024px: `.highlight-card h3` usa `--fs-h1` (26 a 32px), line height 120% e tracking tight, e os rótulos novos são bem mais longos que os antigos. Renan achou que h4 a h6 não existiam, e confirmei: `--fs-h4` a `--fs-h6` vêm vazios no `:root`, o seletor `.highlight-card h3` só casa com h3 (trocar a tag tira o estilo) e o Figma só tem Display, H1, H2 e H3 (snapshot de 24/11/2026). [Registrado]
+- **Figma:** o Highlight Card (Portfolio Components, set `1:516`) tem `Type=Icon` (título H3 16px e body-sm) e `Type=Metric` (valor H1 32px, título H3 e body-sm), alinhados à esquerda. A v2.4 diz que o H1 no h3 era "como no Figma"; minha leitura é que isso vinha do card legacy, que a GOVERNANCE registra como removido. Não vi o legacy. [Inferência]
+- **Observações sobre a escala:** o H3 tem 16px, igual ao Body, e só se distingue por peso e line height. Abaixo dele não sobra espaço sem colidir com Body sm (13px) e Body xs e Label (11px). As razões entre degraus (52/32, 32/22, 22/16) são 1,63, 1,45 e 1,38, ou seja, a escala não é modular; conta minha, sem regra citada. [Inferência]
+- **Decisões de Renan (02/12/2026):** (1) escala para em H3: a tag é o nível semântico, o componente escolhe o estilo de texto, H4 a H6 em HTML reutilizam estilos de Body bold por classe, sem tokens novos (descartou criar H4 a H6, por "criar só o essencial para o momento"). (2) O card mantém a tag h3 e usa o estilo Heading/H3 (16px); descartou o estilo H2 (22 / 18px) e manter o H1 com textos mais curtos. [Registrado]
+- **Código (2.22.4, `672b118`, branch `hope-feedback-ac`, PATCH por analogia com "Ajuste de valor" e "Melhoria de documentação"):** em `css/components/cs-figure.css`, `.highlight-card h3` passa de `--fs-h1`, `--lh-120` e `--ls-tight` para `--fs-h3`, `--lh-140` e `--ls-normal`. Os dois `<br>` do case saem, sem mudar texto. `DESIGN.md` ganha a regra da escala depois da tabela de estilos. Há `.highlight-card` só em `cloud-cost-intelligence.html` (17 cards, em três grupos: 5 stakeholders, 6 necessidades e 6 de um terceiro grupo com rótulos curtos) e em `sb-home-redesign.html` (7); nenhum h3 guarda número. [Registrado: CHANGELOG]
+- **Efeito medido (Light; Dark dá as mesmas alturas):** as necessidades do Cloud vão de 5 linhas e 163 a 240px para 2 linhas e 93px em 1920 e 1366px; em 1024px de 4 linhas (163 a 202px) para 70 a 93px; em 390px de 3 linhas (110 a 142px) para 70 a 93px. Um card de uma linha tem 70,39px (antes 79 a 163px). Contraste do texto accent a 16px bold (não é texto grande, vale 4,5:1): Light `#1C5FA8` sobre `#F7F7F9` 6,04:1, Dark `#F5C842` sobre `#242438` 9,55:1; refiz a conta e bate. Sem overflow em 1920, 1366, 1024 e 390px; axe sem diferença; `docs:check` 0 erros; `design:lint` 0 erros, 78 avisos e 1 info. [Registrado]
+- **Desvios e achados:** (1) o terceiro grupo do Cloud também mudou, por ser a mesma classe. (2) A mudança também atinge `sb-home-redesign.html`, que eu não tinha citado para Renan. (3) O Highlight Card não tem entrada no `DESIGN.md`, nem em `components-content.json`, nem nas páginas de docs, e o código não tem as variantes Icon e Metric do Figma. (4) Os fatos do Figma no CHANGELOG vêm da minha mensagem; o Code não leu o Figma. [Registrado]
+- **Texto antigo que a correção afeta, sem edição:** a linha da v2.4 ("`.highlight-card h3` usa `--fs-h1` (32px), como no Figma") e a linha da v2.6.15 que lista o h3 do card entre os textos que quebram mais. A GOVERNANCE não tem linha afetada. [Registrado]
+- **Não testado:** Firefox, Safari, dispositivos reais e leitor de tela. Ninguém olhou os cards a olho depois da mudança; Renan precisa ver os de uma linha, que ficaram bem menores. [Registrado]
+
 ## Pendências para o case
 
 - Confirmar com Renan o motivo das decisões marcadas como Inferência.
@@ -880,10 +891,15 @@ Versão 0.54 · 2026-12-02 · Rascunho vivo, uso interno (Renan e agentes)
 - Decisão de versão: 2.14.0 MINOR mantido e 2.13.1 PATCH, com a diferença registrada (D-45, D-46).
 - Verificar o texto do SC 2.5.8 sobre a exceção de espaçamento; o flip e o posicionamento de Menu, Popover e Breadcrumb foram feitos no Prompt 35 (D-58); Lote C (D-59, D-60, D-61): tooltip e seta feitos, regra C3 no Figma, corte do Tooltip em diálogo resolvido pelo Prompt 37 (D-62), falta a decisão de versão e o git.
 
-### Estado em 02/12/2026 (após a D-80)
+### Estado em 02/12/2026 (após a D-81)
 
-As linhas acima desta subseção são históricas e não foram reverificadas item a item. O que está aberto agora, segundo os relatórios das D-70 a D-80:
+As linhas acima desta subseção são históricas e não foram reverificadas item a item. O que está aberto agora, segundo os relatórios das D-70 a D-81:
 
+- Highlight Card: sem entrada no `DESIGN.md` nem nas páginas de docs, e o código não tem as variantes Icon e Metric do Figma; hoje só é usado como card de rótulo no Cloud e no Shell Box (D-81).
+- Terceiro grupo de cards na página do Cloud ("Better visualization", "Cost allocation" e outros): repete as seis necessidades com rótulos curtos. Decidir se é intencional ou sobra de uma versão anterior (D-81).
+- `link-in-text-block` na página do case Cloud (2 nós em Light e 3 em Dark), medido pelo Code em 02/12; não investigado (D-81).
+- Cards de uma linha (70,39px) depois da 2.22.4: Renan precisa ver a página a olho (D-81).
+- `hope-feedback-aa`, `-ab` e `-ac` (2.22.2 a 2.22.4) ainda sem merge; depois do merge, re-sincronizar CHANGELOG e `DESIGN.md` do Project e gerar o `hope-context.md` v1.18 (D-80, D-81).
 - Link duplicado nos cards de case: cada card tem o link da imagem e o CTA para o mesmo `href`. Decidir se o da imagem sai da árvore de acessibilidade e do foco, depois de testar com leitor de tela (D-80).
 - `a.nav__linkedin` (`aria-label="LinkedIn"`, só ícone): minha leitura é que a 2.5.3 não se aplica; decisão de Renan (D-80).
 - Span `visually-hidden` do CTA depende de um ancestral posicionado e fica depois do svg; o nome computado tem um espaço antes dos dois-pontos. Aceito por enquanto (D-80).
