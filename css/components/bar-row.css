@@ -13,14 +13,31 @@
    --bar-value to the eleven values Figma draws; they exist so a demo or a page can avoid an inline style.
    The number is ALWAYS written in the value text: the plot and the bar are decorative and hidden from assistive
    technology (aria-hidden="true"). There is no role="meter" and no <progress>, by decision (2/12/2026).
-   Figma has no transition and no hover, so neither exists here. */
+   Figma has no transition and no hover, so neither exists here.
+
+   LAYOUT. Inline (default) is the Figma Layout=Inline: label, plot and value on one line. .bar-row--stacked is the Figma
+   Layout=Stacked (per Renan, 2/12/2026; Claude did not read it): the label on line 1, the plot and the value on line 2.
+   The same stacked layout also switches on by itself inside a container narrower than 420px (code only, see the end of
+   this file). Both triggers set the same custom properties: --bar-row-stacked (a number, 0 or 1) and two keyword companions that
+   calc() cannot produce, --bar-row-wrap and --bar-row-value-align. Every stacked number is written once, in the base
+   rules, as a calc() that reads --bar-row-stacked.
+   VALUE BOX. Inline: 64px fixed, text aligned to the start (the Figma value text). Stacked: the box sizes to its
+   content with a min-width of 2ch (any one or two digit number has the same box, so the bar ends line up) and the
+   text is aligned to the end, so the number's right edge is the right edge of the row and the plot gets the rest.
+   Measured digit widths at 13px medium: the widest digit is "0" and 2ch is 18.81px; the widest two digit number
+   other than "00" ("80") is 17.59px. No tabular numbers are needed. */
 
 .bar-row {
   --bar-value: 0;
+  --bar-row-stacked: 0; /* 0 = inline, 1 = stacked; set by .bar-row--stacked or by the container query at the end */
+  --bar-row-wrap: nowrap; /* wrap when stacked */
+  --bar-row-value-align: left; /* right when stacked */
   display: flex;
+  flex-wrap: var(--bar-row-wrap);
   align-items: center;
-  gap: var(--space-3);
-  min-height: var(--space-8);
+  column-gap: var(--space-3);
+  row-gap: calc(var(--space-3) - var(--bar-row-stacked) * (var(--space-3) - var(--space-1))); /* 12 inline, 4 between the two lines when stacked */
+  min-height: calc((1 - var(--bar-row-stacked)) * var(--space-8)); /* 32 inline, none when stacked */
   font-family: var(--font-body);
   font-size: var(--fs-body-sm);
   line-height: var(--lh-160);
@@ -30,7 +47,7 @@
 
 .bar-row__label {
   flex: none;
-  width: 200px;
+  width: calc(200px + var(--bar-row-stacked) * (100% - 200px)); /* 200 inline, the full line when stacked */
   font-weight: var(--fw-regular);
   text-align: left;
 }
@@ -55,9 +72,22 @@
 
 .bar-row__value {
   flex: none;
-  width: var(--space-16);
+  width: max-content;
+  min-width: calc((1 - var(--bar-row-stacked)) * var(--space-16) + var(--bar-row-stacked) * 2ch); /* 64 inline, 2 digits stacked */
+  max-width: calc((1 - var(--bar-row-stacked)) * var(--space-16) + var(--bar-row-stacked) * 100%); /* 64 inline (so the box is exactly 64), the row when stacked */
   font-weight: var(--fw-medium);
-  text-align: left;
+  text-align: var(--bar-row-value-align);
+}
+
+/* 16px between stacked rows of a Chart (the Chart gap of 8 plus this), none between inline rows */
+.bar-row + .bar-row {
+  margin-top: calc(var(--bar-row-stacked) * (var(--space-4) - var(--space-2)));
+}
+
+.bar-row--stacked {
+  --bar-row-stacked: 1;
+  --bar-row-wrap: wrap;
+  --bar-row-value-align: right;
 }
 
 .bar-row--fill-0   { --bar-value: 0; }
@@ -73,23 +103,16 @@
 .bar-row--fill-100 { --bar-value: 100; }
 
 /* ----------------------------------------------------------------------
-   STACKED LAYOUT (code-first test, Prompt 62; Figma has no narrow variant, so this is NOT in Figma yet).
-   Inside a container narrower than 420px the row stacks: the label on line 1 (full width, wraps), the plot and the
-   value side by side on line 2 (gap space-3, value centered on the plot), 4px between the lines, no min-height, and
-   16px between rows of a Chart. The side-by-side layout above is untouched. The container is .chart__rows (a Bar row
-   cannot query itself); a Bar row outside a Chart stays side by side unless an ancestor sets container-type: inline-size.
-   To revert, delete this block and the container-type line in chart.css.
+   AUTOMATIC STACKED LAYOUT (code only, Prompt 62; the 420px threshold is not a Figma value).
+   Inside a container narrower than 420px the row stacks, exactly as .bar-row--stacked does: only the flags are
+   set here, all the values live in the base rules above. The container is .chart__rows (a Bar row cannot query
+   itself); a Bar row outside a Chart stays inline unless an ancestor sets container-type: inline-size.
+   To remove the automatic switch, delete this block and the container-type line in chart.css.
    ---------------------------------------------------------------------- */
 @container (width < 420px) {
   .bar-row {
-    flex-wrap: wrap;
-    row-gap: var(--space-1);
-    min-height: 0;
-  }
-  .bar-row__label {
-    width: 100%;
-  }
-  .bar-row + .bar-row {
-    margin-top: calc(var(--space-4) - var(--space-2));
+    --bar-row-stacked: 1;
+    --bar-row-wrap: wrap;
+    --bar-row-value-align: right;
   }
 }

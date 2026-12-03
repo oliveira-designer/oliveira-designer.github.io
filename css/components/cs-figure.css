@@ -148,6 +148,11 @@
 .cs-figure--bare img {
   border-radius: var(--radius-md);
 }
+/* A Chart inside a case figure fills the text column. This is a case-page rule only: the component keeps its
+   640px max-width (chart.css) everywhere else. */
+.cs-figure .chart {
+  max-width: none;
+}
 .cs-figure--bare figcaption {
   border-top: none;
   padding: var(--space-3) 0;

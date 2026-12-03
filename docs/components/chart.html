@@ -133,7 +133,7 @@
         <div class="docs-ds-content">
           <header class="docs-ds-head">
             <h1 class="text-h1">Chart</h1>
-            <p class="docs-ds-desc">Horizontal bars for one series. A Bar row is a label, a track with a fill and a value text; a Chart is a card with a title, an optional description, up to eight Bar rows and an optional footer. The fill is any number from 0 to 100 in --bar-value. The number is always written as text; the bar is decorative. Below 420px of row width the Bar row stacks (code-first test, not in Figma).</p>
+            <p class="docs-ds-desc">Horizontal bars for one series. A Bar row is a label, a track with a fill and a value text; a Chart is a card with an optional title with an optional Badge (Small, Neutral) at the end of the title row, an optional description, Bar rows and an optional footer. The fill is any number from 0 to 100 in --bar-value. The number is always written as text; the bar is decorative. The Bar row has two layouts: Inline (default) and Stacked (.bar-row--stacked, the label on line 1 and the plot and value on line 2). Below 420px of row width a Bar row in a Chart stacks by itself (code only).</p>
           </header>
 
           <section class="docs-ds-section" id="example" aria-labelledby="example-title">
@@ -143,6 +143,7 @@
                 <!-- demo:start --><div class="chart">
                     <div class="chart__header">
                       <h3 class="chart__title">Chart title</h3>
+                      <span class="badge badge--neutral badge--sm chart__badge">10 respondents</span>
                       <p class="chart__description">Short description of what the chart shows</p>
                     </div>
                     <div class="chart__rows">
@@ -176,8 +177,18 @@
                         <span class="bar-row__plot" aria-hidden="true"><span class="bar-row__bar"></span></span>
                         <span class="bar-row__value">6 of 10</span>
                       </div>
+                      <div class="bar-row bar-row--stacked bar-row--fill-30">
+                        <span class="bar-row__label">A row forced to the stacked layout</span>
+                        <span class="bar-row__plot" aria-hidden="true"><span class="bar-row__bar"></span></span>
+                        <span class="bar-row__value">3<span class="visually-hidden"> of 10</span></span>
+                      </div>
+                      <div class="bar-row bar-row--stacked bar-row--fill-100">
+                        <span class="bar-row__label">A row with a two digit value</span>
+                        <span class="bar-row__plot" aria-hidden="true"><span class="bar-row__bar"></span></span>
+                        <span class="bar-row__value">10<span class="visually-hidden"> of 10</span></span>
+                      </div>
                     </div>
-                    <p class="chart__footer">Note or source, for example: n = 10 respondents.</p>
+                    <p class="chart__footer">Note or source, for example: Source: user survey.</p>
                   </div><!-- demo:end -->
               </div>
             </div>
@@ -186,6 +197,7 @@
 <pre class="docs-ds-code__block">&lt;div class=&quot;chart&quot;&gt;
   &lt;div class=&quot;chart__header&quot;&gt;
     &lt;h3 class=&quot;chart__title&quot;&gt;Chart title&lt;/h3&gt;
+    &lt;span class=&quot;badge badge--neutral badge--sm chart__badge&quot;&gt;10 respondents&lt;/span&gt;
     &lt;p class=&quot;chart__description&quot;&gt;Short description of what the chart shows&lt;/p&gt;
   &lt;/div&gt;
   &lt;div class=&quot;chart__rows&quot;&gt;
@@ -219,8 +231,18 @@
       &lt;span class=&quot;bar-row__plot&quot; aria-hidden=&quot;true&quot;&gt;&lt;span class=&quot;bar-row__bar&quot;&gt;&lt;/span&gt;&lt;/span&gt;
       &lt;span class=&quot;bar-row__value&quot;&gt;6 of 10&lt;/span&gt;
     &lt;/div&gt;
+    &lt;div class=&quot;bar-row bar-row--stacked bar-row--fill-30&quot;&gt;
+      &lt;span class=&quot;bar-row__label&quot;&gt;A row forced to the stacked layout&lt;/span&gt;
+      &lt;span class=&quot;bar-row__plot&quot; aria-hidden=&quot;true&quot;&gt;&lt;span class=&quot;bar-row__bar&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+      &lt;span class=&quot;bar-row__value&quot;&gt;3&lt;span class=&quot;visually-hidden&quot;&gt; of 10&lt;/span&gt;&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;bar-row bar-row--stacked bar-row--fill-100&quot;&gt;
+      &lt;span class=&quot;bar-row__label&quot;&gt;A row with a two digit value&lt;/span&gt;
+      &lt;span class=&quot;bar-row__plot&quot; aria-hidden=&quot;true&quot;&gt;&lt;span class=&quot;bar-row__bar&quot;&gt;&lt;/span&gt;&lt;/span&gt;
+      &lt;span class=&quot;bar-row__value&quot;&gt;10&lt;span class=&quot;visually-hidden&quot;&gt; of 10&lt;/span&gt;&lt;/span&gt;
+    &lt;/div&gt;
   &lt;/div&gt;
-  &lt;p class=&quot;chart__footer&quot;&gt;Note or source, for example: n = 10 respondents.&lt;/p&gt;
+  &lt;p class=&quot;chart__footer&quot;&gt;Note or source, for example: Source: user survey.&lt;/p&gt;
 &lt;/div&gt;</pre>
             </details>
           </section>
@@ -244,58 +266,113 @@
     </thead>
     <tbody>
       <tr>
-        <th scope="row" class="data-table__row-header">0</th>
+        <th scope="row" class="data-table__row-header">0, Inline</th>
         <td class="data-table__cell"><code>.bar-row.bar-row--fill-0</code></td>
         <td class="data-table__cell"><span class="docs-muted">none</span></td>
       </tr>
       <tr>
-        <th scope="row" class="data-table__row-header">10</th>
+        <th scope="row" class="data-table__row-header">10, Inline</th>
         <td class="data-table__cell"><code>.bar-row.bar-row--fill-10</code></td>
         <td class="data-table__cell"><span class="docs-muted">none</span></td>
       </tr>
       <tr>
-        <th scope="row" class="data-table__row-header">20</th>
+        <th scope="row" class="data-table__row-header">20, Inline</th>
         <td class="data-table__cell"><code>.bar-row.bar-row--fill-20</code></td>
         <td class="data-table__cell"><span class="docs-muted">none</span></td>
       </tr>
       <tr>
-        <th scope="row" class="data-table__row-header">30</th>
+        <th scope="row" class="data-table__row-header">30, Inline</th>
         <td class="data-table__cell"><code>.bar-row.bar-row--fill-30</code></td>
         <td class="data-table__cell"><span class="docs-muted">none</span></td>
       </tr>
       <tr>
-        <th scope="row" class="data-table__row-header">40</th>
+        <th scope="row" class="data-table__row-header">40, Inline</th>
         <td class="data-table__cell"><code>.bar-row.bar-row--fill-40</code></td>
         <td class="data-table__cell"><span class="docs-muted">none</span></td>
       </tr>
       <tr>
-        <th scope="row" class="data-table__row-header">50</th>
+        <th scope="row" class="data-table__row-header">50, Inline</th>
         <td class="data-table__cell"><code>.bar-row.bar-row--fill-50</code></td>
         <td class="data-table__cell"><span class="docs-muted">none</span></td>
       </tr>
       <tr>
-        <th scope="row" class="data-table__row-header">60</th>
+        <th scope="row" class="data-table__row-header">60, Inline</th>
         <td class="data-table__cell"><code>.bar-row.bar-row--fill-60</code></td>
         <td class="data-table__cell"><span class="docs-muted">none</span></td>
       </tr>
       <tr>
-        <th scope="row" class="data-table__row-header">70</th>
+        <th scope="row" class="data-table__row-header">70, Inline</th>
         <td class="data-table__cell"><code>.bar-row.bar-row--fill-70</code></td>
         <td class="data-table__cell"><span class="docs-muted">none</span></td>
       </tr>
       <tr>
-        <th scope="row" class="data-table__row-header">80</th>
+        <th scope="row" class="data-table__row-header">80, Inline</th>
         <td class="data-table__cell"><code>.bar-row.bar-row--fill-80</code></td>
         <td class="data-table__cell"><span class="docs-muted">none</span></td>
       </tr>
       <tr>
-        <th scope="row" class="data-table__row-header">90</th>
+        <th scope="row" class="data-table__row-header">90, Inline</th>
         <td class="data-table__cell"><code>.bar-row.bar-row--fill-90</code></td>
         <td class="data-table__cell"><span class="docs-muted">none</span></td>
       </tr>
       <tr>
-        <th scope="row" class="data-table__row-header">100</th>
+        <th scope="row" class="data-table__row-header">100, Inline</th>
         <td class="data-table__cell"><code>.bar-row.bar-row--fill-100</code></td>
+        <td class="data-table__cell"><span class="docs-muted">none</span></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header">0, Stacked</th>
+        <td class="data-table__cell"><code>.bar-row.bar-row--stacked.bar-row--fill-0</code></td>
+        <td class="data-table__cell"><span class="docs-muted">none</span></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header">10, Stacked</th>
+        <td class="data-table__cell"><code>.bar-row.bar-row--stacked.bar-row--fill-10</code></td>
+        <td class="data-table__cell"><span class="docs-muted">none</span></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header">20, Stacked</th>
+        <td class="data-table__cell"><code>.bar-row.bar-row--stacked.bar-row--fill-20</code></td>
+        <td class="data-table__cell"><span class="docs-muted">none</span></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header">30, Stacked</th>
+        <td class="data-table__cell"><code>.bar-row.bar-row--stacked.bar-row--fill-30</code></td>
+        <td class="data-table__cell"><span class="docs-muted">none</span></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header">40, Stacked</th>
+        <td class="data-table__cell"><code>.bar-row.bar-row--stacked.bar-row--fill-40</code></td>
+        <td class="data-table__cell"><span class="docs-muted">none</span></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header">50, Stacked</th>
+        <td class="data-table__cell"><code>.bar-row.bar-row--stacked.bar-row--fill-50</code></td>
+        <td class="data-table__cell"><span class="docs-muted">none</span></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header">60, Stacked</th>
+        <td class="data-table__cell"><code>.bar-row.bar-row--stacked.bar-row--fill-60</code></td>
+        <td class="data-table__cell"><span class="docs-muted">none</span></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header">70, Stacked</th>
+        <td class="data-table__cell"><code>.bar-row.bar-row--stacked.bar-row--fill-70</code></td>
+        <td class="data-table__cell"><span class="docs-muted">none</span></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header">80, Stacked</th>
+        <td class="data-table__cell"><code>.bar-row.bar-row--stacked.bar-row--fill-80</code></td>
+        <td class="data-table__cell"><span class="docs-muted">none</span></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header">90, Stacked</th>
+        <td class="data-table__cell"><code>.bar-row.bar-row--stacked.bar-row--fill-90</code></td>
+        <td class="data-table__cell"><span class="docs-muted">none</span></td>
+      </tr>
+      <tr>
+        <th scope="row" class="data-table__row-header">100, Stacked</th>
+        <td class="data-table__cell"><code>.bar-row.bar-row--stacked.bar-row--fill-100</code></td>
         <td class="data-table__cell"><span class="docs-muted">none</span></td>
       </tr>
       <tr>
@@ -310,7 +387,7 @@
 
           <section class="docs-ds-section" id="accessibility" aria-labelledby="accessibility-title">
             <h2 class="text-body-xs-semibold text-tertiary" id="accessibility-title">Accessibility</h2>
-            <p class="docs-ds-note">The bar is not required to understand the content: the value is written as text in every row. The plot and the bar are aria-hidden=&quot;true&quot;. The row is plain text: label and value, for example &quot;Category A&quot; and &quot;4 of 10&quot;. There is no role=&quot;meter&quot; and no &lt;progress&gt;, by decision of 2/12/2026. Rule: the number must always be in text. Known gap: there is no programmatic value (aria-valuenow or similar) for assistive technology, by design. A page that sets --bar-value must write the same number in the value text.</p>
+            <p class="docs-ds-note">The bar is not required to understand the content: the value is written as text in every row. The plot and the bar are aria-hidden=&quot;true&quot;. The row is plain text: label and value, for example &quot;Category A&quot; and &quot;4 of 10&quot;. There is no role=&quot;meter&quot; and no &lt;progress&gt;, by decision of 2/12/2026. Rule: the number must always be in text. Known gap: there is no programmatic value (aria-valuenow or similar) for assistive technology, by design. A page that sets --bar-value must write the same number in the value text. The value may show only the number if the unit is repeated in a .visually-hidden span right after it (for example &quot;8&quot; followed by a hidden &quot; of 10&quot;), so assistive technology still reads &quot;8 of 10&quot;. A Chart with no title needs another accessible name on the page (aria-labelledby on the figure). The optional Badge is read right after the title (its DOM position) although it is drawn at the end of the title row.</p>
           </section>
         </div>
     </div>

@@ -3987,7 +3987,7 @@
       }
     ]
   },
-  "summary": "Horizontal bars for one series. A Bar row is a label, a track with a fill and a value text; a Chart is a card with a title, an optional description, up to eight Bar rows and an optional footer. The fill is any number from 0 to 100 in --bar-value. The number is always written as text; the bar is decorative. Below 420px of row width the Bar row stacks (code-first test, not in Figma).",
+  "summary": "Horizontal bars for one series. A Bar row is a label, a track with a fill and a value text; a Chart is a card with an optional title with an optional Badge (Small, Neutral) at the end of the title row, an optional description, Bar rows and an optional footer. The fill is any number from 0 to 100 in --bar-value. The number is always written as text; the bar is decorative. The Bar row has two layouts: Inline (default) and Stacked (.bar-row--stacked, the label on line 1 and the plot and value on line 2). Below 420px of row width a Bar row in a Chart stacks by itself (code only).",
   "whenToUse": [
     "Comparing a few counts or shares of one series, with the number written next to each bar (for example \"4 of 10\").",
     "A research finding on a case page, where the value must be readable without the bar."
@@ -4017,6 +4017,15 @@
       "default": "40"
     },
     {
+      "name": "Bar row: Layout",
+      "type": "variant",
+      "options": [
+        "Inline",
+        "Stacked"
+      ],
+      "default": "Inline"
+    },
+    {
       "name": "Bar row: Label",
       "type": "text",
       "default": "Label"
@@ -4042,9 +4051,19 @@
       "default": "true"
     },
     {
+      "name": "Chart: Show badge",
+      "type": "boolean",
+      "default": "true"
+    },
+    {
+      "name": "Chart: Badge label",
+      "type": "text",
+      "default": "10 respondents"
+    },
+    {
       "name": "Chart: Footer",
       "type": "text",
-      "default": "Note or source, for example: n = 10 respondents."
+      "default": "Note or source, for example: Source: user survey."
     },
     {
       "name": "Chart: Show footer",
@@ -4058,13 +4077,14 @@
       "label": "200 wide, Body/Regular/body-sm, Text/Default/Default, left aligned",
       "plot": "fills the rest of the row, 24 high, Radius/radius-xs, Border/Default/Default",
       "bar": "24 high, Radius/radius-xs on all corners, Anchor/anchor; the width is a percentage of the plot (Fill=40 is 121.6 of 304)",
-      "value": "64 wide, Body/Medium/body-sm medium, Text/Default/Default, left aligned"
+      "value": "64 wide, Body/Medium/body-sm medium, Text/Default/Default, left aligned. In the stacked layout the code sizes the box to its content (minimum 2 digits wide) and aligns the text to the end, so the number sits at the right edge of the row; Figma keeps 64 fixed and will be updated (see the known gap on the value box).",
+      "stacked": "Layout=Stacked (.bar-row--stacked): label on line 1 at the full width (it wraps), plot and value on line 2 side by side with Spacing/space-3 (12) between them, Spacing/space-1 (4) between the two lines, no min-height, and 16 (Spacing/space-4) between stacked rows of a Chart instead of 8. The value box is not 64 fixed here: it sizes to its content with a minimum of 2 digits (2ch) and the text is aligned to the end, so the plot fills the rest of the row and the number sits at the right edge. Per the design chat, which read Figma (the code agent did not), the Figma Bar row now has Layout Inline and Stacked (22 variants); these values were not compared with Figma."
     },
     "Chart": {
       "card": "vertical, Spacing/space-6 (24) padding, Spacing/space-4 (16) between header, rows and footer, Background/Default/Default, 1px Border/Default/Default inside the box, Radius/radius-md, no shadow",
-      "header": "vertical, Spacing/space-1 (4); title Heading/H3 in Text/Default/Default; description Body/Regular/body-sm in Text/Default/Secondary (optional)",
-      "rows": "vertical, Spacing/space-2 (8), up to 8 Bar rows (rows 6 to 8 are hidden in the default instance)",
-      "footer": "Body/Regular/body-xs, Text/Default/Tertiary (optional)",
+      "header": "vertical. Title row: horizontal, space between, items centered, Spacing/space-3 (12) between the title (fills the width, wraps) and the Badge instance (Small, Neutral, hugs its content, does not shrink); then the description below with Spacing/space-1 (4). Title Heading/H3 in Text/Default/Default; description Body/Regular/body-sm in Text/Default/Secondary. Title, badge and description are all optional; the header element can be left out. In code the badge is the existing Badge (badge badge--neutral badge--sm) with .chart__badge only to place it; the DOM order is title, badge, description, and the layout puts the badge at the end of the title row, lined up with the first line of the title.",
+      "rows": "vertical, Spacing/space-2 (8). The Figma Chart exposes 8 row slots and the specimen shows 5 (3 are hidden); the CSS imposes no limit (the Cloud Cost case page uses 9)",
+      "footer": "Body/Regular/body-xs, Text/Default/Tertiary, aligned to the start (optional). It holds a note or a source, not the number of respondents (that is the badge). Figma is left aligned (per the design chat, which read Figma; the code agent did not).",
       "width": "640 in Figma; the code is width 100% up to 640px (inference, for small screens)"
     }
   },
@@ -4128,10 +4148,10 @@
       }
     ],
     "note": "The bar is not required to understand the content: the value is written as text in every row. Inference (not a statement of WCAG or Figma): because the number carries the information, SC 1.4.11 (3:1 for graphical objects required to understand the content) does not apply to the track and the fill. The Light fill reaches 5.01:1 on the track anyway. The Dark column is for the record: the Dark fill is deferred (TODO dark mode).",
-    "meaning": "The plot and the bar are aria-hidden=\"true\". The row is plain text: label and value, for example \"Category A\" and \"4 of 10\". There is no role=\"meter\" and no <progress>, by decision of 2/12/2026. Rule: the number must always be in text. Known gap: there is no programmatic value (aria-valuenow or similar) for assistive technology, by design. A page that sets --bar-value must write the same number in the value text."
+    "meaning": "The plot and the bar are aria-hidden=\"true\". The row is plain text: label and value, for example \"Category A\" and \"4 of 10\". There is no role=\"meter\" and no <progress>, by decision of 2/12/2026. Rule: the number must always be in text. Known gap: there is no programmatic value (aria-valuenow or similar) for assistive technology, by design. A page that sets --bar-value must write the same number in the value text. The value may show only the number if the unit is repeated in a .visually-hidden span right after it (for example \"8\" followed by a hidden \" of 10\"), so assistive technology still reads \"8 of 10\". A Chart with no title needs another accessible name on the page (aria-labelledby on the figure). The optional Badge is read right after the title (its DOM position) although it is drawn at the end of the title row."
   },
   "example": {
-    "markup": "<div class=\"chart\">\n  <div class=\"chart__header\">\n    <h3 class=\"chart__title\">Chart title</h3>\n    <p class=\"chart__description\">Short description of what the chart shows</p>\n  </div>\n  <div class=\"chart__rows\">\n    <div class=\"bar-row bar-row--fill-40\">\n      <span class=\"bar-row__label\">Category A</span>\n      <span class=\"bar-row__plot\" aria-hidden=\"true\"><span class=\"bar-row__bar\"></span></span>\n      <span class=\"bar-row__value\">4 of 10</span>\n    </div>\n    <div class=\"bar-row bar-row--fill-30\">\n      <span class=\"bar-row__label\">Category B</span>\n      <span class=\"bar-row__plot\" aria-hidden=\"true\"><span class=\"bar-row__bar\"></span></span>\n      <span class=\"bar-row__value\">3 of 10</span>\n    </div>\n    <div class=\"bar-row bar-row--fill-20\">\n      <span class=\"bar-row__label\">Category C</span>\n      <span class=\"bar-row__plot\" aria-hidden=\"true\"><span class=\"bar-row__bar\"></span></span>\n      <span class=\"bar-row__value\">2 of 10</span>\n    </div>\n    <div class=\"bar-row bar-row--fill-10\">\n      <span class=\"bar-row__label\">Category D</span>\n      <span class=\"bar-row__plot\" aria-hidden=\"true\"><span class=\"bar-row__bar\"></span></span>\n      <span class=\"bar-row__value\">1 of 10</span>\n    </div>\n    <div class=\"bar-row bar-row--fill-0\">\n      <span class=\"bar-row__label\">Category E</span>\n      <span class=\"bar-row__plot\" aria-hidden=\"true\"><span class=\"bar-row__bar\"></span></span>\n      <span class=\"bar-row__value\">0 of 10</span>\n    </div>\n    <div class=\"bar-row bar-row--fill-60\">\n      <span class=\"bar-row__label\">A longer label that wraps onto more than one line</span>\n      <span class=\"bar-row__plot\" aria-hidden=\"true\"><span class=\"bar-row__bar\"></span></span>\n      <span class=\"bar-row__value\">6 of 10</span>\n    </div>\n  </div>\n  <p class=\"chart__footer\">Note or source, for example: n = 10 respondents.</p>\n</div>"
+    "markup": "<div class=\"chart\">\n  <div class=\"chart__header\">\n    <h3 class=\"chart__title\">Chart title</h3>\n    <span class=\"badge badge--neutral badge--sm chart__badge\">10 respondents</span>\n    <p class=\"chart__description\">Short description of what the chart shows</p>\n  </div>\n  <div class=\"chart__rows\">\n    <div class=\"bar-row bar-row--fill-40\">\n      <span class=\"bar-row__label\">Category A</span>\n      <span class=\"bar-row__plot\" aria-hidden=\"true\"><span class=\"bar-row__bar\"></span></span>\n      <span class=\"bar-row__value\">4 of 10</span>\n    </div>\n    <div class=\"bar-row bar-row--fill-30\">\n      <span class=\"bar-row__label\">Category B</span>\n      <span class=\"bar-row__plot\" aria-hidden=\"true\"><span class=\"bar-row__bar\"></span></span>\n      <span class=\"bar-row__value\">3 of 10</span>\n    </div>\n    <div class=\"bar-row bar-row--fill-20\">\n      <span class=\"bar-row__label\">Category C</span>\n      <span class=\"bar-row__plot\" aria-hidden=\"true\"><span class=\"bar-row__bar\"></span></span>\n      <span class=\"bar-row__value\">2 of 10</span>\n    </div>\n    <div class=\"bar-row bar-row--fill-10\">\n      <span class=\"bar-row__label\">Category D</span>\n      <span class=\"bar-row__plot\" aria-hidden=\"true\"><span class=\"bar-row__bar\"></span></span>\n      <span class=\"bar-row__value\">1 of 10</span>\n    </div>\n    <div class=\"bar-row bar-row--fill-0\">\n      <span class=\"bar-row__label\">Category E</span>\n      <span class=\"bar-row__plot\" aria-hidden=\"true\"><span class=\"bar-row__bar\"></span></span>\n      <span class=\"bar-row__value\">0 of 10</span>\n    </div>\n    <div class=\"bar-row bar-row--fill-60\">\n      <span class=\"bar-row__label\">A longer label that wraps onto more than one line</span>\n      <span class=\"bar-row__plot\" aria-hidden=\"true\"><span class=\"bar-row__bar\"></span></span>\n      <span class=\"bar-row__value\">6 of 10</span>\n    </div>\n    <div class=\"bar-row bar-row--stacked bar-row--fill-30\">\n      <span class=\"bar-row__label\">A row forced to the stacked layout</span>\n      <span class=\"bar-row__plot\" aria-hidden=\"true\"><span class=\"bar-row__bar\"></span></span>\n      <span class=\"bar-row__value\">3<span class=\"visually-hidden\"> of 10</span></span>\n    </div>\n    <div class=\"bar-row bar-row--stacked bar-row--fill-100\">\n      <span class=\"bar-row__label\">A row with a two digit value</span>\n      <span class=\"bar-row__plot\" aria-hidden=\"true\"><span class=\"bar-row__bar\"></span></span>\n      <span class=\"bar-row__value\">10<span class=\"visually-hidden\"> of 10</span></span>\n    </div>\n  </div>\n  <p class=\"chart__footer\">Note or source, for example: Source: user survey.</p>\n</div>"
   },
   "essential": [
     "when",
@@ -4178,27 +4198,47 @@
     {
       "id": "chart-width",
       "status": "inference",
-      "text": "Figma fixes the Chart at 640. The code is width: 100% with max-width: 640px, so it fits narrow screens."
+      "text": "Figma fixes the Chart at 640. The code is width: 100% with max-width: 640px, so it fits narrow screens. A page may widen it: the Cloud Cost case page sets max-width: none on .cs-figure .chart (css/components/cs-figure.css) so the Chart fills the text column. The component default stays 640."
+    },
+    {
+      "id": "chart-text-align",
+      "status": "documented",
+      "text": "The .chart sets text-align: start so it does not inherit the centering of an ancestor such as .cs-figure. The footer is aligned to the start, as in Figma (per the design chat, which read Figma; the code agent did not)."
     },
     {
       "id": "chart-title-level",
       "status": "documented",
-      "text": "The title is a heading with the Heading/H3 style. The example uses h3; the tag is the semantic level and the author may use another. The scale stops at H3 (DESIGN.md, Typography)."
+      "text": "The title is optional. When present it is a heading with the Heading/H3 style. The example uses h3; the tag is the semantic level and the author may use another. The scale stops at H3 (DESIGN.md, Typography). A Chart with no title is named by the page, for example aria-labelledby on the figure."
     },
     {
       "id": "chart-mobile-plot",
       "status": "measured",
-      "text": "In side-by-side mode the label (200), the value (64) and two gaps of 12 need 288, so a Chart narrower than 336 left a plot of 0 (measured in the docs page at 390: 0 px). The stacked layout below is the code-first test for this. The label and value widths in side-by-side mode were not changed."
+      "text": "In side-by-side mode the label (200), the value (64) and two gaps of 12 need 288, so a Chart narrower than 336 left a plot of 0 (measured in the docs page at 390: 0 px). The stacked layout (.bar-row--stacked, also automatic under 420px of row width) is the answer to this. The label and value widths in side-by-side mode were not changed."
     },
     {
       "id": "bar-row-stacked-layout",
       "status": "pending",
-      "text": "Code-first test, Figma variant not created yet. Figma has no narrow variant. When the Chart rows container (.chart__rows) is narrower than 420px (a container query), the Bar row stacks: the label on line 1 at full width (it wraps), the plot and the value on line 2 side by side with Spacing/space-3 between them, 4px (Spacing/space-1) between the lines, no min-height (about 49 for a one-line label), and 16px (Spacing/space-4) between rows instead of 8. The 420 is a starting value: side-by-side needs 288 plus roughly 130 of plot. The 16px between rows, the 4px between lines and the threshold are choices made for a visual test, not values from Figma. A Bar row outside a Chart stays side by side unless an ancestor sets container-type: inline-size, because a container cannot query itself. If the test looks bad, the alternative is a flexible label."
+      "text": "Two triggers, one layout. (1) .bar-row--stacked forces the stacked layout at any width; it mirrors the Figma property Layout=Stacked on the Bar row (per the design chat, which read Figma; the code agent did not read it and did not compare the Stacked geometry with these values). (2) Code only: inside a container narrower than 420px (.chart__rows, a container query) the row stacks by itself. Both set the same custom properties (--bar-row-stacked, a number, plus two keyword companions, --bar-row-wrap and --bar-row-value-align), and every stacked number is written once in the base rules. The values are 12 (Spacing/space-3) between plot and value, 4 (Spacing/space-1) between the two lines, no min-height, 16 (Spacing/space-4) between rows, and a value box that sizes to its content (see the value box gap). The 420 threshold, the 4 and the 16 were choices for a visual test and are not confirmed against Figma; the status stays pending until they are. A Bar row outside a Chart stays inline unless it has the modifier or an ancestor sets container-type: inline-size, because a container cannot query itself."
+    },
+    {
+      "id": "bar-row-value-box",
+      "status": "pending",
+      "text": "Figma (per the design chat, which read Figma; the code agent did not): the inline Bar row value text is 64 wide and aligned to the start; in the Stacked variants it hugs its content, is aligned to the end and has a minimum width of 16. Code, inline layout: a 64 box with the text on the start, as in Figma, so existing \"4 of 10\" usage does not change. Code, stacked layout: the box sizes to its content with a minimum of 2ch and the text is aligned to the end. The minimum is 2ch (18.8px at 13px medium, enough for any one or two digit number, so their bar ends line up) against 16 in Figma: a 2.8px difference, pending. A stacked row that shows longer text such as \"4 of 10\" gets a wider box than a number-only row, and its bar ends earlier (up to 4.5px between rows)."
+    },
+    {
+      "id": "bar-row-value-text-default",
+      "status": "documented",
+      "text": "The Figma Bar row Value text is one property shared by all variants, so the Stacked variants in Figma still show \"4 of 10\" as the default text, while the code shows only the number and keeps \" of 10\" in a visually-hidden span (so the Cloud Cost case reads \"8 of 10\" to a screen reader and shows \"8\"). Known difference, not a fix."
+    },
+    {
+      "id": "chart-badge",
+      "status": "documented",
+      "text": "The Chart header can hold one Badge (Small, Neutral) at the end of the title row. Figma: Show badge (default on), the badge instance is exposed, the specimen label is \"10 respondents\" (per the design chat, which read Figma). In Figma the Badge Small Label property does not drive the text of the Small variants (the text node is not bound to it), so the specimen text is a direct override; that is a Badge issue, not a Chart one. In code the badge is the existing Badge with no Chart-specific style. With no title, the badge stays at the end of its own row. With no badge the header renders as before."
     },
     {
       "id": "chart-first-use",
       "status": "documented",
-      "text": "The first planned use is the Cloud Cost case. Its charts today are PNG images and were not replaced; that is a separate decision."
+      "text": "First use: the four survey charts of the Cloud Cost case (findings section), which replaced PNG images. The section h3 is the Chart title (kept as an h3 with its id), the badge \"10 respondents\" (Small, Neutral) is in the title row, and the paragraph that sat above the chart is the Chart description, in the component's own Body sm (13px, line height 160%), as in Figma. There is no footer. The figure is named by aria-labelledby pointing at the h3, so the badge text is not part of its name. Every row is .bar-row--stacked. The values are a pixel reading of the original PNGs, rounded to the nearest whole count of 10 (there is no raw survey data); the value text shows only the number and keeps \" of 10\" in a visually-hidden span for assistive technology."
     }
   ],
   "unverified": [],

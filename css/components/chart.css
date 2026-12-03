@@ -1,18 +1,24 @@
 /* Hope DS: css/components/chart.css
-   Figma: Core, Chart page, Chart (one variant, default width 640). A card with a title, an optional description, up to
-   eight Bar rows and an optional footer. Edit this file, then run: npm run css:build
+   Figma: Core, Chart page, Chart (one variant, default width 640). A card with an optional title, an optional Badge, an
+   optional description, Bar rows and an optional footer. The Figma Chart exposes 8 row slots and the specimen shows 5;
+   the CSS imposes no limit (the Cloud Cost case page uses 9). Edit this file, then run: npm run css:build
 
    Markup contract (docs/components/chart.html):
      <div class="chart">
        <div class="chart__header">
          <h3 class="chart__title">Title</h3>
+         <span class="badge badge--neutral badge--sm chart__badge">10 respondents</span>   (optional)
          <p class="chart__description">Description</p>
        </div>
        <div class="chart__rows">
-         <div class="bar-row bar-row--fill-40"> ... </div>   (see bar-row.css; up to 8 rows)
+         <div class="bar-row bar-row--fill-40"> ... </div>   (see bar-row.css; any number of rows)
        </div>
-       <p class="chart__footer">n = 10 respondents</p>
+       <p class="chart__footer">Note or source, for example: Source: user survey.</p>
      </div>
+   .chart__header is optional: a Chart with no title, no badge and no description simply has no header element. The badge
+   is the existing Badge (Small, Neutral, no Chart-specific style); .chart__badge only places it. DOM order is title,
+   badge, description, so a screen reader hears "title, badge text" and then the description, while the layout puts the
+   badge at the end of the title row. The title shrinks and wraps; the badge does not shrink or wrap.
    The heading level of .chart__title is the author's choice: the tag is only the semantic level, and the style is
    Heading/H3. Figma fixes the width at 640; the code is width: 100% up to 640px (inference, for small screens). */
 
@@ -28,15 +34,20 @@
   border-radius: var(--radius-md);
   background-color: var(--color-bg);
   font-family: var(--font-body);
+  text-align: start; /* does not inherit the centering of an ancestor such as .cs-figure */
 }
 
 .chart__header {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
+  flex-wrap: wrap;
+  align-items: flex-start; /* the badge stays on the first line of a wrapped title */
+  column-gap: var(--space-3); /* title row: 12 between the title and the badge (Figma) */
+  row-gap: var(--space-1);
 }
 
 .chart__title {
+  flex: 1 1 0; /* fills the title row and shrinks (wraps) before the badge does */
+  min-width: 0;
   margin: 0;
   font-family: var(--font-display);
   font-size: var(--fs-h3);
@@ -46,7 +57,17 @@
   color: var(--color-text-1);
 }
 
+.chart__badge {
+  flex: none; /* does not shrink */
+  margin-inline-start: auto; /* stays at the end of the title row, also when there is no title */
+  /* centered on the first title line: the badge (Small: one 11px line at 160% plus 4px top and bottom, 25.6) is taller than
+     the title line (16px at 140%, 22.4), so it gets equal negative margins and the row stays as high as the title line */
+  margin-block: calc((var(--fs-h3) * var(--lh-140) - (var(--fs-body-xs) * var(--lh-160) + 2 * var(--space-1))) / 2);
+  white-space: nowrap;
+}
+
 .chart__description {
+  flex: 0 0 100%; /* its own line below the title row */
   margin: 0;
   max-width: none;
   font-size: var(--fs-body-sm);

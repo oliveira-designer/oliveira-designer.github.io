@@ -2600,8 +2600,8 @@
       "renderOnPage": "pagination"
     },
     "BarRow": {
-      "figmaVariants": 11,
-      "implemented": 11,
+      "figmaVariants": 22,
+      "implemented": 22,
       "base": ".bar-row",
       "stateMechanisms": {
         "hover": "not applicable, no hover change in Figma",
@@ -2611,69 +2611,157 @@
       "variants": [
         {
           "value": "0",
+          "layout": "Inline",
           "selector": ".bar-row.bar-row--fill-0",
           "rule": ".bar-row--fill-0",
           "mechanism": "modifier sets --bar-value to 0; the bar width reads it (any value from 0 to 100 can be set on the row instead)"
         },
         {
           "value": "10",
+          "layout": "Inline",
           "selector": ".bar-row.bar-row--fill-10",
           "rule": ".bar-row--fill-10",
           "mechanism": "modifier sets --bar-value to 10; the bar width reads it (any value from 0 to 100 can be set on the row instead)"
         },
         {
           "value": "20",
+          "layout": "Inline",
           "selector": ".bar-row.bar-row--fill-20",
           "rule": ".bar-row--fill-20",
           "mechanism": "modifier sets --bar-value to 20; the bar width reads it (any value from 0 to 100 can be set on the row instead)"
         },
         {
           "value": "30",
+          "layout": "Inline",
           "selector": ".bar-row.bar-row--fill-30",
           "rule": ".bar-row--fill-30",
           "mechanism": "modifier sets --bar-value to 30; the bar width reads it (any value from 0 to 100 can be set on the row instead)"
         },
         {
           "value": "40",
+          "layout": "Inline",
           "selector": ".bar-row.bar-row--fill-40",
           "rule": ".bar-row--fill-40",
           "mechanism": "modifier sets --bar-value to 40; the bar width reads it (any value from 0 to 100 can be set on the row instead)"
         },
         {
           "value": "50",
+          "layout": "Inline",
           "selector": ".bar-row.bar-row--fill-50",
           "rule": ".bar-row--fill-50",
           "mechanism": "modifier sets --bar-value to 50; the bar width reads it (any value from 0 to 100 can be set on the row instead)"
         },
         {
           "value": "60",
+          "layout": "Inline",
           "selector": ".bar-row.bar-row--fill-60",
           "rule": ".bar-row--fill-60",
           "mechanism": "modifier sets --bar-value to 60; the bar width reads it (any value from 0 to 100 can be set on the row instead)"
         },
         {
           "value": "70",
+          "layout": "Inline",
           "selector": ".bar-row.bar-row--fill-70",
           "rule": ".bar-row--fill-70",
           "mechanism": "modifier sets --bar-value to 70; the bar width reads it (any value from 0 to 100 can be set on the row instead)"
         },
         {
           "value": "80",
+          "layout": "Inline",
           "selector": ".bar-row.bar-row--fill-80",
           "rule": ".bar-row--fill-80",
           "mechanism": "modifier sets --bar-value to 80; the bar width reads it (any value from 0 to 100 can be set on the row instead)"
         },
         {
           "value": "90",
+          "layout": "Inline",
           "selector": ".bar-row.bar-row--fill-90",
           "rule": ".bar-row--fill-90",
           "mechanism": "modifier sets --bar-value to 90; the bar width reads it (any value from 0 to 100 can be set on the row instead)"
         },
         {
           "value": "100",
+          "layout": "Inline",
           "selector": ".bar-row.bar-row--fill-100",
           "rule": ".bar-row--fill-100",
           "mechanism": "modifier sets --bar-value to 100; the bar width reads it (any value from 0 to 100 can be set on the row instead)"
+        },
+        {
+          "value": "0",
+          "layout": "Stacked",
+          "selector": ".bar-row.bar-row--stacked.bar-row--fill-0",
+          "rule": ".bar-row--stacked",
+          "mechanism": "modifier .bar-row--stacked forces the stacked layout at any width (--bar-row-stacked, --bar-row-wrap and --bar-row-value-align); the fill is set as for the inline row (--bar-value 0); the same layout also switches on by itself in a container narrower than 420px (code only)"
+        },
+        {
+          "value": "10",
+          "layout": "Stacked",
+          "selector": ".bar-row.bar-row--stacked.bar-row--fill-10",
+          "rule": ".bar-row--stacked",
+          "mechanism": "modifier .bar-row--stacked forces the stacked layout at any width (--bar-row-stacked, --bar-row-wrap and --bar-row-value-align); the fill is set as for the inline row (--bar-value 10); the same layout also switches on by itself in a container narrower than 420px (code only)"
+        },
+        {
+          "value": "20",
+          "layout": "Stacked",
+          "selector": ".bar-row.bar-row--stacked.bar-row--fill-20",
+          "rule": ".bar-row--stacked",
+          "mechanism": "modifier .bar-row--stacked forces the stacked layout at any width (--bar-row-stacked, --bar-row-wrap and --bar-row-value-align); the fill is set as for the inline row (--bar-value 20); the same layout also switches on by itself in a container narrower than 420px (code only)"
+        },
+        {
+          "value": "30",
+          "layout": "Stacked",
+          "selector": ".bar-row.bar-row--stacked.bar-row--fill-30",
+          "rule": ".bar-row--stacked",
+          "mechanism": "modifier .bar-row--stacked forces the stacked layout at any width (--bar-row-stacked, --bar-row-wrap and --bar-row-value-align); the fill is set as for the inline row (--bar-value 30); the same layout also switches on by itself in a container narrower than 420px (code only)"
+        },
+        {
+          "value": "40",
+          "layout": "Stacked",
+          "selector": ".bar-row.bar-row--stacked.bar-row--fill-40",
+          "rule": ".bar-row--stacked",
+          "mechanism": "modifier .bar-row--stacked forces the stacked layout at any width (--bar-row-stacked, --bar-row-wrap and --bar-row-value-align); the fill is set as for the inline row (--bar-value 40); the same layout also switches on by itself in a container narrower than 420px (code only)"
+        },
+        {
+          "value": "50",
+          "layout": "Stacked",
+          "selector": ".bar-row.bar-row--stacked.bar-row--fill-50",
+          "rule": ".bar-row--stacked",
+          "mechanism": "modifier .bar-row--stacked forces the stacked layout at any width (--bar-row-stacked, --bar-row-wrap and --bar-row-value-align); the fill is set as for the inline row (--bar-value 50); the same layout also switches on by itself in a container narrower than 420px (code only)"
+        },
+        {
+          "value": "60",
+          "layout": "Stacked",
+          "selector": ".bar-row.bar-row--stacked.bar-row--fill-60",
+          "rule": ".bar-row--stacked",
+          "mechanism": "modifier .bar-row--stacked forces the stacked layout at any width (--bar-row-stacked, --bar-row-wrap and --bar-row-value-align); the fill is set as for the inline row (--bar-value 60); the same layout also switches on by itself in a container narrower than 420px (code only)"
+        },
+        {
+          "value": "70",
+          "layout": "Stacked",
+          "selector": ".bar-row.bar-row--stacked.bar-row--fill-70",
+          "rule": ".bar-row--stacked",
+          "mechanism": "modifier .bar-row--stacked forces the stacked layout at any width (--bar-row-stacked, --bar-row-wrap and --bar-row-value-align); the fill is set as for the inline row (--bar-value 70); the same layout also switches on by itself in a container narrower than 420px (code only)"
+        },
+        {
+          "value": "80",
+          "layout": "Stacked",
+          "selector": ".bar-row.bar-row--stacked.bar-row--fill-80",
+          "rule": ".bar-row--stacked",
+          "mechanism": "modifier .bar-row--stacked forces the stacked layout at any width (--bar-row-stacked, --bar-row-wrap and --bar-row-value-align); the fill is set as for the inline row (--bar-value 80); the same layout also switches on by itself in a container narrower than 420px (code only)"
+        },
+        {
+          "value": "90",
+          "layout": "Stacked",
+          "selector": ".bar-row.bar-row--stacked.bar-row--fill-90",
+          "rule": ".bar-row--stacked",
+          "mechanism": "modifier .bar-row--stacked forces the stacked layout at any width (--bar-row-stacked, --bar-row-wrap and --bar-row-value-align); the fill is set as for the inline row (--bar-value 90); the same layout also switches on by itself in a container narrower than 420px (code only)"
+        },
+        {
+          "value": "100",
+          "layout": "Stacked",
+          "selector": ".bar-row.bar-row--stacked.bar-row--fill-100",
+          "rule": ".bar-row--stacked",
+          "mechanism": "modifier .bar-row--stacked forces the stacked layout at any width (--bar-row-stacked, --bar-row-wrap and --bar-row-value-align); the fill is set as for the inline row (--bar-value 100); the same layout also switches on by itself in a container narrower than 420px (code only)"
         }
       ],
       "renderOnPage": "chart"
@@ -2691,7 +2779,7 @@
         {
           "selector": ".chart",
           "rule": ".chart",
-          "mechanism": "the card: 24 padding, 16 gap, 1px border inside the box, radius md, up to 8 Bar rows"
+          "mechanism": "the card: 24 padding, 16 gap, 1px border inside the box, radius md, an optional Badge in the header, any number of Bar rows"
         }
       ],
       "renderOnPage": "chart"
