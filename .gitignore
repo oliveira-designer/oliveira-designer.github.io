@@ -2,3 +2,10 @@ node_modules
 textos-brutos/
 design-organization/Claude outputs/
 .snapshots/
+.claude/settings.local.json
+__tmp*
+.vercel/
+.env*
+*.log
+.DS_Store
+Thumbs.db

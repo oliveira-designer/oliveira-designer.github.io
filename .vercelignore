@@ -1,0 +1,29 @@
+# Allowlist: ignore everything at the root, then re-include only what the
+# live site needs. Built from the references in index.html, about.html,
+# design-system.html, case-studies/*.html and docs/**/*.html.
+# A new top-level file or folder will NOT deploy until it is added here.
+
+/*
+
+# Pages
+!/index.html
+!/about.html
+!/design-system.html
+!/case-studies/
+
+# Hope docs (online until the extraction). Source data and notes stay out.
+!/docs/
+/docs/case/
+/docs/data/
+
+# Assets loaded by the pages
+!/css/
+!/js/
+!/images/
+!/logos/
+!/videos/
+
+# Site config and metadata
+!/config.js
+!/sitemap.xml
+!/vercel.json
