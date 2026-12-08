@@ -363,10 +363,10 @@ if (new Set(headerValues).size > 1) {
   const UPPER = /text-transform\s*:\s*uppercase/g;
 
   // (a) uppercase appears only in the Label definition (css/reset.css, once). Scope: css/ sources, docs/ (css and the style
-  // blocks and attributes of the pages), and the pages of the site that carry inline styles. css/hope.css and css/output.css
-  // (generated, the Tailwind .uppercase utility) are not scanned.
+  // blocks and attributes of the pages), and the pages of the site that carry inline styles. css/hope.css, css/site.css and css/output.css
+  // (generated: the aggregates of the sources below, and the Tailwind .uppercase utility) are not scanned.
   const cssFiles = [
-    ...listFiles(path.join(ROOT, 'css'), '.css', (f) => ['hope.css', 'output.css'].includes(path.basename(f))),
+    ...listFiles(path.join(ROOT, 'css'), '.css', (f) => ['hope.css', 'site.css', 'output.css'].includes(path.basename(f))),
     ...listFiles(DOCS, '.css'),
   ];
   let labelDefs = 0;
@@ -512,11 +512,11 @@ const without = blocks.filter((b) => !demoBlocks.has(b));
 
 /* ---- 15. typography literals (D-52): font-weight, line-height and letter-spacing use a --fw-*, --lh-* or --ls-* token, or an accepted literal ---- */
 {
-  // Vendored files, not scanned (same treatment as the generated css/hope.css and css/output.css, which are not scanned either).
+  // Vendored files, not scanned (same treatment as the generated css/hope.css, css/site.css and css/output.css, which are not scanned either).
   // css/preflight-nomono.css is the local copy of the Tailwind 4.3.0 preflight: it must stay identical to upstream and is re-synced on
   // every Tailwind upgrade, so its literals (line-height 1.5, font-weight bolder, ...) are not ours to change or to accept.
   const TYPO_VENDORED = ['css/preflight-nomono.css'];
-  const TYPO_GENERATED = ['css/hope.css', 'css/output.css'];
+  const TYPO_GENERATED = ['css/hope.css', 'css/site.css', 'css/output.css'];
   const PROPS = ['font-weight', 'line-height', 'letter-spacing'];
   const PFX = { 'font-weight': 'fw', 'line-height': 'lh', 'letter-spacing': 'ls' };
 

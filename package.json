@@ -8,7 +8,9 @@
     "docs:components": "node scripts/build-components-doc.mjs",
     "docs:review": "node scripts/build-review-page.mjs",
     "css:build": "node scripts/build-css.mjs",
-    "snapshots:open": "node scripts/snapshot-open-states.mjs"
+    "snapshots:open": "node scripts/snapshot-open-states.mjs",
+    "hope:pin": "node scripts/pin-hope.mjs pin",
+    "hope:check": "node scripts/pin-hope.mjs check"
   },
   "dependencies": {
     "@tailwindcss/cli": "^4.3.0",

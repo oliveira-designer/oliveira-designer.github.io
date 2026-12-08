@@ -4,7 +4,9 @@ Build and check scripts of the Hope design system. Run them from the repository 
 
 | Command | What it does |
 |---|---|
-| `npm run css:build` | Builds `css/hope.css` (generated, never edited by hand) from the CSS sources. |
+| `npm run css:build` | Builds `css/site.css` (generated, never edited by hand): the 11 portfolio components plus `css/site/*`. Hope itself comes from the CDN. `css/hope.css` is the frozen local copy, no longer built; only `docs/` still loads it. |
+| `npm run hope:pin -- vX.Y.Z` | Pins the Hope release the site pages load from jsDelivr: rewrites the tag and the SRI hash in every page (below). |
+| `npm run hope:check` | Checks that every page uses the same Hope tag and that each integrity hash matches the file the CDN serves. Writes nothing. |
 | `npm run docs:tokens` | Generates `docs/tokens.html`, `docs/index.html` and `docs/data/tokens.json`. |
 | `npm run docs:components` | Generates the component pages in `docs/components/` from `docs/data/*.json`. |
 | `npm run docs:review` | Generates `docs/components/review.html` (the variant inventory). |
@@ -93,3 +95,34 @@ the same window changed 124,773 (Chromium's screenshot: 125,907). The blur is dr
 computed value or by an OS capture. The explanation, a capture path that bypasses WebRender (Mozilla bug 1657997, as cited by the
 [BrowserStack Percy note](https://www.browserstack.com/docs/percy/common-issue/firefox-backdrop-filter-effects)), is a supported
 hypothesis, not proven here.
+
+## Hope from the CDN (`pin-hope.mjs`)
+
+The site pages (`index.html`, `about.html`, `design-system.html` and `case-studies/*.html`) load Hope from jsDelivr, pinned to an exact
+release tag and protected by SRI (`integrity="sha384-..."` with `crossorigin="anonymous"`):
+
+- `dist/hope.min.css` on every page;
+- `dist/hope.min.js` and `dist/js/lightbox.min.js` on the case studies (the Lightbox is not in the bundle, so it loads after it).
+
+`pin-hope.mjs` uses only Node built-ins (`fetch`, `crypto`). It finds the pages by the URL pattern
+`https://cdn.jsdelivr.net/gh/<owner>/<repo>@vX.Y.Z/dist/...`, not from a list, and it never reads or writes `docs/`.
+
+```
+npm run hope:pin -- v2.27.0    # fetches the three files for that tag; if any answer is not HTTP 200 it stops and writes nothing;
+                               # otherwise rewrites the tag and the integrity of every matching tag and lists the files it changed
+npm run hope:check             # no writes: same tag everywhere, and every integrity equals the sha384 of the served file; exit 1 if not
+node scripts/pin-hope.mjs check --root <dir>   # the same check on another checkout or a copy
+```
+
+`hope:pin` is idempotent: pinning the tag the pages already use changes nothing. It leaves the `preconnect` link and every other line alone.
+
+**Updating Hope**
+
+1. Hope publishes a new tag (the owner of `hope-ds` tags it; a published tag is never moved).
+2. Run `npm run hope:pin -- vX.Y.Z`.
+3. Review the diff: only the tag and the integrity values change, in the pages the command lists.
+4. Run `npm run hope:check`; it must pass.
+5. Preview the pages over HTTP (not `file://`) and check the console for blocked resources or SRI failures.
+6. Merge.
+
+If Hope changed a class the portfolio uses, read the release notes in the `hope-ds` CHANGELOG before step 2.
