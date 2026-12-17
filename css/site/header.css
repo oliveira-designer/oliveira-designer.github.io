@@ -24,23 +24,23 @@ html {
   align-items: center;
   z-index: var(--z-sticky);
 
-  /* Glassmorphism — light mode. Bg/border on the unified Material recipe. */
-  background: var(--color-material-bg);
-  backdrop-filter: blur(30px) saturate(1.6);
-  -webkit-backdrop-filter: blur(20px) saturate(1.6);
-  border-bottom: 1px solid var(--color-material-border);
-  box-shadow: 0 1px 1.5px rgba(13, 13, 15, 0.06);
+  /* Flat bar (Hope 2.30+, GOVERNANCE 12.8): solid background and a hairline divider. No backdrop blur and no shadow:
+     blur on a fixed bar is repainted on every scroll frame, a cost the lightest machines pay. */
+  background: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+
+  /* The header keeps its own layer in the page-to-page fade, so it does not blink on navigation. */
+  view-transition-name: site-header;
 
   transition:
-    background   var(--duration-slower) var(--ease-out),
-    border-color var(--duration-slower) var(--ease-out),
-    box-shadow   var(--duration-slower) var(--ease-out);
+    background-color var(--duration-normal) var(--ease-out),
+    border-color     var(--duration-normal) var(--ease-out);
 }
 
-/* Glassmorphism — dark mode */
+/* Dark mode: same flat bar, the base is Abyss through --color-bg */
 [data-theme="dark"] .site-header {
-  background: var(--color-material-bg);
-  border-color: var(--color-material-border);
+  background: var(--color-bg);
+  border-color: var(--color-border);
 }
 
 .nav {
@@ -226,8 +226,6 @@ html {
 
   /* Glass panel — milkier tint keeps text readable while blur settles */
   background: var(--color-cloud);
-  -webkit-backdrop-filter: blur(50px) saturate(1.6);
-          backdrop-filter: blur(50px) saturate(1.6);
   border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-lg);
@@ -239,8 +237,6 @@ html {
 }
 [data-theme="dark"] .nav__mobile-menu {
   background: var(--color-abyss);
-  -webkit-backdrop-filter: blur(20px) saturate(1.6);
-          backdrop-filter: blur(20px) saturate(1.6);
   border-color: rgba(74, 74, 96, 0.35);
 }
 .nav__mobile-menu.is-open { display: flex; }

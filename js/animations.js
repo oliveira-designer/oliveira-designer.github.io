@@ -91,7 +91,19 @@
     highlights.forEach((el) => observer.observe(el));
   }
 
+  // Color transitions only while the theme changes (see animations.css)
+  function initThemeSwitch() {
+    var root = document.documentElement;
+    var timer;
+    new MutationObserver(function () {
+      root.classList.add('theme-switching');
+      clearTimeout(timer);
+      timer = setTimeout(function () { root.classList.remove('theme-switching'); }, 300);
+    }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  }
+
   function init() {
+    initThemeSwitch();
     initLoadReveals();
     initScrollReveals();
     initTextHighlights();

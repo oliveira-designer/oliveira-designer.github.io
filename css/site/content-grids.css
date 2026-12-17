@@ -108,8 +108,9 @@
   animation: testimonials-scroll 80s linear infinite;
 }
 
-.testimonials-ticker:hover .testimonials-track {
-  animation-play-state: running;
+.testimonials-ticker:hover .testimonials-track,
+.testimonials-ticker:focus-within .testimonials-track {
+  animation-play-state: paused;
 }
 
 .testimonials-ticker .testimonial-card {

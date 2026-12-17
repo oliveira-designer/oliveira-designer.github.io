@@ -1,59 +1,73 @@
 /* ============================================================
    HOPE DESIGN SYSTEM — animations.css
-   Scroll + load reveals (inspired by GSAP scroll patterns)
+   Scroll + load reveals, theme switch, page-to-page fade.
+   Budget (ART-DIRECTION 9): only transform, opacity and color; no blur, no scale on entry, no permanent will-change.
    Requires: tokens.css
    ============================================================ */
 
 /* ----------------------------------------------------------
-   GLOBAL THEME TRANSITION
-   Restricts to paint-only properties (no layout, no transform)
-   so the browser can handle theme switches on the compositor
-   thread without triggering reflow.
+   THEME SWITCH
+   Color transitions run only while the theme changes (js/animations.js adds .theme-switching for 300 ms),
+   not on every element all the time. No box-shadow (not a compositor property).
    ---------------------------------------------------------- */
-*,
-*::before,
-*::after {
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
   transition:
-    background-color  var(--duration-slow) var(--ease-in-out),
-    color             var(--duration-slow) var(--ease-in-out),
-    border-color      var(--duration-slow) var(--ease-in-out),
-    box-shadow        var(--duration-slow) var(--ease-in-out);
+    background-color var(--duration-slow) var(--ease-in-out),
+    color            var(--duration-slow) var(--ease-in-out),
+    border-color     var(--duration-slow) var(--ease-in-out);
 }
 
+/* ----------------------------------------------------------
+   PAGE TO PAGE
+   A 200 ms fade between documents (cross-document View Transitions). Two rules, no JavaScript. Browsers without
+   support (Firefox) navigate as before. The header has its own name (header.css), so it stays put.
+   ---------------------------------------------------------- */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root) {
+  animation: vt-fade-out var(--duration-normal) var(--ease-in) both;
+}
+::view-transition-new(root) {
+  animation: vt-fade-in var(--duration-slow) var(--ease-out) both;
+}
+@keyframes vt-fade-out { to   { opacity: 0; } }
+@keyframes vt-fade-in  { from { opacity: 0; } }
+
 @media (prefers-reduced-motion: no-preference) {
-  /* Scroll-triggered & load-triggered base */
+  /* Scroll-triggered & load-triggered base: fade plus a short rise, once. */
   .reveal {
     opacity: 0;
-    transform: translate3d(0, 48px, 0) scale(0.97);
+    transform: translate3d(0, var(--space-3), 0);
     transition:
-      opacity   0.85s var(--ease-out),
-      transform 0.85s var(--ease-out);
-    will-change: opacity, transform;
+      opacity   var(--duration-slower) var(--ease-out),
+      transform var(--duration-slower) var(--ease-out);
   }
 
   .reveal--from-top {
-    transform: translate3d(0, -28px, 0) scale(1);
+    transform: translate3d(0, calc(-1 * var(--space-2)), 0);
   }
 
   .reveal.is-visible {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0);
   }
 
-  /* Staggered load group (hero, etc.) */
+  /* Staggered load group (hero, etc.): 60 ms between items, about 0.5 s in all */
   .reveal-group .reveal-item {
     opacity: 0;
-    transform: translate3d(0, 40px, 0);
+    transform: translate3d(0, var(--space-3), 0);
     transition:
-      opacity   0.9s var(--ease-out),
-      transform 0.9s var(--ease-out);
+      opacity   var(--duration-slower) var(--ease-out),
+      transform var(--duration-slower) var(--ease-out);
   }
 
-  .reveal-group.is-visible .reveal-item:nth-child(1) { transition-delay: 120ms; }
-  .reveal-group.is-visible .reveal-item:nth-child(2) { transition-delay: 220ms; }
-  .reveal-group.is-visible .reveal-item:nth-child(3) { transition-delay: 320ms; }
-  .reveal-group.is-visible .reveal-item:nth-child(4) { transition-delay: 420ms; }
-  .reveal-group.is-visible .reveal-item:nth-child(5) { transition-delay: 520ms; }
+  .reveal-group.is-visible .reveal-item:nth-child(2) { transition-delay: 60ms; }
+  .reveal-group.is-visible .reveal-item:nth-child(3) { transition-delay: 120ms; }
+  .reveal-group.is-visible .reveal-item:nth-child(4) { transition-delay: 180ms; }
+  .reveal-group.is-visible .reveal-item:nth-child(5) { transition-delay: 240ms; }
 
   .reveal-group.is-visible .reveal-item {
     opacity: 1;
@@ -70,5 +84,12 @@
     animation-iteration-count: 1      !important;
     transition-duration:       0.01ms !important;
     scroll-behavior:           auto   !important;
+  }
+
+  /* No page-to-page animation either */
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

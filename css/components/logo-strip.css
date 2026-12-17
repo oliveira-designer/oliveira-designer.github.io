@@ -41,9 +41,10 @@
   animation: ticker-scroll 25s linear infinite;
 }
 
-/* Pause animation on hover */
-.logo-strip__ticker:hover .logo-strip__track {
-  animation-play-state: running;
+/* Pause on hover and on keyboard focus (WCAG 2.2.2). It said "pause" and set running before. */
+.logo-strip__ticker:hover .logo-strip__track,
+.logo-strip__ticker:focus-within .logo-strip__track {
+  animation-play-state: paused;
 }
 
 .logo-strip__item {

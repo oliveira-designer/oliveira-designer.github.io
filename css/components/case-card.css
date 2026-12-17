@@ -17,9 +17,7 @@
      (images, wrappers) that was not selectable when the card was an <article>. p, h3 and span still select. */
   -webkit-user-select: none;
   user-select: none;
-  transition:
-    box-shadow    var(--duration-slow)   var(--ease-out),
-    border-color  var(--duration-normal) var(--ease-out);
+  transition: border-color var(--duration-normal) var(--ease-out);
 }
 @media (min-width: 768px) {
   .case-card {
@@ -41,7 +39,6 @@
   }
 }
 .case-card:hover {
-  box-shadow: var(--shadow-lg);
   border-color: transparent;
 }
 
@@ -68,11 +65,7 @@
   height: auto;
   object-fit: contain;
   object-position: bottom center;
-  transition: transform var(--duration-slower) var(--ease-out);
-}
-.case-card:hover .case-card__img--light,
-.case-card:hover .case-card__img--dark {
-  transform: scale(1.04);
+  transition: opacity var(--duration-normal) var(--ease-out);
 }
 
 /* Visual half as its own link, sibling to the footer's "View case study"
@@ -89,7 +82,6 @@
 }
 .case-card__visual-link:hover .case-card__img--light,
 .case-card__visual-link:hover .case-card__img--dark {
-  transform: scale(1.04);
   opacity: 0.92;
 }
 
