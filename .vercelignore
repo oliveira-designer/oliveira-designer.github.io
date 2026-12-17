@@ -18,6 +18,7 @@
 
 # Assets loaded by the pages
 !/css/
+!/fonts/
 !/js/
 !/images/
 !/logos/
