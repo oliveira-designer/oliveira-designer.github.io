@@ -733,20 +733,47 @@
   gap: var(--space-2);
 }
 
-.case-section__item--bg {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-6) var(--space-6);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-bg-alt);
+/* Ícones dos cards: Tinta, 32px (Hope: 24px) */
+.card__icon { width: 32px; height: 32px; }
+
+/* Outcome: sublinhado Solar animado no valor (como no hero). Desenhado atrás do texto, só transform */
+.card__value {
+  position: relative;
+  display: inline-block;
+  align-self: flex-start;
+  isolation: isolate;
 }
+.card__value::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.04em;
+  height: 0.14em;
+  background: var(--color-solar);
+  transform-origin: left center;
+  z-index: -1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card__value::after { transform: scaleX(0); }
+  .is-visible .card__value::after {
+    transform: scaleX(1);
+    transition: transform 1100ms var(--ease-out) 450ms;
+  }
+}
+.card__icon[fill="none"] { fill: none; }
 
 .case-section__row {
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
   gap: var(--space-4);
+}
+.case-section__row > .card {
+  flex: 1 1 200px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
 
 /* :where() keeps the scope at specificity 0, so components with their own
@@ -843,68 +870,6 @@
 }
 @media (max-width: 640px) {
   .case-section__metrics { grid-template-columns: 1fr; }
-}
-
-/* Individual metric glass card */
-.case-metric-card {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-1);
-  padding: var(--space-6) var(--space-4);
-  border-radius: var(--radius-lg);
-  text-align: center;
-  /* Glassmorphism — unified Material recipe (Glass/rest), non-interactive so no hover state */
-  background: var(--color-material-bg);
-  -webkit-backdrop-filter: var(--blur-glass);
-          backdrop-filter: var(--blur-glass);
-  border: 1px solid var(--color-material-border);
-  box-shadow:
-    var(--color-material-shadow-drop),
-    inset 0 1px 0 var(--color-material-shadow-inset);
-}
-[data-theme="dark"] .case-metric-card {
-  background: var(--color-material-bg);
-  border-color: var(--color-material-border);
-  box-shadow:
-    var(--color-material-shadow-drop),
-    inset 0 1px 0 var(--color-material-shadow-inset);
-}
-
-/* Highlight card */
-.highlight-card {
-  width: 100%;
-  flex: 1 1 200px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--space-6) var(--space-4);
-  border-radius: var(--radius-lg);
-  text-align: center;
-  background: var(--color-bg-alt);
-}
-
-.highlight-card:hover {
-  transform: translateY(-4px);
-  transition:
-    transform    var(--duration-slow) var(--ease-out),
-    box-shadow   var(--duration-slow) var(--ease-out),
-    border-color var(--duration-slow) var(--ease-out);
-}
-
-.highlight-card h3 {
-  font-family: var(--font-display);
-  font-size: var(--fs-h3);  /* Figma Highlight Card: title is Heading/H3 (16px, 140%, 0); H1 is only the Metric value */
-  font-weight: var(--fw-bold);
-  line-height: var(--lh-140);
-  letter-spacing: var(--ls-normal);
-  color: var(--color-accent);
-}
-
-.highlight-card p {
-  font-weight: var(--fw-bold);
 }
 
 /* Legend — more specific selector to win over .case-section__body p */
@@ -1313,139 +1278,8 @@
   max-width: none;
 }
 
-/* ===== css/components/result-card.css ===== */
-/* Hope DS: css/components/result-card.css
-   Split from css/components.css on 2026-11-20 (D-18). No selector, declaration or rule order changed.
-   Edit this file, then run: npm run css:build */
-
-/* ----------------------------------------------------------
-   CASE STUDY — Result cards (glassmorphism + icon + hover lift)
-   ---------------------------------------------------------- */
-.result-card {
-  padding:        var(--space-6);
-  border-radius:  var(--radius-lg);
-  display:        flex;
-  flex-direction: column;
-  gap:            var(--space-3);
-  /* Glassmorphism — unified Material recipe (Glass/rest) */
-  background: var(--color-material-bg);
-  -webkit-backdrop-filter: var(--blur-glass);
-          backdrop-filter: var(--blur-glass);
-  border: 1px solid var(--color-material-border);
-  box-shadow:
-    var(--color-material-shadow-drop),
-    inset 0 1px 0 var(--color-material-shadow-inset);
-  /* Hover lift */
-  transition:
-    transform    var(--duration-slow) var(--ease-out),
-    box-shadow   var(--duration-slow) var(--ease-out),
-    border-color var(--duration-slow) var(--ease-out);
-}
-.result-card:hover {
-  transform:    translateY(-4px);
-  box-shadow:
-    var(--color-material-shadow-drop-hover),
-    inset 0 1px 0 var(--color-material-shadow-inset);
-  border-color: var(--color-material-border-hover);
-}
-[data-theme="dark"] .result-card {
-  background: var(--color-material-bg);
-  border-color: var(--color-material-border);
-  box-shadow:
-    var(--color-material-shadow-drop),
-    inset 0 1px 0 var(--color-material-shadow-inset);
-}
-[data-theme="dark"] .result-card:hover {
-  transform:    translateY(-4px);
-  border-color: var(--color-material-border-hover);
-  box-shadow:
-    var(--color-material-shadow-drop-hover),
-    inset 0 1px 0 var(--color-material-shadow-inset);
-}
-
-/* Icon chip — Background/Utilities/Icon Chip (shared with .skill-card__icon) */
-.result-card__icon {
-  width:         40px;
-  height:        40px;
-  border-radius: var(--radius-sm);
-  display:       grid;
-  place-items:   center;
-  flex-shrink:   0;
-  background-color: var(--color-bg-icon-chip);
-  color:            var(--color-text-brand-default);
-}
-
-.result-card__title {
-  font-family:    var(--font-display);
-  font-size:      var(--fs-h3);
-  font-weight:    var(--fw-bold);
-  color:          var(--color-text-1);
-  line-height:    var(--lh-140);
-}
-.result-card__body {
-  font-family: var(--font-body);
-  font-size:   var(--fs-body-sm);
-  line-height: var(--lh-170);
-  color:       var(--color-text-2);
-}
-
-/* ===== css/components/skill-card.css ===== */
-/* Hope DS: css/components/skill-card.css
-   Split from css/components.css on 2026-11-20 (D-18). No selector, declaration or rule order changed.
-   Edit this file, then run: npm run css:build */
-
-/* ----------------------------------------------------------
-   CARDS — Skills
-   ---------------------------------------------------------- */
-.skill-card {
-  background-color: var(--color-bg-alt);
-  border-radius: var(--radius-md);
-  padding: var(--space-6);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  transition:
-    transform    var(--duration-slow) var(--ease-out),
-    box-shadow   var(--duration-slow) var(--ease-out),
-    border-color var(--duration-slow) var(--ease-out);
-  ;
-}
-.skill-card:hover {
-  transform: translateY(-4px);
-}
-.skill-card__header {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-.skill-card__icon {
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  border-radius: var(--radius-sm);
-  /* Background/Utilities/Icon Chip — shared with .result-card__icon */
-  background-color: var(--color-bg-icon-chip);
-  color: var(--color-text-brand-default);
-  flex: 0 0 auto;
-}
-.skill-card__icon .icon {
-  width: 20px;
-  height: 20px;
-}
-.skill-card__title {
-  font-family: var(--font-body);
-  font-size: var(--fs-body);
-  font-weight: var(--fw-bold);
-  color: var(--color-text-1);
-  line-height: var(--lh-140);
-}
-.skill-card__body {
-  font-family: var(--font-body);
-  font-size: var(--fs-body-sm);
-  line-height: var(--lh-170);
-  color: var(--color-text-2);
-}
+/* ===== css/components/small-note.css ===== */
+/* Portfolio: css/components/small-note.css. Nota pequena sobre fundo alternativo. Edit this file, then run: node scripts/build-css.mjs */
 
 .small-note {
   display: flex;
@@ -1466,40 +1300,6 @@
     box-shadow   var(--duration-slow) var(--ease-out),
     border-color var(--duration-slow) var(--ease-out);
   ;
-}
-
-/* ── Metric card variant (Results section) ───────────────── */
-.skill-card--metric {
-  background-color: var(--color-bg-alt);
-  border: none;
-  box-shadow: none;
-  border-radius: var(--radius-md);
-  padding: var(--space-6);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
-.skill-card--metric .metric-icon {
-  color: var(--color-text-2);
-  flex-shrink: 0;
-}
-
-.skill-card--metric .metric-value {
-  font-family: var(--font-display);
-  font-size: var(--fs-h2);
-  font-weight: var(--fw-bold);
-  color: var(--color-text-2);
-  line-height: var(--lh-140);
-  margin: 0;
-}
-
-.skill-card--metric .metric-desc {
-  font-family: var(--font-body);
-  font-size: var(--fs-body-sm);
-  color: var(--color-text-3);
-  line-height: var(--lh-170);
-  margin: 0;
 }
 
 /* ===== css/components/testimonial-card.css ===== */
@@ -1617,6 +1417,16 @@
 
 .text-highlight.is-active {
   background-size: 100% 100%;
+}
+
+/* ===== css/site/fonts.css ===== */
+/* Plus Jakarta Sans, self-hosted (variable weight 200-800, Latin subset, WOFF2). Replaces Google Fonts. */
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('../fonts/PlusJakartaSans-latin.woff2') format('woff2');
 }
 
 /* ===== css/site/container.css ===== */
@@ -2610,13 +2420,6 @@ html {
 @keyframes testimonials-scroll {
   from { transform: translate3d(0, 0, 0); }
   to   { transform: translate3d(-100%, 0, 0); }
-}
-
-.card__title {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  align-items: center;
 }
 
 /* ===== css/site/about-snippet.css ===== */

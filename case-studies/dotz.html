@@ -23,14 +23,12 @@
   <link rel="icon" type="image/svg+xml" href="../logos/logo-icon.svg" />
 
   <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="../fonts/PlusJakartaSans-latin.woff2" as="font" type="font/woff2" crossorigin />
 
   <link rel="stylesheet" href="../css/output.css" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <!-- Hope DS, pinned by tag with SRI (npm run hope:pin, see design-organization/FROZEN.md) -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/oliveira-designer/hope-ds@v2.32.0/dist/hope.min.css" integrity="sha384-kjw4B7Cq/X150LtflEPTg+Cn2DNCn4TC1OT/ekB3enDpRgAtDPSq1Z+MbrB8NPSc" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/oliveira-designer/hope-ds@v2.33.1/dist/hope.min.css" integrity="sha384-yd9rqBsNfdZG5TcKBB1BVd+jag7RfiUZq1YlJ83YnRDI/N80p35QL56D2YoaL2B4" crossorigin="anonymous" />
   <link rel="stylesheet" href="../css/site.css" />
 
   <script src="../config.js"></script>
@@ -208,29 +206,17 @@
                 <div class="case-section__results">
                   <p class="team-section__title">Impact</p>
                   <div class="case-section__metrics">
-                    <div class="case-metric-card">
-                      <span class="metric__value"
-                            data-counter
-                            data-prefix="$"
-                            data-target="120"
-                            data-suffix="K/mo">$120K/mo</span>
-                      <span class="metric__label">in operational savings</span>
+                    <div class="metric-card">
+                      <p class="metric-card__value" data-counter data-prefix="$" data-target="120" data-suffix="K/mo">$120K/mo</p>
+                      <p class="metric-card__label">In operational savings</p>
                     </div>
-                    <div class="case-metric-card">
-                      <span class="metric__value"
-                            data-counter
-                            data-prefix="+"
-                            data-target="10"
-                            data-suffix="%">+10%</span>
-                      <span class="metric__label">revenue growth</span>
+                    <div class="metric-card">
+                      <p class="metric-card__value" data-counter data-prefix="+" data-target="10" data-suffix="%">+10%</p>
+                      <p class="metric-card__label">Revenue growth</p>
                     </div>
-                    <div class="case-metric-card">
-                      <span class="metric__value"
-                            data-counter
-                            data-prefix="−"
-                            data-target="20"
-                            data-suffix="%">−20%</span>
-                      <span class="metric__label">campaign cycle time</span>
+                    <div class="metric-card">
+                      <p class="metric-card__value" data-counter data-prefix="−" data-target="20" data-suffix="%">−20%</p>
+                      <p class="metric-card__label">Campaign cycle time</p>
                     </div>
                   </div>
                 </div>
@@ -379,28 +365,24 @@
               <br>
 
               <div class="skills-grid">
-                <article class="skill-card">
-                  <div class="skill-card__header">
-                    <span class="skill-card__icon" aria-hidden="true">
-                      <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" class="icon"><path d="M160,112h48a16,16,0,0,0,16-16V48a16,16,0,0,0-16-16H160a16,16,0,0,0-16,16V64H128a24,24,0,0,0-24,24v32H72v-8A16,16,0,0,0,56,96H24A16,16,0,0,0,8,112v32a16,16,0,0,0,16,16H56a16,16,0,0,0,16-16v-8h32v32a24,24,0,0,0,24,24h16v16a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V160a16,16,0,0,0-16-16H160a16,16,0,0,0-16,16v16H128a8,8,0,0,1-8-8V88a8,8,0,0,1,8-8h16V96A16,16,0,0,0,160,112ZM56,144H24V112H56v32Zm104,16h48v48H160Zm0-112h48V96H160Z"/></svg>
-                    </span>
-                    <h3 class="skill-card__title">Starting assumption</h3>
+                <article class="card card--alt">
+                  <div class="card__header">
+                    <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="icon card__icon" aria-hidden="true"><path d="M160,112h48a16,16,0,0,0,16-16V48a16,16,0,0,0-16-16H160a16,16,0,0,0-16,16V64H128a24,24,0,0,0-24,24v32H72v-8A16,16,0,0,0,56,96H24A16,16,0,0,0,8,112v32a16,16,0,0,0,16,16H56a16,16,0,0,0,16-16v-8h32v32a24,24,0,0,0,24,24h16v16a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V160a16,16,0,0,0-16-16H160a16,16,0,0,0-16,16v16H128a8,8,0,0,1-8-8V88a8,8,0,0,1,8-8h16V96A16,16,0,0,0,160,112ZM56,144H24V112H56v32Zm104,16h48v48H160Zm0-112h48V96H160Z"/></svg>
+                    <h3 class="card__title">Starting assumption</h3>
                   </div>
-                  <p class="skill-card__body">
+                  <p class="card__description">
                     The platform was meant to let CRM and commercial teams register 
                     campaigns autonomously, without CRM intervention. That assumption 
                     defined the original scope and was the first thing I set out to
                     pressure-test.
                   </p>
                 </article>
-                <article class="skill-card">
-                  <div class="skill-card__header">
-                    <span class="skill-card__icon" aria-hidden="true">
-                      <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" class="icon"><path d="M245,110.64A16,16,0,0,0,232,104H216V88a16,16,0,0,0-16-16H130.67L102.94,51.2a16.14,16.14,0,0,0-9.6-3.2H40A16,16,0,0,0,24,64V208h0a8,8,0,0,0,8,8H211.1a8,8,0,0,0,7.59-5.47l28.49-85.47A16.05,16.05,0,0,0,245,110.64ZM93.34,64,123.2,86.4A8,8,0,0,0,128,88h72v16H69.77a16,16,0,0,0-15.18,10.94L40,158.7V64Zm112,136H43.1l26.67-80H232Z"/></svg>
-                    </span>
-                    <h3 class="skill-card__title">Desk research</h3>
+                <article class="card card--alt">
+                  <div class="card__header">
+                    <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="icon card__icon" aria-hidden="true"><path d="M245,110.64A16,16,0,0,0,232,104H216V88a16,16,0,0,0-16-16H130.67L102.94,51.2a16.14,16.14,0,0,0-9.6-3.2H40A16,16,0,0,0,24,64V208h0a8,8,0,0,0,8,8H211.1a8,8,0,0,0,7.59-5.47l28.49-85.47A16.05,16.05,0,0,0,245,110.64ZM93.34,64,123.2,86.4A8,8,0,0,0,128,88h72v16H69.77a16,16,0,0,0-15.18,10.94L40,158.7V64Zm112,136H43.1l26.67-80H232Z"/></svg>
+                    <h3 class="card__title">Desk research</h3>
                   </div>
-                  <p class="skill-card__body">
+                  <p class="card__description">
                     I mapped how retail and CRM actions actually worked end to end, 
                     then traced which teams touched each step. Two questions surfaced 
                     immediately and reframed the project: were 
@@ -434,36 +416,36 @@
                 </div>
                 
                 
-                <div class="case-section__item--bg">
-                  <div class="card__title">
-                    <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" class="icon icon--title"><path d="M224,40V76a8,8,0,0,1-16,0V48H180a8,8,0,0,1,0-16h36A8,8,0,0,1,224,40Zm-8,132a8,8,0,0,0-8,8v28H180a8,8,0,0,0,0,16h36a8,8,0,0,0,8-8V180A8,8,0,0,0,216,172ZM76,208H48V180a8,8,0,0,0-16,0v36a8,8,0,0,0,8,8H76a8,8,0,0,0,0-16ZM40,84a8,8,0,0,0,8-8V48H76a8,8,0,0,0,0-16H40a8,8,0,0,0-8,8V76A8,8,0,0,0,40,84Zm136,92a8,8,0,0,1-6.41-3.19,52,52,0,0,0-83.2,0,8,8,0,1,1-12.8-9.62A67.94,67.94,0,0,1,101,141.51a40,40,0,1,1,53.94,0,67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,176,176Zm-48-40a24,24,0,1,0-24-24A24,24,0,0,0,128,136Z"/></svg>
-                    <h2 class="case-section__subtitle">The primary user was wrong</h2>
+                <div class="card card--alt">
+                  <div class="card__header">
+                    <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="icon card__icon" aria-hidden="true"><path d="M224,40V76a8,8,0,0,1-16,0V48H180a8,8,0,0,1,0-16h36A8,8,0,0,1,224,40Zm-8,132a8,8,0,0,0-8,8v28H180a8,8,0,0,0,0,16h36a8,8,0,0,0,8-8V180A8,8,0,0,0,216,172ZM76,208H48V180a8,8,0,0,0-16,0v36a8,8,0,0,0,8,8H76a8,8,0,0,0,0-16ZM40,84a8,8,0,0,0,8-8V48H76a8,8,0,0,0,0-16H40a8,8,0,0,0-8,8V76A8,8,0,0,0,40,84Zm136,92a8,8,0,0,1-6.41-3.19,52,52,0,0,0-83.2,0,8,8,0,1,1-12.8-9.62A67.94,67.94,0,0,1,101,141.51a40,40,0,1,1,53.94,0,67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,176,176Zm-48-40a24,24,0,1,0-24-24A24,24,0,0,0,128,136Z"/></svg>
+                    <h2 class="card__title">The primary user was wrong</h2>
                   </div>
-                  <p>The platform had been conceived as self-service for retail partners. 
+                  <p class="card__description">The platform had been conceived as self-service for retail partners. 
                     <strong>Interviews showed partners would rarely touch it.</strong>
                     Dotz's own commercial consultants were assisting them at every step, and would be the real 
                     daily users. The product had been designed for the wrong person.</p>
                 </div>
 
-                <div class="case-section__item--bg">
-                  <div class="card__title">
-                    <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" class="icon icon--title"><path d="M72,60A12,12,0,1,1,60,48,12,12,0,0,1,72,60Zm56-12a12,12,0,1,0,12,12A12,12,0,0,0,128,48Zm68,24a12,12,0,1,0-12-12A12,12,0,0,0,196,72ZM60,116a12,12,0,1,0,12,12A12,12,0,0,0,60,116Zm68,0a12,12,0,1,0,12,12A12,12,0,0,0,128,116Zm68,0a12,12,0,1,0,12,12A12,12,0,0,0,196,116ZM60,184a12,12,0,1,0,12,12A12,12,0,0,0,60,184Zm68,0a12,12,0,1,0,12,12A12,12,0,0,0,128,184Zm68,0a12,12,0,1,0,12,12A12,12,0,0,0,196,184Z"/></svg>
-                    <h3 class="case-section__subtitle">Information was scattered across teams</h3>
+                <div class="card card--alt">
+                  <div class="card__header">
+                    <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="icon card__icon" aria-hidden="true"><path d="M72,60A12,12,0,1,1,60,48,12,12,0,0,1,72,60Zm56-12a12,12,0,1,0,12,12A12,12,0,0,0,128,48Zm68,24a12,12,0,1,0-12-12A12,12,0,0,0,196,72ZM60,116a12,12,0,1,0,12,12A12,12,0,0,0,60,116Zm68,0a12,12,0,1,0,12,12A12,12,0,0,0,128,116Zm68,0a12,12,0,1,0,12,12A12,12,0,0,0,196,116ZM60,184a12,12,0,1,0,12,12A12,12,0,0,0,60,184Zm68,0a12,12,0,1,0,12,12A12,12,0,0,0,128,184Zm68,0a12,12,0,1,0,12,12A12,12,0,0,0,196,184Z"/></svg>
+                    <h3 class="card__title">Information was scattered across teams</h3>
                   </div>
-                  <p>Closing a single campaign required multiple departments, and critical partner information
+                  <p class="card__description">Closing a single campaign required multiple departments, and critical partner information
                      was lost between them. <strong>The commercial team needed it centralized in one place, not spread
                      across handoffs.</strong></p>
                 </div>
 
-                <div class="case-section__item--bg">
-                  <div class="card__title">
-                    <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" class="icon icon--title"><path d="M254.3,107.91,228.78,56.85a16,16,0,0,0-21.47-7.15L182.44,62.13,130.05,48.27a8.14,8.14,0,0,0-4.1,0L73.56,62.13,48.69,49.7a16,16,0,0,0-21.47,7.15L1.7,107.9a16,16,0,0,0,7.15,21.47l27,13.51,55.49,39.63a8.06,8.06,0,0,0,2.71,1.25l64,16a8,8,0,0,0,7.6-2.1l55.07-55.08,26.42-13.21a16,16,0,0,0,7.15-21.46Zm-54.89,33.37L165,113.72a8,8,0,0,0-10.68.61C136.51,132.27,116.66,130,104,122L147.24,80h31.81l27.21,54.41ZM41.53,64,62,74.22,36.43,125.27,16,115.06Zm116,119.13L99.42,168.61l-49.2-35.14,28-56L128,64.28l9.8,2.59-45,43.68-.08.09a16,16,0,0,0,2.72,24.81c20.56,13.13,45.37,11,64.91-5L188,152.66Zm62-57.87-25.52-51L214.47,64,240,115.06Zm-87.75,92.67a8,8,0,0,1-7.75,6.06,8.13,8.13,0,0,1-1.95-.24L80.41,213.33a7.89,7.89,0,0,1-2.71-1.25L51.35,193.26a8,8,0,0,1,9.3-13l25.11,17.94L126,208.24A8,8,0,0,1,131.82,217.94Z"/></svg>
-                    <h3 class="case-section__subtitle">Autonomy for the partner (but only at a later stage)</h3>
+                <div class="card card--alt">
+                  <div class="card__header">
+                    <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="icon card__icon" aria-hidden="true"><path d="M254.3,107.91,228.78,56.85a16,16,0,0,0-21.47-7.15L182.44,62.13,130.05,48.27a8.14,8.14,0,0,0-4.1,0L73.56,62.13,48.69,49.7a16,16,0,0,0-21.47,7.15L1.7,107.9a16,16,0,0,0,7.15,21.47l27,13.51,55.49,39.63a8.06,8.06,0,0,0,2.71,1.25l64,16a8,8,0,0,0,7.6-2.1l55.07-55.08,26.42-13.21a16,16,0,0,0,7.15-21.46Zm-54.89,33.37L165,113.72a8,8,0,0,0-10.68.61C136.51,132.27,116.66,130,104,122L147.24,80h31.81l27.21,54.41ZM41.53,64,62,74.22,36.43,125.27,16,115.06Zm116,119.13L99.42,168.61l-49.2-35.14,28-56L128,64.28l9.8,2.59-45,43.68-.08.09a16,16,0,0,0,2.72,24.81c20.56,13.13,45.37,11,64.91-5L188,152.66Zm62-57.87-25.52-51L214.47,64,240,115.06Zm-87.75,92.67a8,8,0,0,1-7.75,6.06,8.13,8.13,0,0,1-1.95-.24L80.41,213.33a7.89,7.89,0,0,1-2.71-1.25L51.35,193.26a8,8,0,0,1,9.3-13l25.11,17.94L126,208.24A8,8,0,0,1,131.82,217.94Z"/></svg>
+                    <h3 class="card__title">Autonomy for the partner (but only at a later stage)</h3>
                   </div>
-                  <p>Consultants wanted partners to eventually self-serve, but that wasn't realistic early on: 
+                  <p class="card__description">Consultants wanted partners to eventually self-serve, but that wasn't realistic early on: 
                     partner organizations had no CRM or insights team to operate it. <strong>Autonomy was a later-stage goal,
                       not a launch requirement.</strong></p>
-                  </div>
+                </div>
   
               </div>
             </section>
@@ -867,37 +849,37 @@
                 </p>
 
                 <div class="skills-grid">
-                  <article class="skill-card skill-card--metric">
-                    <svg viewBox="0 0 256 256" fill="currentColor" class="metric-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24"><path d="M136,80v43.47l36.12,21.67a8,8,0,0,1-8.24,13.72l-40-24A8,8,0,0,1,120,128V80a8,8,0,0,1,16,0Zm-8-48A95.44,95.44,0,0,0,60.08,60.15C52.81,67.51,46.35,74.59,40,82V64a8,8,0,0,0-16,0v40a8,8,0,0,0,8,8H72a8,8,0,0,0,0-16H49c7.15-8.42,14.27-16.35,22.39-24.57a80,80,0,1,1,1.66,114.75,8,8,0,1,0-11,11.64A96,96,0,1,0,128,32Z"/></svg>
-                    <h3 class="metric__value">&#8595; 20%</h3>
-                    <p class="metric-desc">
-                      <strong>Less time to create a campaign</strong></span>, with fewer handoffs between commercial, 
-                      CRM, and data teams.
-                    </p>
+                  <article class="card card--alt">
+                    <div class="card__header">
+                      <svg viewBox="0 0 256 256" fill="currentColor" class="icon card__icon" xmlns="http://www.w3.org/2000/svg"><path d="M136,80v43.47l36.12,21.67a8,8,0,0,1-8.24,13.72l-40-24A8,8,0,0,1,120,128V80a8,8,0,0,1,16,0Zm-8-48A95.44,95.44,0,0,0,60.08,60.15C52.81,67.51,46.35,74.59,40,82V64a8,8,0,0,0-16,0v40a8,8,0,0,0,8,8H72a8,8,0,0,0,0-16H49c7.15-8.42,14.27-16.35,22.39-24.57a80,80,0,1,1,1.66,114.75,8,8,0,1,0-11,11.64A96,96,0,1,0,128,32Z"/></svg>
+                      <h3 class="card__title">Less time to create a campaign</h3>
+                    </div>
+                    <p class="card__value">&#8595; 20%</p>
+                    <p class="card__description">With fewer handoffs between commercial, CRM, and data teams.</p>
                   </article>
-                  <article class="skill-card skill-card--metric">
-                    <svg viewBox="0 0 256 256" fill="currentColor" class="metric-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24"><path d="M232,208a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V48a8,8,0,0,1,16,0V156.69l50.34-50.35a8,8,0,0,1,11.32,0L128,132.69,180.69,80H160a8,8,0,0,1,0-16h40a8,8,0,0,1,8,8v40a8,8,0,0,1-16,0V91.31l-58.34,58.35a8,8,0,0,1-11.32,0L96,123.31l-56,56V200H224A8,8,0,0,1,232,208Z"/></svg>
-                    <h3 class="metric__value">&#8593; 10%</h3>
-                    <p class="metric-desc">
-                      <strong>Revenue growth</strong>, supported by a higher volume of campaigns the platform 
-                      made it faster to book.
-                    </p>
+                  <article class="card card--alt">
+                    <div class="card__header">
+                      <svg viewBox="0 0 256 256" fill="currentColor" class="icon card__icon" xmlns="http://www.w3.org/2000/svg"><path d="M232,208a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V48a8,8,0,0,1,16,0V156.69l50.34-50.35a8,8,0,0,1,11.32,0L128,132.69,180.69,80H160a8,8,0,0,1,0-16h40a8,8,0,0,1,8,8v40a8,8,0,0,1-16,0V91.31l-58.34,58.35a8,8,0,0,1-11.32,0L96,123.31l-56,56V200H224A8,8,0,0,1,232,208Z"/></svg>
+                      <h3 class="card__title">Revenue growth</h3>
+                    </div>
+                    <p class="card__value">&#8593; 10%</p>
+                    <p class="card__description">Supported by a higher volume of campaigns the platform made it faster to book.</p>
                   </article>
-                  <article class="skill-card skill-card--metric">
-                    <svg viewBox="0 0 256 256" fill="currentColor" class="metric-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24"><path d="M48,64a8,8,0,0,1,8-8H72V40a8,8,0,0,1,16,0V56h16a8,8,0,0,1,0,16H88V88a8,8,0,0,1-16,0V72H56A8,8,0,0,1,48,64ZM184,192h-8v-8a8,8,0,0,0-16,0v8h-8a8,8,0,0,0,0,16h8v8a8,8,0,0,0,16,0v-8h8a8,8,0,0,0,0-16Zm56-48H224V128a8,8,0,0,0-16,0v16H192a8,8,0,0,0,0,16h16v16a8,8,0,0,0,16,0V160h16a8,8,0,0,0,0-16ZM219.31,80,80,219.31a16,16,0,0,1-22.62,0L36.68,198.63a16,16,0,0,1,0-22.63L176,36.69a16,16,0,0,1,22.63,0l20.68,20.68A16,16,0,0,1,219.31,80Zm-54.63,32L144,91.31l-96,96L68.68,208ZM208,68.69,187.31,48l-32,32L176,100.69Z"/></svg>
-                    <h3 class="metric__value">Zero</h3>
-                    <p class="metric-desc">
-                      <strong>Manual configurations left for the CRM team</strong>: the setup that once
-                      required them is now self-served in the flow.
-                    </p>
+                  <article class="card card--alt">
+                    <div class="card__header">
+                      <svg viewBox="0 0 256 256" fill="currentColor" class="icon card__icon" xmlns="http://www.w3.org/2000/svg"><path d="M48,64a8,8,0,0,1,8-8H72V40a8,8,0,0,1,16,0V56h16a8,8,0,0,1,0,16H88V88a8,8,0,0,1-16,0V72H56A8,8,0,0,1,48,64ZM184,192h-8v-8a8,8,0,0,0-16,0v8h-8a8,8,0,0,0,0,16h8v8a8,8,0,0,0,16,0v-8h8a8,8,0,0,0,0-16Zm56-48H224V128a8,8,0,0,0-16,0v16H192a8,8,0,0,0,0,16h16v16a8,8,0,0,0,16,0V160h16a8,8,0,0,0,0-16ZM219.31,80,80,219.31a16,16,0,0,1-22.62,0L36.68,198.63a16,16,0,0,1,0-22.63L176,36.69a16,16,0,0,1,22.63,0l20.68,20.68A16,16,0,0,1,219.31,80Zm-54.63,32L144,91.31l-96,96L68.68,208ZM208,68.69,187.31,48l-32,32L176,100.69Z"/></svg>
+                      <h3 class="card__title">Manual configurations left for the CRM team</h3>
+                    </div>
+                    <p class="card__value">Zero</p>
+                    <p class="card__description">The setup that once required them is now self-served in the flow.</p>
                   </article>
-                  <article class="skill-card skill-card--metric">
-                    <svg viewBox="0 0 256 256" fill="currentColor" class="metric-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24"><path d="M152,120H136V56h8a32,32,0,0,1,32,32,8,8,0,0,0,16,0,48.05,48.05,0,0,0-48-48h-8V24a8,8,0,0,0-16,0V40h-8a48,48,0,0,0,0,96h8v64H104a32,32,0,0,1-32-32,8,8,0,0,0-16,0,48.05,48.05,0,0,0,48,48h16v16a8,8,0,0,0,16,0V216h16a48,48,0,0,0,0-96Zm-40,0a32,32,0,0,1,0-64h8v64Zm40,80H136V136h16a32,32,0,0,1,0,64Z"/></svg>
-                    <h3 class="metric__value">$120k / mo</h3>
-                    <p class="metric-desc">
-                      <strong>In operational savings</strong> from streamlining the CRM and growth operations 
-                      behind every campaign.
-                    </p>
+                  <article class="card card--alt">
+                    <div class="card__header">
+                      <svg viewBox="0 0 256 256" fill="currentColor" class="icon card__icon" xmlns="http://www.w3.org/2000/svg"><path d="M152,120H136V56h8a32,32,0,0,1,32,32,8,8,0,0,0,16,0,48.05,48.05,0,0,0-48-48h-8V24a8,8,0,0,0-16,0V40h-8a48,48,0,0,0,0,96h8v64H104a32,32,0,0,1-32-32,8,8,0,0,0-16,0,48.05,48.05,0,0,0,48,48h16v16a8,8,0,0,0,16,0V216h16a48,48,0,0,0,0-96Zm-40,0a32,32,0,0,1,0-64h8v64Zm40,80H136V136h16a32,32,0,0,1,0,64Z"/></svg>
+                      <h3 class="card__title">In operational savings</h3>
+                    </div>
+                    <p class="card__value">$120k / mo</p>
+                    <p class="card__description">From streamlining the CRM and growth operations behind every campaign.</p>
                   </article>
                 </div>
                 <br>
@@ -1057,8 +1039,8 @@
   </script>
   <script src="../js/animations.js" defer></script>
   <script src="../js/case-toc.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/gh/oliveira-designer/hope-ds@v2.32.0/dist/hope.min.js" integrity="sha384-wy8+v1Gsjyg2loG5E0bPcPOUN1lzg7a2IiWGdpcOSFCVoYRjA+Bnf3yQfWU19Ql8" crossorigin="anonymous" defer></script>
-  <script src="https://cdn.jsdelivr.net/gh/oliveira-designer/hope-ds@v2.32.0/dist/js/lightbox.min.js" integrity="sha384-9owajNMBBzLhB1EFEqBcWzw2GrFWmveSECFSSPWdfFiRbVsJm164Mb7YHUPTaOCy" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/gh/oliveira-designer/hope-ds@v2.33.1/dist/hope.min.js" integrity="sha384-JQNbHuNi6xXigmcXrTSGc189c2rna3TjdW3AIoqrBhUuGLH1IQWaMYhRfDrJc0y2" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/gh/oliveira-designer/hope-ds@v2.33.1/dist/js/lightbox.min.js" integrity="sha384-8hGQz81VCjzSBUjf/wp1LLv3l0uLopF26CREarl1LANT4qW98kxhQ8Sz1mV7hRP2" crossorigin="anonymous" defer></script>
   <script src="../js/counter.js" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
   <script>

@@ -8,7 +8,7 @@
   const SCROLL_TARGETS = [
     '.section__header',
     '.case-card',
-    '.skill-card',
+    '.card',
     '.testimonial-card',
     '.about-snippet__blocks > div',
     '.logo-strip',

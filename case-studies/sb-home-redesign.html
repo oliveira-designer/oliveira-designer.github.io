@@ -23,14 +23,12 @@
   <link rel="icon" type="image/svg+xml" href="../logos/logo-icon.svg" />
 
   <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="../fonts/PlusJakartaSans-latin.woff2" as="font" type="font/woff2" crossorigin />
 
   <link rel="stylesheet" href="../css/output.css" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <!-- Hope DS, pinned by tag with SRI (npm run hope:pin, see design-organization/FROZEN.md) -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/oliveira-designer/hope-ds@v2.32.0/dist/hope.min.css" integrity="sha384-kjw4B7Cq/X150LtflEPTg+Cn2DNCn4TC1OT/ekB3enDpRgAtDPSq1Z+MbrB8NPSc" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/oliveira-designer/hope-ds@v2.33.1/dist/hope.min.css" integrity="sha384-yd9rqBsNfdZG5TcKBB1BVd+jag7RfiUZq1YlJ83YnRDI/N80p35QL56D2YoaL2B4" crossorigin="anonymous" />
   <link rel="stylesheet" href="../css/site.css" />
 
   <script src="../config.js"></script>
@@ -215,29 +213,20 @@
                 <div class="case-section__results">
                   <p class="team-section__title">Impact</p>
                   <div class="case-section__metrics">
-                    <div class="case-metric-card">
-                      <span class="metric__value"
-                            data-counter
-                            data-prefix="+"
-                            data-target="21"
-                            data-suffix="pp">+21pp</span>
-                      <span class="metric__label">Home-to-fuel conversion rate (31% to 52%)</span>
+                    <div class="metric-card">
+                      <p class="metric-card__value" data-counter data-prefix="+" data-target="21" data-suffix="pp">+21pp</p>
+                      <p class="metric-card__label">Home-to-fuel conversion rate</p>
+                      <p class="metric-card__hint">31% to 52%</p>
                     </div>
-                    <div class="case-metric-card">
-                      <span class="metric__value"
-                            data-counter
-                            data-prefix="-"
-                            data-target="15"
-                            data-suffix="pp">-15pp</span>
-                      <span class="metric__label">Session abandonment <br>(31% to 16%)</span>
+                    <div class="metric-card">
+                      <p class="metric-card__value" data-counter data-prefix="-" data-target="15" data-suffix="pp">-15pp</p>
+                      <p class="metric-card__label">Session abandonment</p>
+                      <p class="metric-card__hint">31% to 16%</p>
                     </div>
-                    <div class="case-metric-card">
-                      <span class="metric__value"
-                            data-counter
-                            data-prefix="+"
-                            data-target="10"
-                            data-suffix="pp">+10pp</span>
-                      <span class="metric__label">Shell Box Clube opt-in rate <br>(4.83% to 11.32%)</span>
+                    <div class="metric-card">
+                      <p class="metric-card__value" data-counter data-prefix="+" data-target="10" data-suffix="pp">+10pp</p>
+                      <p class="metric-card__label">Shell Box Clube opt-in rate</p>
+                      <p class="metric-card__hint">4.83% to 11.32%</p>
                     </div>
                   </div>
                 </div>
@@ -294,23 +283,24 @@
 
 
                   <div class="layout-1col">
-                    <div class="case-section__item--bg">
-                      <div class="card__title">
-                        <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" class="icon icon--title"><path d="M224,40V76a8,8,0,0,1-16,0V48H180a8,8,0,0,1,0-16h36A8,8,0,0,1,224,40Zm-8,132a8,8,0,0,0-8,8v28H180a8,8,0,0,0,0,16h36a8,8,0,0,0,8-8V180A8,8,0,0,0,216,172ZM76,208H48V180a8,8,0,0,0-16,0v36a8,8,0,0,0,8,8H76a8,8,0,0,0,0-16ZM40,84a8,8,0,0,0,8-8V48H76a8,8,0,0,0,0-16H40a8,8,0,0,0-8,8V76A8,8,0,0,0,40,84Zm136,92a8,8,0,0,1-6.41-3.19,52,52,0,0,0-83.2,0,8,8,0,1,1-12.8-9.62A67.94,67.94,0,0,1,101,141.51a40,40,0,1,1,53.94,0,67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,176,176Zm-48-40a24,24,0,1,0-24-24A24,24,0,0,0,128,136Z"/></svg>
-                        <h3 class="case-section__subtitle">Restricted access to external users</h3>
+                    <div class="card card--alt">
+                      <div class="card__header">
+                        <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="icon card__icon" aria-hidden="true"><path d="M224,40V76a8,8,0,0,1-16,0V48H180a8,8,0,0,1,0-16h36A8,8,0,0,1,224,40Zm-8,132a8,8,0,0,0-8,8v28H180a8,8,0,0,0,0,16h36a8,8,0,0,0,8-8V180A8,8,0,0,0,216,172ZM76,208H48V180a8,8,0,0,0-16,0v36a8,8,0,0,0,8,8H76a8,8,0,0,0,0-16ZM40,84a8,8,0,0,0,8-8V48H76a8,8,0,0,0,0-16H40a8,8,0,0,0-8,8V76A8,8,0,0,0,40,84Zm136,92a8,8,0,0,1-6.41-3.19,52,52,0,0,0-83.2,0,8,8,0,1,1-12.8-9.62A67.94,67.94,0,0,1,101,141.51a40,40,0,1,1,53.94,0,67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,176,176Zm-48-40a24,24,0,1,0-24-24A24,24,0,0,0,128,136Z"/></svg>
+                        <h3 class="card__title">Restricted access to external users</h3>
                       </div>
-                      <p>
+                      <p class="card__description">
                         I built the discovery process around what was available: internal
                         usability sessions with Raizen employees and behavioral analysis of the existing home screen.
                       </p>
                     </div>
 
                     <div class="layout-2col">
-                      <div class="case-section__item--bg">
-                        <div class="card__title">
-                          <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" class="icon icon--title"><path d="M223.68,66.15,135.68,18h0a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32h0l80.34,44L128,120,47.66,76ZM40,90l80,43.78v85.79L40,175.82Zm96,129.57V133.82L216,90v85.78Z"/></svg>                    <h3 class="case-section__subtitle">A monolithic home architecture</h3>
+                      <div class="card card--alt">
+                        <div class="card__header">
+                          <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="icon card__icon" aria-hidden="true"><path d="M223.68,66.15,135.68,18h0a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32h0l80.34,44L128,120,47.66,76ZM40,90l80,43.78v85.79L40,175.82Zm96,129.57V133.82L216,90v85.78Z"/></svg>
+                          <h3 class="card__title">A monolithic home architecture</h3>
                         </div>
-                        <p>
+                        <p class="card__description">
                           The existing home had grown into a single rigid structure with no modularity. Adding,
                           reordering, or personalizing content required engineering involvement at every turn.
                         </p>
@@ -328,12 +318,12 @@
                     </div>
                     
 
-                    <div class="case-section__item--bg">
-                      <div class="card__title">
-                        <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" class="icon icon--title"><path d="M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1-7.37-4.89,8,8,0,0,1,0-6.22A8,8,0,0,1,192,112a24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.84,8,57,57,0,0,0-98.16,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212ZM128,176a32,32,0,1,0-32-32A32,32,0,0,0,128,176ZM72,120a8,8,0,0,0-8-8A24,24,0,1,1,87.24,82a8,8,0,1,0,15.5-4A40,40,0,1,0,37,117.51,67.94,67.94,0,0,0,9.6,139.19a8,8,0,1,0,12.8,9.61A51.6,51.6,0,0,1,64,128,8,8,0,0,0,72,120Z"/></svg>
-                        <h3 class="case-section__subtitle">Multi-team coordination across multiple stakeholder groups</h3>
+                    <div class="card card--alt">
+                      <div class="card__header">
+                        <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="icon card__icon" aria-hidden="true"><path d="M244.8,150.4a8,8,0,0,1-11.2-1.6A51.6,51.6,0,0,0,192,128a8,8,0,0,1-7.37-4.89,8,8,0,0,1,0-6.22A8,8,0,0,1,192,112a24,24,0,1,0-23.24-30,8,8,0,1,1-15.5-4A40,40,0,1,1,219,117.51a67.94,67.94,0,0,1,27.43,21.68A8,8,0,0,1,244.8,150.4ZM190.92,212a8,8,0,1,1-13.84,8,57,57,0,0,0-98.16,0,8,8,0,1,1-13.84-8,72.06,72.06,0,0,1,33.74-29.92,48,48,0,1,1,58.36,0A72.06,72.06,0,0,1,190.92,212ZM128,176a32,32,0,1,0-32-32A32,32,0,0,0,128,176ZM72,120a8,8,0,0,0-8-8A24,24,0,1,1,87.24,82a8,8,0,1,0,15.5-4A40,40,0,1,0,37,117.51,67.94,67.94,0,0,0,9.6,139.19a8,8,0,1,0,12.8,9.61A51.6,51.6,0,0,1,64,128,8,8,0,0,0,72,120Z"/></svg>
+                        <h3 class="card__title">Multi-team coordination across multiple stakeholder groups</h3>
                       </div>
-                      <p>
+                      <p class="card__description">
                         The project touched different stakeholder groups, including Legal, Payments, Benefits, CX, and Growth.
                         Each team had a stake in the home screen, and each had different priorities.
                       </p>
@@ -364,40 +354,34 @@
                     </p>
                 </div>
 
-                  <article class="skill-card">
-                    <div class="skill-card__header">
-                      <span class="skill-card__icon" aria-hidden="true">
-                        <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" aria-hidden="true" focusable="false"><path d="M221.87,83.16A104.1,104.1,0,1,1,195.67,49l22.67-22.68a8,8,0,0,1,11.32,11.32l-96,96a8,8,0,0,1-11.32-11.32l27.72-27.72a40,40,0,1,0,17.87,31.09,8,8,0,1,1,16-.9,56,56,0,1,1-22.38-41.65L184.3,60.39a87.88,87.88,0,1,0,23.13,29.67,8,8,0,0,1,14.44-6.9Z"/></svg>
-                      </span>
-                      <h3 class="skill-card__title">Increase fuel conversion from the home screen</h3>
+                  <article class="card card--alt">
+                    <div class="card__header">
+                      <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="icon card__icon" aria-hidden="true"><path d="M221.87,83.16A104.1,104.1,0,1,1,195.67,49l22.67-22.68a8,8,0,0,1,11.32,11.32l-96,96a8,8,0,0,1-11.32-11.32l27.72-27.72a40,40,0,1,0,17.87,31.09,8,8,0,1,1,16-.9,56,56,0,1,1-22.38-41.65L184.3,60.39a87.88,87.88,0,1,0,23.13,29.67,8,8,0,0,1,14.44-6.9Z"/></svg>
+                      <h3 class="card__title">Increase fuel conversion from the home screen</h3>
                     </div>
-                    <p class="skill-card__body">
+                    <p class="card__description">
                       Give users a fast, clear path to initiate a fuel transaction directly from the home.
                       The primary CTA had to be unmissable.
                     </p>
                   </article>
 
-                  <article class="skill-card">
-                    <div class="skill-card__header">
-                      <span class="skill-card__icon" aria-hidden="true">
-                        <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" aria-hidden="true" focusable="false"><path d="M178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40ZM128,214.8C109.74,204.16,32,155.69,32,102A46.06,46.06,0,0,1,78,56c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46C224,155.61,146.24,204.15,128,214.8Z"/></svg>
-                      </span>
-                      <h3 class="skill-card__title">Grow Shell Box Clube engagement</h3>
+                  <article class="card card--alt">
+                    <div class="card__header">
+                      <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="icon card__icon" aria-hidden="true"><path d="M178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40ZM128,214.8C109.74,204.16,32,155.69,32,102A46.06,46.06,0,0,1,78,56c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46C224,155.61,146.24,204.15,128,214.8Z"/></svg>
+                      <h3 class="card__title">Grow Shell Box Clube engagement</h3>
                     </div>
-                    <p class="skill-card__body">
+                    <p class="card__description">
                       Surface the loyalty program prominently enough that non-enrolled users saw a clear
                       invitation and enrolled members could act on their benefits without leaving the home.
                     </p>
                   </article>
 
-                  <article class="skill-card">
-                    <div class="skill-card__header">
-                      <span class="skill-card__icon" aria-hidden="true">
-                        <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" aria-hidden="true" focusable="false"><path d="M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z"/></svg>
-                      </span>
-                      <h3 class="skill-card__title">Modernize and modularize the architecture</h3>
+                  <article class="card card--alt">
+                    <div class="card__header">
+                      <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="icon card__icon" aria-hidden="true"><path d="M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z"/></svg>
+                      <h3 class="card__title">Modernize and modularize the architecture</h3>
                     </div>
-                    <p class="skill-card__body">
+                    <p class="card__description">
                       Replace the monolithic layout with a modular card system that could support
                       dynamic content, personalization, and future features without requiring a full redesign.
                     </p>
@@ -435,41 +419,35 @@
                 <p>Three findings shaped everything that followed.</p>
 
                 <div class="skills-grid">
-                  <article class="skill-card">
-                    <div class="skill-card__header">
-                      <span class="skill-card__icon" aria-hidden="true">
-                        <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" aria-hidden="true" focusable="false"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V88H40V56Zm0,144H40V104H216v96Z"/></svg>
-                      </span>
-                      <h3 class="skill-card__title">The primary action lacked clarity</h3>
+                  <article class="card card--alt">
+                    <div class="card__header">
+                      <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="icon card__icon" aria-hidden="true"><path d="M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V88H40V56Zm0,144H40V104H216v96Z"/></svg>
+                      <h3 class="card__title">The primary action lacked clarity</h3>
                     </div>
-                    <p class="skill-card__body">
+                    <p class="card__description">
                       Users struggled to locate the fueling CTA quickly. Promotions, loyalty banners, and
                       text-heavy blocks competed with the primary action and diluted the visual hierarchy.
                     </p>
                   </article>
 
-                  <article class="skill-card">
-                    <div class="skill-card__header">
-                      <span class="skill-card__icon" aria-hidden="true">
-                        <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" aria-hidden="true" focusable="false"><path d="M152,120H136V56h8a32,32,0,0,1,32,32,8,8,0,0,0,16,0,48.05,48.05,0,0,0-48-48h-8V24a8,8,0,0,0-16,0V40h-8a48,48,0,0,0,0,96h8v64H104a32,32,0,0,1-32-32,8,8,0,0,0-16,0,48.05,48.05,0,0,0,48,48h16v16a8,8,0,0,0,16,0V216h16a48,48,0,0,0,0-96Zm-40,0a32,32,0,0,1,0-64h8v64Zm40,80H136V136h16a32,32,0,0,1,0,64Z"/></svg>
-                      </span>
-                      <h3 class="skill-card__title">The loyalty program was underexposed</h3>
+                  <article class="card card--alt">
+                    <div class="card__header">
+                      <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="icon card__icon" aria-hidden="true"><path d="M152,120H136V56h8a32,32,0,0,1,32,32,8,8,0,0,0,16,0,48.05,48.05,0,0,0-48-48h-8V24a8,8,0,0,0-16,0V40h-8a48,48,0,0,0,0,96h8v64H104a32,32,0,0,1-32-32,8,8,0,0,0-16,0,48.05,48.05,0,0,0,48,48h16v16a8,8,0,0,0,16,0V216h16a48,48,0,0,0,0-96Zm-40,0a32,32,0,0,1,0-64h8v64Zm40,80H136V136h16a32,32,0,0,1,0,64Z"/></svg>
+                      <h3 class="card__title">The loyalty program was underexposed</h3>
                     </div>
-                    <p class="skill-card__body">
+                    <p class="card__description">
                       Shell Box Clube existed on the home but was deprioritized. Users with active memberships
                       were not engaging with their benefits from the home screen, and non-enrolled users
                       rarely noticed the join prompt.
                     </p>
                   </article>
 
-                  <article class="skill-card">
-                    <div class="skill-card__header">
-                      <span class="skill-card__icon" aria-hidden="true">
-                        <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg>
-                      </span>
-                      <h3 class="skill-card__title">Parallel flow overload on load</h3>
+                  <article class="card card--alt">
+                    <div class="card__header">
+                      <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="icon card__icon" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg>
+                      <h3 class="card__title">Parallel flow overload on load</h3>
                     </div>
-                    <p class="skill-card__body">
+                    <p class="card__description">
                       The home triggered multiple simultaneous calls: terms updates, Clube opt-ins,
                       transactional blocks, and in-app messages. The result was a slow, jarring loading
                       experience the architecture team needed to address alongside the visual redesign.
@@ -500,26 +478,26 @@
                 </p>
 
                 <div class="case-section__row">
-                  <div class="highlight-card">
-                    <h3>Terms and conditions update</h3>
+                  <div class="card card--alt card--sm">
+                    <h3 class="card__title">Terms and conditions update</h3>
                   </div>
-                  <div class="highlight-card">
-                    <h3>Personalized recommendations</h3>
+                  <div class="card card--alt card--sm">
+                    <h3 class="card__title">Personalized recommendations</h3>
                   </div>
-                  <div class="highlight-card">
-                    <h3>Logout handling</h3>
+                  <div class="card card--alt card--sm">
+                    <h3 class="card__title">Logout handling</h3>
                   </div>
-                  <div class="highlight-card">
-                    <h3>Side menu navigation</h3>
+                  <div class="card card--alt card--sm">
+                    <h3 class="card__title">Side menu navigation</h3>
                   </div>
-                  <div class="highlight-card">
-                    <h3>Home personalization</h3>
+                  <div class="card card--alt card--sm">
+                    <h3 class="card__title">Home personalization</h3>
                   </div>
-                  <div class="highlight-card">
-                    <h3>Partner integrations</h3>
+                  <div class="card card--alt card--sm">
+                    <h3 class="card__title">Partner integrations</h3>
                   </div>
-                  <div class="highlight-card">
-                    <h3>Points and loyalty balance</h3>
+                  <div class="card card--alt card--sm">
+                    <h3 class="card__title">Points and loyalty balance</h3>
                   </div>
                 </div>
 
@@ -561,53 +539,45 @@
                 </p>
 
                 <div class="skills-grid">
-                  <article class="skill-card">
-                    <div class="skill-card__header">
-                      <span class="skill-card__icon" aria-hidden="true">
-                        <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" aria-hidden="true" focusable="false"><path d="M221.87,83.16A104.1,104.1,0,1,1,195.67,49l22.67-22.68a8,8,0,0,1,11.32,11.32l-96,96a8,8,0,0,1-11.32-11.32l27.72-27.72a40,40,0,1,0,17.87,31.09,8,8,0,1,1,16-.9,56,56,0,1,1-22.38-41.65L184.3,60.39a87.88,87.88,0,1,0,23.13,29.67,8,8,0,0,1,14.44-6.9Z"/></svg>
-                      </span>
-                      <h3 class="skill-card__title">Action priority</h3>
+                  <article class="card card--alt">
+                    <div class="card__header">
+                      <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="icon card__icon" aria-hidden="true"><path d="M221.87,83.16A104.1,104.1,0,1,1,195.67,49l22.67-22.68a8,8,0,0,1,11.32,11.32l-96,96a8,8,0,0,1-11.32-11.32l27.72-27.72a40,40,0,1,0,17.87,31.09,8,8,0,1,1,16-.9,56,56,0,1,1-22.38-41.65L184.3,60.39a87.88,87.88,0,1,0,23.13,29.67,8,8,0,0,1,14.44-6.9Z"/></svg>
+                      <h3 class="card__title">Action priority</h3>
                     </div>
-                    <p class="skill-card__body">
+                    <p class="card__description">
                       Fuel initiation and Shell Box Clube access must be the clearest elements on screen.
                       Every other element is secondary to those two.
                     </p>
                   </article>
 
-                  <article class="skill-card">
-                    <div class="skill-card__header">
-                      <span class="skill-card__icon" aria-hidden="true">
-                        <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg>
-                      </span>
-                      <h3 class="skill-card__title">Cognitive load reduction</h3>
+                  <article class="card card--alt">
+                    <div class="card__header">
+                      <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="icon card__icon" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg>
+                      <h3 class="card__title">Cognitive load reduction</h3>
                     </div>
-                    <p class="skill-card__body">
+                    <p class="card__description">
                       The layout must simplify scanning and eliminate visual noise. If an element competes
                       with the primary action without adding proportional value, it comes out.
                     </p>
                   </article>
 
-                  <article class="skill-card">
-                    <div class="skill-card__header">
-                      <span class="skill-card__icon" aria-hidden="true">
-                        <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" aria-hidden="true" focusable="false"><path d="M224,200h-8V40a8,8,0,0,0-8-8H152a8,8,0,0,0-8,8V80H96a8,8,0,0,0-8,8v40H48a8,8,0,0,0-8,8v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16ZM160,48h40V200H160ZM104,96h40V200H104ZM56,144H88v56H56Z"/></svg>
-                      </span>
-                      <h3 class="skill-card__title">Clear visual hierarchy</h3>
+                  <article class="card card--alt">
+                    <div class="card__header">
+                      <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="icon card__icon" aria-hidden="true"><path d="M224,200h-8V40a8,8,0,0,0-8-8H152a8,8,0,0,0-8,8V80H96a8,8,0,0,0-8,8v40H48a8,8,0,0,0-8,8v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16ZM160,48h40V200H160ZM104,96h40V200H104ZM56,144H88v56H56Z"/></svg>
+                      <h3 class="card__title">Clear visual hierarchy</h3>
                     </div>
-                    <p class="skill-card__body">
+                    <p class="card__description">
                       Elements must communicate importance at a glance. A user opening the app in five
                       seconds at a gas station cannot afford to hunt for the start button.
                     </p>
                   </article>
 
-                  <article class="skill-card">
-                    <div class="skill-card__header">
-                      <span class="skill-card__icon" aria-hidden="true">
-                        <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" aria-hidden="true" focusable="false"><path d="M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z"/></svg>
-                      </span>
-                      <h3 class="skill-card__title">Scalability</h3>
+                  <article class="card card--alt">
+                    <div class="card__header">
+                      <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="icon card__icon" aria-hidden="true"><path d="M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z"/></svg>
+                      <h3 class="card__title">Scalability</h3>
                     </div>
-                    <p class="skill-card__body">
+                    <p class="card__description">
                       The structure must accommodate future features, personalization, and content updates
                       without requiring a full redesign. Modularity is the constraint, not decoration.
                     </p>
@@ -685,41 +655,35 @@
                 <p>Three findings came back clearly.</p>
 
                 <div class="skills-grid">
-                  <article class="skill-card">
-                    <div class="skill-card__header">
-                      <span class="skill-card__icon" aria-hidden="true">
-                        <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" aria-hidden="true" focusable="false"><path d="M221.87,83.16A104.1,104.1,0,1,1,195.67,49l22.67-22.68a8,8,0,0,1,11.32,11.32l-96,96a8,8,0,0,1-11.32-11.32l27.72-27.72a40,40,0,1,0,17.87,31.09,8,8,0,1,1,16-.9,56,56,0,1,1-22.38-41.65L184.3,60.39a87.88,87.88,0,1,0,23.13,29.67,8,8,0,0,1,14.44-6.9Z"/></svg>
-                      </span>
-                      <h3 class="skill-card__title">Fueling CTA: confirmed</h3>
+                  <article class="card card--alt">
+                    <div class="card__header">
+                      <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="icon card__icon" aria-hidden="true"><path d="M221.87,83.16A104.1,104.1,0,1,1,195.67,49l22.67-22.68a8,8,0,0,1,11.32,11.32l-96,96a8,8,0,0,1-11.32-11.32l27.72-27.72a40,40,0,1,0,17.87,31.09,8,8,0,1,1,16-.9,56,56,0,1,1-22.38-41.65L184.3,60.39a87.88,87.88,0,1,0,23.13,29.67,8,8,0,0,1,14.44-6.9Z"/></svg>
+                      <h3 class="card__title">Fueling CTA: confirmed</h3>
                     </div>
-                    <p class="skill-card__body">
+                    <p class="card__description">
                       Users located and initiated the fueling flow faster than in the current version.
                       The prominence of the primary action was validated as correct.
                     </p>
                   </article>
 
-                  <article class="skill-card">
-                    <div class="skill-card__header">
-                      <span class="skill-card__icon" aria-hidden="true">
-                        <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" aria-hidden="true" focusable="false"><path d="M178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40ZM128,214.8C109.74,204.16,32,155.69,32,102A46.06,46.06,0,0,1,78,56c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46C224,155.61,146.24,204.15,128,214.8Z"/></svg>
-                      </span>
-                      <h3 class="skill-card__title">Clube card: better understood</h3>
+                  <article class="card card--alt">
+                    <div class="card__header">
+                      <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="icon card__icon" aria-hidden="true"><path d="M178,40c-20.65,0-38.73,8.88-50,23.89C116.73,48.88,98.65,40,78,40a62.07,62.07,0,0,0-62,62c0,70,103.79,126.66,108.21,129a8,8,0,0,0,7.58,0C136.21,228.66,240,172,240,102A62.07,62.07,0,0,0,178,40ZM128,214.8C109.74,204.16,32,155.69,32,102A46.06,46.06,0,0,1,78,56c19.45,0,35.78,10.36,42.6,27a8,8,0,0,0,14.8,0c6.82-16.67,23.15-27,42.6-27a46.06,46.06,0,0,1,46,46C224,155.61,146.24,204.15,128,214.8Z"/></svg>
+                      <h3 class="card__title">Clube card: better understood</h3>
                     </div>
-                    <p class="skill-card__body">
+                    <p class="card__description">
                       The redesigned loyalty module was better understood by non-enrolled users. The join CTA
                       read clearly as an invitation, not a requirement. The distinction between enrolled and
                       non-enrolled states worked as intended.
                     </p>
                   </article>
 
-                  <article class="skill-card">
-                    <div class="skill-card__header">
-                      <span class="skill-card__icon" aria-hidden="true">
-                        <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" aria-hidden="true" focusable="false"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg>
-                      </span>
-                      <h3 class="skill-card__title">Secondary navigation: improved discoverability</h3>
+                  <article class="card card--alt">
+                    <div class="card__header">
+                      <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="icon card__icon" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128ZM40,72H216a8,8,0,0,0,0-16H40a8,8,0,0,0,0,16ZM216,184H40a8,8,0,0,0,0,16H216a8,8,0,0,0,0-16Z"/></svg>
+                      <h3 class="card__title">Secondary navigation: improved discoverability</h3>
                     </div>
-                    <p class="skill-card__body">
+                    <p class="card__description">
                       The icon grid for secondary features (map, history, coupons, payment methods) improved
                       feature discoverability without competing with the primary fueling action.
                     </p>
@@ -820,38 +784,37 @@
                 </p>
 
                 <div class="skills-grid">
-                  <article class="skill-card skill-card--metric">
-                    <svg viewBox="0 0 256 256" fill="currentColor" class="metric-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" aria-hidden="true" focusable="false"><path d="M232,208a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V48a8,8,0,0,1,16,0V156.69l50.34-50.35a8,8,0,0,1,11.32,0L128,132.69,180.69,80H160a8,8,0,0,1,0-16h40a8,8,0,0,1,8,8v40a8,8,0,0,1-16,0V91.31l-58.34,58.35a8,8,0,0,1-11.32,0L96,123.31l-56,56V200H224A8,8,0,0,1,232,208Z"/></svg>
-                    <h3 class="metric__value">31% &#8594; 52%</h3>
-                    <p class="metric-desc">
-                      <strong>Home-to-fuel conversion rate.</strong> The clearer CTA hierarchy made the
-                      primary action faster to find and act on.
-                    </p>
+                  <article class="card card--alt">
+                    <div class="card__header">
+                      <svg viewBox="0 0 256 256" fill="currentColor" class="icon card__icon" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M232,208a8,8,0,0,1-8,8H32a8,8,0,0,1-8-8V48a8,8,0,0,1,16,0V156.69l50.34-50.35a8,8,0,0,1,11.32,0L128,132.69,180.69,80H160a8,8,0,0,1,0-16h40a8,8,0,0,1,8,8v40a8,8,0,0,1-16,0V91.31l-58.34,58.35a8,8,0,0,1-11.32,0L96,123.31l-56,56V200H224A8,8,0,0,1,232,208Z"/></svg>
+                      <h3 class="card__title">Home-to-fuel conversion rate</h3>
+                    </div>
+                    <p class="card__value">31% &#8594; 52%</p>
+                    <p class="card__description">The clearer CTA hierarchy made the primary action faster to find and act on.</p>
                   </article>
-                  <article class="skill-card skill-card--metric">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="metric-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M13 12v.01" /><path d="M3 21h18" /><path d="M5 21v-16a2 2 0 0 1 2 -2h7.5m2.5 10.5v7.5" /><path d="M14 7h7m-3 -3l3 3l-3 3" /></svg>
-                    <h3 class="metric__value">31% &#8594; 16%</h3>
-                    <p class="metric-desc">
-                      <strong>Session abandonment rate.</strong> The redesign nearly eliminated bounce
-                      from the home screen. Users who landed were staying and acting.
-                    </p>
+                  <article class="card card--alt">
+                    <div class="card__header">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="icon card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M13 12v.01" /><path d="M3 21h18" /><path d="M5 21v-16a2 2 0 0 1 2 -2h7.5m2.5 10.5v7.5" /><path d="M14 7h7m-3 -3l3 3l-3 3" /></svg>
+                      <h3 class="card__title">Session abandonment rate</h3>
+                    </div>
+                    <p class="card__value">31% &#8594; 16%</p>
+                    <p class="card__description">The redesign nearly eliminated bounce from the home screen. Users who landed were staying and acting.</p>
                   </article>
-                  <article class="skill-card skill-card--metric">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="metric-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 20l-.975 -.966l-6.525 -6.462a5 5 0 1 1 7.5 -6.566a5 5 0 0 1 8.37 5.428" /><path d="M18 18m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /><path d="M20.2 20.2l1.8 1.8" /></svg>
-                    <h3 class="metric__value">69% &#8594; 84%</h3>
-                    <p class="metric-desc">
-                      <strong>Engaged sessions.</strong> A 15-point lift in sessions where users
-                      took meaningful action beyond the home. 
-                    </p>
+                  <article class="card card--alt">
+                    <div class="card__header">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="icon card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 20l-.975 -.966l-6.525 -6.462a5 5 0 1 1 7.5 -6.566a5 5 0 0 1 8.37 5.428" /><path d="M18 18m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /><path d="M20.2 20.2l1.8 1.8" /></svg>
+                      <h3 class="card__title">Engaged sessions</h3>
+                    </div>
+                    <p class="card__value">69% &#8594; 84%</p>
+                    <p class="card__description">A 15-point lift in sessions where users took meaningful action beyond the home.</p>
                   </article>
-                  <article class="skill-card skill-card--metric">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="metric-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /><path d="M9.608 17.682c-2.558 -.71 -4.76 -2.603 -6.608 -5.682c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6" /><path d="M17.8 20.817l-2.172 1.138a.392 .392 0 0 1 -.568 -.41l.415 -2.411l-1.757 -1.707a.389 .389 0 0 1 .217 -.665l2.428 -.352l1.086 -2.193a.392 .392 0 0 1 .702 0l1.086 2.193l2.428 .352a.39 .39 0 0 1 .217 .665l-1.757 1.707l.414 2.41a.39 .39 0 0 1 -.567 .411l-2.172 -1.138z" /></svg>
-                    <h3 class="metric__value">4.83% &#8594; 11.32%</h3>
-                    <p class="metric-desc">
-                      <strong>Shell Box Clube visibility.</strong> The loyalty module surfaced the
-                      program to users who had never seen it, a direct hit on one of the three
-                      stated business objectives.
-                    </p>
+                  <article class="card card--alt">
+                    <div class="card__header">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="icon card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /><path d="M9.608 17.682c-2.558 -.71 -4.76 -2.603 -6.608 -5.682c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6" /><path d="M17.8 20.817l-2.172 1.138a.392 .392 0 0 1 -.568 -.41l.415 -2.411l-1.757 -1.707a.389 .389 0 0 1 .217 -.665l2.428 -.352l1.086 -2.193a.392 .392 0 0 1 .702 0l1.086 2.193l2.428 .352a.39 .39 0 0 1 .217 .665l-1.757 1.707l.414 2.41a.39 .39 0 0 1 -.567 .411l-2.172 -1.138z" /></svg>
+                      <h3 class="card__title">Shell Box Clube visibility</h3>
+                    </div>
+                    <p class="card__value">4.83% &#8594; 11.32%</p>
+                    <p class="card__description">The loyalty module surfaced the program to users who had never seen it, a direct hit on one of the three stated business objectives.</p>
                   </article>
                 </div>
 
@@ -1007,8 +970,8 @@
   </script>
   <script src="../js/animations.js" defer></script>
   <script src="../js/case-toc.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/gh/oliveira-designer/hope-ds@v2.32.0/dist/hope.min.js" integrity="sha384-wy8+v1Gsjyg2loG5E0bPcPOUN1lzg7a2IiWGdpcOSFCVoYRjA+Bnf3yQfWU19Ql8" crossorigin="anonymous" defer></script>
-  <script src="https://cdn.jsdelivr.net/gh/oliveira-designer/hope-ds@v2.32.0/dist/js/lightbox.min.js" integrity="sha384-9owajNMBBzLhB1EFEqBcWzw2GrFWmveSECFSSPWdfFiRbVsJm164Mb7YHUPTaOCy" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/gh/oliveira-designer/hope-ds@v2.33.1/dist/hope.min.js" integrity="sha384-JQNbHuNi6xXigmcXrTSGc189c2rna3TjdW3AIoqrBhUuGLH1IQWaMYhRfDrJc0y2" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/gh/oliveira-designer/hope-ds@v2.33.1/dist/js/lightbox.min.js" integrity="sha384-8hGQz81VCjzSBUjf/wp1LLv3l0uLopF26CREarl1LANT4qW98kxhQ8Sz1mV7hRP2" crossorigin="anonymous" defer></script>
   <script src="../js/counter.js" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
   <script>

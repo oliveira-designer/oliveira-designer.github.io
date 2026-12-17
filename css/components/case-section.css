@@ -56,20 +56,47 @@
   gap: var(--space-2);
 }
 
-.case-section__item--bg {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-6) var(--space-6);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-bg-alt);
+/* Ícones dos cards: Tinta, 32px (Hope: 24px) */
+.card__icon { width: 32px; height: 32px; }
+
+/* Outcome: sublinhado Solar animado no valor (como no hero). Desenhado atrás do texto, só transform */
+.card__value {
+  position: relative;
+  display: inline-block;
+  align-self: flex-start;
+  isolation: isolate;
 }
+.card__value::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.04em;
+  height: 0.14em;
+  background: var(--color-solar);
+  transform-origin: left center;
+  z-index: -1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card__value::after { transform: scaleX(0); }
+  .is-visible .card__value::after {
+    transform: scaleX(1);
+    transition: transform 1100ms var(--ease-out) 450ms;
+  }
+}
+.card__icon[fill="none"] { fill: none; }
 
 .case-section__row {
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
   gap: var(--space-4);
+}
+.case-section__row > .card {
+  flex: 1 1 200px;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
 
 /* :where() keeps the scope at specificity 0, so components with their own

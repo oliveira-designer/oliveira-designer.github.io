@@ -5,12 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hope Design System — v1.4</title>
   <link rel="icon" type="image/svg+xml" href="logos/logo-icon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="fonts/PlusJakartaSans-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <!-- Hope DS, pinned by tag with SRI (npm run hope:pin, see design-organization/FROZEN.md) -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/oliveira-designer/hope-ds@v2.32.0/dist/hope.min.css" integrity="sha384-kjw4B7Cq/X150LtflEPTg+Cn2DNCn4TC1OT/ekB3enDpRgAtDPSq1Z+MbrB8NPSc" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/oliveira-designer/hope-ds@v2.33.1/dist/hope.min.css" integrity="sha384-yd9rqBsNfdZG5TcKBB1BVd+jag7RfiUZq1YlJ83YnRDI/N80p35QL56D2YoaL2B4" crossorigin="anonymous" />
   <link rel="stylesheet" href="css/site.css" />
 
   <style>
@@ -1265,13 +1263,17 @@
           <p class="ds-sub text-body-xs-semibold">Live preview</p>
           <div class="ds-preview ds-preview--padded">
             <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-6);">
-              <article class="skill-card">
-                <div class="skill-card__header"><h3 class="skill-card__title">Revenue</h3></div>
-                <p class="skill-card__body">Platform as a support tool for commercial executives, streamlining campaign sales to retail partners.</p>
+              <article class="card card--alt">
+                <div class="card__header">
+                  <h3 class="card__title">Revenue</h3>
+                </div>
+                <p class="card__description">Platform as a support tool for commercial executives, streamlining campaign sales to retail partners.</p>
               </article>
-              <article class="skill-card">
-                <div class="skill-card__header"><h3 class="skill-card__title">Cross-selling</h3></div>
-                <p class="skill-card__body">Encouraging partners to purchase multiple actions to support their business goals.</p>
+              <article class="card card--alt">
+                <div class="card__header">
+                  <h3 class="card__title">Cross-selling</h3>
+                </div>
+                <p class="card__description">Encouraging partners to purchase multiple actions to support their business goals.</p>
               </article>
             </div>
           </div>
@@ -1400,39 +1402,41 @@
           </details>
         </section>
 
-        <!-- ─── RESULT CARD ────────────────────────────────────── -->
-        <section class="ds-section" id="result-card">
-          <div class="ds-section__title">result-card</div>
+        <!-- ─── CARD (Hope) ────────────────────────────────────── -->
+        <section class="ds-section" id="card">
+          <div class="ds-section__title">card (Hope)</div>
           <p class="ds-section__desc">
-            Card glassmórfico de resultado com chip de ícone Âncora (40×40), título em display e corpo em <code>fs-body-sm</code>. Dark mode: fundo Abismo + chip Solar dourado + glow ring no hover.
+            Card do Hope DS (v2.33). Superfície plana <code>.card--alt</code>, sem borda nem sombra. Cabeçalho opcional com ícone ao lado do título (<code>.card__header</code>, <code>.card__icon</code>, <code>.card__title</code>), valor (<code>.card__value</code>) e descrição (<code>.card__description</code>). Substitui result-card, skill-card e highlight-card.
           </p>
 
           <p class="ds-sub text-body-xs-semibold">Live preview</p>
           <div class="ds-preview ds-preview--padded">
             <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-6);max-width:560px;">
-              <article class="result-card">
-                <div class="result-card__icon">
-                  <svg viewBox="0 0 256 256" fill="currentColor" width="20" height="20" aria-hidden="true"><path d="M224,200h-8V40a8,8,0,0,0-8-8H152a8,8,0,0,0-8,8V80H96a8,8,0,0,0-8,8v40H48a8,8,0,0,0-8,8v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16ZM160,48h40V200H160ZM104,96h40V200H104ZM56,144H88v56H56Z"/></svg>
+              <article class="card card--alt">
+                <div class="card__header">
+                  <svg viewBox="0 0 256 256" fill="currentColor" class="icon card__icon" aria-hidden="true"><path d="M224,200h-8V40a8,8,0,0,0-8-8H152a8,8,0,0,0-8,8V80H96a8,8,0,0,0-8,8v40H48a8,8,0,0,0-8,8v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16ZM160,48h40V200H160ZM104,96h40V200H104ZM56,144H88v56H56Z"/></svg>
+                  <h3 class="card__title">+40% Conversão</h3>
                 </div>
-                <h3 class="result-card__title">+40% Conversão</h3>
-                <p class="result-card__body">Aumento na taxa de conversão após redesenho do onboarding.</p>
+                <p class="card__description">Aumento na taxa de conversão após redesenho do onboarding.</p>
               </article>
-              <article class="result-card">
-                <div class="result-card__icon">
-                  <svg viewBox="0 0 256 256" fill="currentColor" width="20" height="20" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"/></svg>
+              <article class="card card--alt">
+                <div class="card__header">
+                  <svg viewBox="0 0 256 256" fill="currentColor" class="icon card__icon" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"/></svg>
+                  <h3 class="card__title">−3 semanas</h3>
                 </div>
-                <h3 class="result-card__title">−3 semanas</h3>
-                <p class="result-card__body">Redução no tempo de lançamento com design system e tokens.</p>
+                <p class="card__description">Redução no tempo de lançamento com design system e tokens.</p>
               </article>
             </div>
           </div>
 
           <details class="ds-code">
             <summary>Estrutura HTML</summary>
-<pre class="ds-code__block">&lt;article class="result-card"&gt;
-  &lt;div class="result-card__icon"&gt;&lt;!-- SVG ícone --&gt;&lt;/div&gt;
-  &lt;h3 class="result-card__title"&gt;Métrica&lt;/h3&gt;
-  &lt;p class="result-card__body"&gt;Descrição do resultado.&lt;/p&gt;
+<pre class="ds-code__block">&lt;article class="card card--alt"&gt;
+  &lt;div class="card__header"&gt;
+    &lt;svg class="icon card__icon" aria-hidden="true"&gt;…&lt;/svg&gt;
+    &lt;h3 class="card__title"&gt;Título&lt;/h3&gt;
+  &lt;/div&gt;
+  &lt;p class="card__description"&gt;Descrição.&lt;/p&gt;
 &lt;/article&gt;</pre>
           </details>
         </section>
@@ -1470,43 +1474,6 @@
     &lt;p class="lightbox__caption"&gt;&lt;/p&gt;
   &lt;/div&gt;
 &lt;/div&gt;</pre>
-          </details>
-        </section>
-
-        <!-- ─── SKILL CARD — METRIC ───────────────────────────── -->
-        <section class="ds-section" id="skill-card-metric">
-          <div class="ds-section__title">skill-card--metric</div>
-          <p class="ds-section__desc">
-            Modificador de <code>.skill-card</code>. Card de métrica com fundo alternativo, ícone, valor numérico grande (<code>fs-h2</code>, Plus Jakarta Sans 700) e descrição (<code>fs-body-sm</code>). Sprint 2: <code>background-color: var(--color-ink)</code> + inversão de tema escuro.
-          </p>
-
-          <p class="ds-sub text-body-xs-semibold">Live preview</p>
-          <div class="ds-preview ds-preview--padded">
-            <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-6);max-width:480px;">
-              <article class="skill-card skill-card--metric">
-                <div class="metric-icon">
-                  <svg viewBox="0 0 256 256" fill="currentColor" width="20" height="20" aria-hidden="true"><path d="M224,200h-8V40a8,8,0,0,0-8-8H152a8,8,0,0,0-8,8V80H96a8,8,0,0,0-8,8v40H48a8,8,0,0,0-8,8v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16ZM160,48h40V200H160ZM104,96h40V200H104ZM56,144H88v56H56Z"/></svg>
-                </div>
-                <div class="metric-value">87%</div>
-                <p class="metric-desc">Satisfação de usuários em testes de usabilidade</p>
-              </article>
-              <article class="skill-card skill-card--metric">
-                <div class="metric-icon">
-                  <svg viewBox="0 0 256 256" fill="currentColor" width="20" height="20" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216ZM80,108a12,12,0,1,1,12,12A12,12,0,0,1,80,108Zm96,0a12,12,0,1,1-12-12A12,12,0,0,1,176,108Zm-1.07,48c-10.29,17.79-27.4,28-46.93,28s-36.63-10.2-46.92-28a8,8,0,1,1,13.84-8c7.47,12.91,19.21,20,33.08,20s25.61-7.1,33.07-20a8,8,0,0,1,13.86,8Z"/></svg>
-                </div>
-                <div class="metric-value">4.8</div>
-                <p class="metric-desc">NPS médio em projetos de produto</p>
-              </article>
-            </div>
-          </div>
-
-          <details class="ds-code">
-            <summary>Estrutura HTML</summary>
-<pre class="ds-code__block">&lt;article class="skill-card skill-card--metric"&gt;
-  &lt;div class="metric-icon"&gt;&lt;!-- SVG ícone --&gt;&lt;/div&gt;
-  &lt;div class="metric-value"&gt;87%&lt;/div&gt;
-  &lt;p class="metric-desc"&gt;Descrição da métrica&lt;/p&gt;
-&lt;/article&gt;</pre>
           </details>
         </section>
 

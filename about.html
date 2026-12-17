@@ -23,14 +23,12 @@
   <link rel="icon" type="image/svg+xml" href="logos/logo-icon.svg" />
 
   <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="fonts/PlusJakartaSans-latin.woff2" as="font" type="font/woff2" crossorigin />
 
   <link rel="stylesheet" href="css/output.css" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <!-- Hope DS, pinned by tag with SRI (npm run hope:pin, see design-organization/FROZEN.md) -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/oliveira-designer/hope-ds@v2.32.0/dist/hope.min.css" integrity="sha384-kjw4B7Cq/X150LtflEPTg+Cn2DNCn4TC1OT/ekB3enDpRgAtDPSq1Z+MbrB8NPSc" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/oliveira-designer/hope-ds@v2.33.1/dist/hope.min.css" integrity="sha384-yd9rqBsNfdZG5TcKBB1BVd+jag7RfiUZq1YlJ83YnRDI/N80p35QL56D2YoaL2B4" crossorigin="anonymous" />
   <link rel="stylesheet" href="css/site.css" />
   <script src="config.js"></script>
 </head>
@@ -207,70 +205,52 @@
 
         <div class="skills-grid" role="list">
 
-          <div class="skill-card" role="listitem">
-            <div class="skill-card__header">
-              <span class="skill-card__icon" aria-hidden="true">
-                <!-- Phosphor: target -->
-                <svg viewBox="0 0 256 256" fill="currentColor" class="icon"><path d="M221.87,83.16A104.1,104.1,0,1,1,195.67,49l22.67-22.68a8,8,0,0,1,11.32,11.32l-96,96a8,8,0,0,1-11.32-11.32l27.72-27.72a40,40,0,1,0,17.87,31.09,8,8,0,1,1,16-.9,56,56,0,1,1-22.38-41.65L184.3,60.39a87.88,87.88,0,1,0,23.13,29.67,8,8,0,0,1,14.44-6.9Z"/></svg>
-              </span>
-              <h3 class="skill-card__title">Product Strategy</h3>
+          <div class="card card--alt" role="listitem">
+            <div class="card__header">
+              <svg viewBox="0 0 256 256" fill="currentColor" class="icon card__icon" aria-hidden="true"><path d="M221.87,83.16A104.1,104.1,0,1,1,195.67,49l22.67-22.68a8,8,0,0,1,11.32,11.32l-96,96a8,8,0,0,1-11.32-11.32l27.72-27.72a40,40,0,1,0,17.87,31.09,8,8,0,1,1,16-.9,56,56,0,1,1-22.38-41.65L184.3,60.39a87.88,87.88,0,1,0,23.13,29.67,8,8,0,0,1,14.44-6.9Z"/></svg>
+              <h3 class="card__title">Product Strategy</h3>
             </div>
-            <p class="skill-card__body">I connect user needs to business outcomes. Every design decision is tied to a metric, a constraint, or a strategic goal, not just aesthetics.</p>
+            <p class="card__description">I connect user needs to business outcomes. Every design decision is tied to a metric, a constraint, or a strategic goal, not just aesthetics.</p>
           </div>
 
-          <div class="skill-card" role="listitem">
-            <div class="skill-card__header">
-              <span class="skill-card__icon" aria-hidden="true">
-                <!-- Phosphor: magnifying-glass -->
-                <svg viewBox="0 0 256 256" fill="currentColor" class="icon"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>
-              </span>
-              <h3 class="skill-card__title">UX Research</h3>
+          <div class="card card--alt" role="listitem">
+            <div class="card__header">
+              <svg viewBox="0 0 256 256" fill="currentColor" class="icon card__icon" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>
+              <h3 class="card__title">UX Research</h3>
             </div>
-            <p class="skill-card__body">Interviews, usability tests, surveys, and competitive analysis. I've led end-to-end research for complex B2B domains including FinOps and loyalty platforms.</p>
+            <p class="card__description">Interviews, usability tests, surveys, and competitive analysis. I've led end-to-end research for complex B2B domains including FinOps and loyalty platforms.</p>
           </div>
 
-          <div class="skill-card" role="listitem">
-            <div class="skill-card__header">
-              <span class="skill-card__icon" aria-hidden="true">
-                <!-- Phosphor: stack -->
-                <svg viewBox="0 0 256 256" fill="currentColor" class="icon"><path d="M230.91,172A8,8,0,0,1,228,182.91l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,36,169.09l92,53.65,92-53.65A8,8,0,0,1,230.91,172ZM220,121.09l-92,53.65L36,121.09A8,8,0,0,0,28,134.91l96,56a8,8,0,0,0,8.06,0l96-56A8,8,0,1,0,220,121.09ZM24,80a8,8,0,0,1,4-6.91l96-56a8,8,0,0,1,8.06,0l96,56a8,8,0,0,1,0,13.82l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,24,80Zm23.88,0L128,126.74,208.12,80,128,33.26Z"/></svg>
-              </span>
-              <h3 class="skill-card__title">UI Design &amp; Systems</h3>
+          <div class="card card--alt" role="listitem">
+            <div class="card__header">
+              <svg viewBox="0 0 256 256" fill="currentColor" class="icon card__icon" aria-hidden="true"><path d="M230.91,172A8,8,0,0,1,228,182.91l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,36,169.09l92,53.65,92-53.65A8,8,0,0,1,230.91,172ZM220,121.09l-92,53.65L36,121.09A8,8,0,0,0,28,134.91l96,56a8,8,0,0,0,8.06,0l96-56A8,8,0,1,0,220,121.09ZM24,80a8,8,0,0,1,4-6.91l96-56a8,8,0,0,1,8.06,0l96,56a8,8,0,0,1,0,13.82l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,24,80Zm23.88,0L128,126.74,208.12,80,128,33.26Z"/></svg>
+              <h3 class="card__title">UI Design &amp; Systems</h3>
             </div>
-            <p class="skill-card__body">High-fidelity design, component libraries, and design tokens. I've contributed to and consumed design systems at scale in Figma.</p>
+            <p class="card__description">High-fidelity design, component libraries, and design tokens. I've contributed to and consumed design systems at scale in Figma.</p>
           </div>
 
-          <div class="skill-card" role="listitem">
-            <div class="skill-card__header">
-              <span class="skill-card__icon" aria-hidden="true">
-                <!-- Phosphor: code -->
-                <svg viewBox="0 0 256 256" fill="currentColor" class="icon"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg>
-              </span>
-              <h3 class="skill-card__title">Technical Foundation</h3>
+          <div class="card card--alt" role="listitem">
+            <div class="card__header">
+              <svg viewBox="0 0 256 256" fill="currentColor" class="icon card__icon" aria-hidden="true"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg>
+              <h3 class="card__title">Technical Foundation</h3>
             </div>
-            <p class="skill-card__body">Systems analysis and front-end background means I can read code, spot implementation constraints early, and write specs that engineers don't have to translate.</p>
+            <p class="card__description">Systems analysis and front-end background means I can read code, spot implementation constraints early, and write specs that engineers don't have to translate.</p>
           </div>
 
-          <div class="skill-card" role="listitem">
-            <div class="skill-card__header">
-              <span class="skill-card__icon" aria-hidden="true">
-                <!-- Phosphor: users -->
-                <svg viewBox="0 0 256 256" fill="currentColor" class="icon"><path d="M117.25,157.92a60,60,0,1,0-66.5,0A95.83,95.83,0,0,0,3.53,195.63a8,8,0,1,0,13.4,8.74,80,80,0,0,1,134.14,0,8,8,0,0,0,13.4-8.74A95.83,95.83,0,0,0,117.25,157.92ZM40,108a44,44,0,1,1,44,44A44.05,44.05,0,0,1,40,108Zm210.14,98.7a8,8,0,0,1-11.07-2.33A79.83,79.83,0,0,0,172,168a8,8,0,0,1,0-16,44,44,0,1,0-16.34-84.87,8,8,0,1,1-5.94-14.85,60,60,0,0,1,55.53,105.64,95.83,95.83,0,0,1,47.22,37.71A8,8,0,0,1,250.14,206.7Z"/></svg>
-              </span>
-              <h3 class="skill-card__title">Cross-functional Leadership</h3>
+          <div class="card card--alt" role="listitem">
+            <div class="card__header">
+              <svg viewBox="0 0 256 256" fill="currentColor" class="icon card__icon" aria-hidden="true"><path d="M117.25,157.92a60,60,0,1,0-66.5,0A95.83,95.83,0,0,0,3.53,195.63a8,8,0,1,0,13.4,8.74,80,80,0,0,1,134.14,0,8,8,0,0,0,13.4-8.74A95.83,95.83,0,0,0,117.25,157.92ZM40,108a44,44,0,1,1,44,44A44.05,44.05,0,0,1,40,108Zm210.14,98.7a8,8,0,0,1-11.07-2.33A79.83,79.83,0,0,0,172,168a8,8,0,0,1,0-16,44,44,0,1,0-16.34-84.87,8,8,0,1,1-5.94-14.85,60,60,0,0,1,55.53,105.64,95.83,95.83,0,0,1,47.22,37.71A8,8,0,0,1,250.14,206.7Z"/></svg>
+              <h3 class="card__title">Cross-functional Leadership</h3>
             </div>
-            <p class="skill-card__body">I've led design end-to-end on multi-persona products, aligning PMs, engineers, and stakeholders: from initial brief to shipped feature.</p>
+            <p class="card__description">I've led design end-to-end on multi-persona products, aligning PMs, engineers, and stakeholders: from initial brief to shipped feature.</p>
           </div>
 
-          <div class="skill-card" role="listitem">
-            <div class="skill-card__header">
-              <span class="skill-card__icon" aria-hidden="true">
-                <!-- Phosphor: robot -->
-                <svg viewBox="0 0 256 256" fill="currentColor" class="icon"><path d="M200,48H136V16a8,8,0,0,0-16,0V48H56A32,32,0,0,0,24,80V192a32,32,0,0,0,32,32H200a32,32,0,0,0,32-32V80A32,32,0,0,0,200,48Zm16,144a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V80A16,16,0,0,1,56,64H200a16,16,0,0,1,16,16Zm-52-56H92a28,28,0,0,0,0,56h72a28,28,0,0,0,0-56Zm-24,16v24H116V152ZM80,164a12,12,0,0,1,12-12h8v24H92A12,12,0,0,1,80,164Zm84,12h-8V152h8a12,12,0,0,1,0,24ZM72,108a12,12,0,1,1,12,12A12,12,0,0,1,72,108Zm88,0a12,12,0,1,1,12,12A12,12,0,0,1,160,108Z"/></svg>
-              </span>
-              <h3 class="skill-card__title">AI-Augmented Workflow</h3>
+          <div class="card card--alt" role="listitem">
+            <div class="card__header">
+              <svg viewBox="0 0 256 256" fill="currentColor" class="icon card__icon" aria-hidden="true"><path d="M200,48H136V16a8,8,0,0,0-16,0V48H56A32,32,0,0,0,24,80V192a32,32,0,0,0,32,32H200a32,32,0,0,0,32-32V80A32,32,0,0,0,200,48Zm16,144a16,16,0,0,1-16,16H56a16,16,0,0,1-16-16V80A16,16,0,0,1,56,64H200a16,16,0,0,1,16,16Zm-52-56H92a28,28,0,0,0,0,56h72a28,28,0,0,0,0-56Zm-24,16v24H116V152ZM80,164a12,12,0,0,1,12-12h8v24H92A12,12,0,0,1,80,164Zm84,12h-8V152h8a12,12,0,0,1,0,24ZM72,108a12,12,0,1,1,12,12A12,12,0,0,1,72,108Zm88,0a12,12,0,1,1,12,12A12,12,0,0,1,160,108Z"/></svg>
+              <h3 class="card__title">AI-Augmented Workflow</h3>
             </div>
-            <p class="skill-card__body">I integrate AI tools into research synthesis, ideation, and prototyping not as a shortcut, but as a force multiplier that frees up headspace for harder design problems.</p>
+            <p class="card__description">I integrate AI tools into research synthesis, ideation, and prototyping not as a shortcut, but as a force multiplier that frees up headspace for harder design problems.</p>
           </div>
 
         </div>

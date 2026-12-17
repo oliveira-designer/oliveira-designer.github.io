@@ -46,68 +46,6 @@
   .case-section__metrics { grid-template-columns: 1fr; }
 }
 
-/* Individual metric glass card */
-.case-metric-card {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-1);
-  padding: var(--space-6) var(--space-4);
-  border-radius: var(--radius-lg);
-  text-align: center;
-  /* Glassmorphism — unified Material recipe (Glass/rest), non-interactive so no hover state */
-  background: var(--color-material-bg);
-  -webkit-backdrop-filter: var(--blur-glass);
-          backdrop-filter: var(--blur-glass);
-  border: 1px solid var(--color-material-border);
-  box-shadow:
-    var(--color-material-shadow-drop),
-    inset 0 1px 0 var(--color-material-shadow-inset);
-}
-[data-theme="dark"] .case-metric-card {
-  background: var(--color-material-bg);
-  border-color: var(--color-material-border);
-  box-shadow:
-    var(--color-material-shadow-drop),
-    inset 0 1px 0 var(--color-material-shadow-inset);
-}
-
-/* Highlight card */
-.highlight-card {
-  width: 100%;
-  flex: 1 1 200px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--space-6) var(--space-4);
-  border-radius: var(--radius-lg);
-  text-align: center;
-  background: var(--color-bg-alt);
-}
-
-.highlight-card:hover {
-  transform: translateY(-4px);
-  transition:
-    transform    var(--duration-slow) var(--ease-out),
-    box-shadow   var(--duration-slow) var(--ease-out),
-    border-color var(--duration-slow) var(--ease-out);
-}
-
-.highlight-card h3 {
-  font-family: var(--font-display);
-  font-size: var(--fs-h3);  /* Figma Highlight Card: title is Heading/H3 (16px, 140%, 0); H1 is only the Metric value */
-  font-weight: var(--fw-bold);
-  line-height: var(--lh-140);
-  letter-spacing: var(--ls-normal);
-  color: var(--color-accent);
-}
-
-.highlight-card p {
-  font-weight: var(--fw-bold);
-}
-
 /* Legend — more specific selector to win over .case-section__body p */
 .case-section__body .case-section__results-legend {
   font-family: var(--font-body);

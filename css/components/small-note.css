@@ -1,0 +1,22 @@
+/* Portfolio: css/components/small-note.css. Nota pequena sobre fundo alternativo. Edit this file, then run: node scripts/build-css.mjs */
+
+.small-note {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  border-radius: var(--radius-md);
+  padding: var(--space-5) var(--space-6);
+
+  font-family: var(--font-body);
+  font-size: var(--fs-body-sm) !important;
+  line-height: var(--lh-170);
+
+  background-color: var(--color-bg-alt);
+  color: var(--color-text-3) !important;
+  
+  transition:
+    transform    var(--duration-slow) var(--ease-out),
+    box-shadow   var(--duration-slow) var(--ease-out),
+    border-color var(--duration-slow) var(--ease-out);
+  ;
+}

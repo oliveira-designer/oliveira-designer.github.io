@@ -23,14 +23,12 @@
   <link rel="icon" type="image/svg+xml" href="../logos/logo-icon.svg" />
 
   <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" href="../fonts/PlusJakartaSans-latin.woff2" as="font" type="font/woff2" crossorigin />
 
   <link rel="stylesheet" href="../css/output.css" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <!-- Hope DS, pinned by tag with SRI (npm run hope:pin, see design-organization/FROZEN.md) -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/oliveira-designer/hope-ds@v2.32.0/dist/hope.min.css" integrity="sha384-kjw4B7Cq/X150LtflEPTg+Cn2DNCn4TC1OT/ekB3enDpRgAtDPSq1Z+MbrB8NPSc" crossorigin="anonymous" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/oliveira-designer/hope-ds@v2.33.1/dist/hope.min.css" integrity="sha384-yd9rqBsNfdZG5TcKBB1BVd+jag7RfiUZq1YlJ83YnRDI/N80p35QL56D2YoaL2B4" crossorigin="anonymous" />
   <link rel="stylesheet" href="../css/site.css" />
 
   <script src="../config.js"></script>
@@ -217,20 +215,17 @@
                 <div class="case-section__results">
                   <p class="team-section__title">Impact</p>
                   <div class="case-section__metrics">
-                    <div class="case-metric-card">
-                      <span class="metric__value">V1 delivered</span>
-                      <span class="metric__label">Foundation for a live New Relic product</span>
+                    <div class="metric-card">
+                      <p class="metric-card__value">V1 delivered</p>
+                      <p class="metric-card__label">Foundation for a live New Relic product</p>
                     </div>
-                    <div class="case-metric-card">
-                      <span class="metric__value"
-                            data-counter
-                            data-target="60"
-                            data-suffix="%">60%</span>
-                      <span class="metric__label">Reported by New Relic, built on this platform</span>
+                    <div class="metric-card">
+                      <p class="metric-card__value" data-counter data-target="60" data-suffix="%">60%</p>
+                      <p class="metric-card__label">Reported by New Relic, built on this platform</p>
                     </div>
-                    <div class="case-metric-card">
-                      <span class="metric__value">6 months</span>
-                      <span class="metric__label">From 0 to shipped in a new domain</span>
+                    <div class="metric-card">
+                      <p class="metric-card__value">6 months</p>
+                      <p class="metric-card__label">From 0 to shipped in a new domain</p>
                     </div>
                   </div>
                 </div>
@@ -359,53 +354,45 @@
                 </p>
 
                 <div class="skills-grid">
-                  <article class="skill-card">
-                    <div class="skill-card__header">
-                      <span class="skill-card__icon" aria-hidden="true">
-                        <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" aria-hidden="true" focusable="false"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"/></svg>
-                      </span>
-                      <h3 class="skill-card__title">Cloud spend to date</h3>
+                  <article class="card card--alt">
+                    <div class="card__header">
+                      <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="icon card__icon" aria-hidden="true"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"/></svg>
+                      <h3 class="card__title">Cloud spend to date</h3>
                     </div>
-                    <p class="skill-card__body">
+                    <p class="card__description">
                       An accurate, real-time view of accumulated cloud spend, so teams could
                       monitor cost continuously instead of waiting for the monthly bill.
                     </p>
                   </article>
 
-                  <article class="skill-card">
-                    <div class="skill-card__header">
-                      <span class="skill-card__icon" aria-hidden="true">
-                        <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" aria-hidden="true" focusable="false"><path d="M224,200h-8V40a8,8,0,0,0-8-8H152a8,8,0,0,0-8,8V80H96a8,8,0,0,0-8,8v40H48a8,8,0,0,0-8,8v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16ZM160,48h40V200H160ZM104,96h40V200H104ZM56,144H88v56H56Z"/></svg>
-                      </span>
-                      <h3 class="skill-card__title">Historical cost trends</h3>
+                  <article class="card card--alt">
+                    <div class="card__header">
+                      <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="icon card__icon" aria-hidden="true"><path d="M224,200h-8V40a8,8,0,0,0-8-8H152a8,8,0,0,0-8,8V80H96a8,8,0,0,0-8,8v40H48a8,8,0,0,0-8,8v64H32a8,8,0,0,0,0,16H224a8,8,0,0,0,0-16ZM160,48h40V200H160ZM104,96h40V200H104ZM56,144H88v56H56Z"/></svg>
+                      <h3 class="card__title">Historical cost trends</h3>
                     </div>
-                    <p class="skill-card__body">
+                    <p class="card__description">
                       Annual, monthly, weekly, and daily comparisons, so users could spot the
                       patterns and changes behind their spend.
                     </p>
                   </article>
                   
-                  <article class="skill-card">
-                    <div class="skill-card__header">
-                      <span class="skill-card__icon" aria-hidden="true">
-                        <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" aria-hidden="true" focusable="false"><path d="M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z"/></svg>
-                      </span>
-                      <h3 class="skill-card__title">Costs by dimension</h3>
+                  <article class="card card--alt">
+                    <div class="card__header">
+                      <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="icon card__icon" aria-hidden="true"><path d="M104,40H56A16,16,0,0,0,40,56v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,104,40Zm0,64H56V56h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V56A16,16,0,0,0,200,40Zm0,64H152V56h48v48Zm-96,32H56a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,104,136Zm0,64H56V152h48v48Zm96-64H152a16,16,0,0,0-16,16v48a16,16,0,0,0,16,16h48a16,16,0,0,0,16-16V152A16,16,0,0,0,200,136Zm0,64H152V152h48v48Z"/></svg>
+                      <h3 class="card__title">Costs by dimension</h3>
                     </div>
-                    <p class="skill-card__body">
+                    <p class="card__description">
                       A granular breakdown by product or service, showing exactly where
                       resources were being consumed.
                     </p>
                   </article>
                   
-                  <article class="skill-card">
-                    <div class="skill-card__header">
-                      <span class="skill-card__icon" aria-hidden="true">
-                        <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" aria-hidden="true" focusable="false"><path d="M152,120H136V56h8a32,32,0,0,1,32,32,8,8,0,0,0,16,0,48.05,48.05,0,0,0-48-48h-8V24a8,8,0,0,0-16,0V40h-8a48,48,0,0,0,0,96h8v64H104a32,32,0,0,1-32-32,8,8,0,0,0-16,0,48.05,48.05,0,0,0,48,48h16v16a8,8,0,0,0,16,0V216h16a48,48,0,0,0,0-96Zm-40,0a32,32,0,0,1,0-64h8v64Zm40,80H136V136h16a32,32,0,0,1,0,64Z"/></svg>
-                      </span>
-                      <h3 class="skill-card__title">Costs allocated by usage</h3>
+                  <article class="card card--alt">
+                    <div class="card__header">
+                      <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="icon card__icon" aria-hidden="true"><path d="M152,120H136V56h8a32,32,0,0,1,32,32,8,8,0,0,0,16,0,48.05,48.05,0,0,0-48-48h-8V24a8,8,0,0,0-16,0V40h-8a48,48,0,0,0,0,96h8v64H104a32,32,0,0,1-32-32,8,8,0,0,0-16,0,48.05,48.05,0,0,0,48,48h16v16a8,8,0,0,0,16,0V216h16a48,48,0,0,0,0-96Zm-40,0a32,32,0,0,1,0-64h8v64Zm40,80H136V136h16a32,32,0,0,1,0,64Z"/></svg>
+                      <h3 class="card__title">Costs allocated by usage</h3>
                     </div>
-                    <p class="skill-card__body">
+                    <p class="card__description">
                       Spend tied to actual resource usage, so each team, product, or service
                       was accountable for what it consumed.
                     </p>
@@ -439,20 +426,20 @@
                 </p>
 
                 <div class="case-section__row">
-                    <div class="highlight-card">
-                      <h3>CPS PM</h3>
+                    <div class="card card--alt card--sm">
+                      <h3 class="card__title">CPS PM</h3>
                     </div>
-                    <div class="highlight-card">
-                      <h3>CPS Engineering</h3>
+                    <div class="card card--alt card--sm">
+                      <h3 class="card__title">CPS Engineering</h3>
                     </div>
-                    <div class="highlight-card">
-                      <h3>Telemetry Pipelines Engineering</h3>
+                    <div class="card card--alt card--sm">
+                      <h3 class="card__title">Telemetry Pipelines Engineering</h3>
                     </div>
-                    <div class="highlight-card">
-                      <h3>DIA Engineering</h3>
+                    <div class="card card--alt card--sm">
+                      <h3 class="card__title">DIA Engineering</h3>
                     </div>
-                    <div class="highlight-card">
-                      <h3>Program Management</h3>
+                    <div class="card card--alt card--sm">
+                      <h3 class="card__title">Program Management</h3>
                     </div>
                 </div>
 
@@ -473,24 +460,19 @@
                 </div>
 
                 <div class="skills-grid">
-                  <article class="skill-card"> 
-                    <div class="skill-card__header">
-                      <span class="skill-card__icon" aria-hidden="true">
-                        <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" class="icon"><path d="M160,40A88.09,88.09,0,0,0,81.29,88.67,64,64,0,1,0,72,216h88a88,88,0,0,0,0-176Zm0,160H72a48,48,0,0,1,0-96c1.1,0,2.2,0,3.29.11A88,88,0,0,0,72,128a8,8,0,0,0,16,0,72,72,0,1,1,72,72Z"/></svg>
-                      </span> 
-                      <h3 class="skill-card__title">Evaluating cloud resource efficiency</h3>
+                  <article class="card card--alt"> 
+                    <div class="card__header">
+  <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="icon card__icon" aria-hidden="true"><path d="M160,40A88.09,88.09,0,0,0,81.29,88.67,64,64,0,1,0,72,216h88a88,88,0,0,0,0-176Zm0,160H72a48,48,0,0,1,0-96c1.1,0,2.2,0,3.29.11A88,88,0,0,0,72,128a8,8,0,0,0,16,0,72,72,0,1,1,72,72Z"/></svg>                       <h3 class="card__title">Evaluating cloud resource efficiency</h3>
                     </div>
-                    <p class="skill-card__body">How teams judged efficiency, and what they focused on.</p>
+                    <p class="card__description">How teams judged efficiency, and what they focused on.</p>
                   </article>
 
-                  <article class="skill-card">
-                    <div class="skill-card__header">
-                      <span class="skill-card__icon" aria-hidden="true">
-                        <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" width="24" height="24" class="icon"><path d="M112,152a8,8,0,0,0-8,8v28.69L66.34,151A8,8,0,0,1,64,145.37V95a32,32,0,1,0-16,0v50.38a23.85,23.85,0,0,0,7,17L92.69,200H64a8,8,0,0,0,0,16h48a8,8,0,0,0,8-8V160A8,8,0,0,0,112,152ZM40,64A16,16,0,1,1,56,80,16,16,0,0,1,40,64Zm168,97V110.63a23.85,23.85,0,0,0-7-17L163.31,56H192a8,8,0,0,0,0-16H144a8,8,0,0,0-8,8V96a8,8,0,0,0,16,0V67.31L189.66,105a8,8,0,0,1,2.34,5.66V161a32,32,0,1,0,16,0Zm-8,47a16,16,0,1,1,16-16A16,16,0,0,1,200,208Z"/></svg>
-                      </span>
-                      <h3 class="skill-card__title">Analyzing competitors</h3>
+                  <article class="card card--alt">
+                    <div class="card__header">
+                      <svg viewBox="0 0 256 256" fill="currentColor" xmlns="http://www.w3.org/2000/svg" class="icon card__icon" aria-hidden="true"><path d="M112,152a8,8,0,0,0-8,8v28.69L66.34,151A8,8,0,0,1,64,145.37V95a32,32,0,1,0-16,0v50.38a23.85,23.85,0,0,0,7,17L92.69,200H64a8,8,0,0,0,0,16h48a8,8,0,0,0,8-8V160A8,8,0,0,0,112,152ZM40,64A16,16,0,1,1,56,80,16,16,0,0,1,40,64Zm168,97V110.63a23.85,23.85,0,0,0-7-17L163.31,56H192a8,8,0,0,0,0-16H144a8,8,0,0,0-8,8V96a8,8,0,0,0,16,0V67.31L189.66,105a8,8,0,0,1,2.34,5.66V161a32,32,0,1,0,16,0Zm-8,47a16,16,0,1,1,16-16A16,16,0,0,1,200,208Z"/></svg>
+                      <h3 class="card__title">Analyzing competitors</h3>
                     </div>
-                    <p class="skill-card__body">How rival solutions compared, and where we could differentiate.</p>
+                    <p class="card__description">How rival solutions compared, and where we could differentiate.</p>
                   </article>
                 </div>
 
@@ -499,52 +481,52 @@
                 </div>
 
                 <div class="skills-grid">
-                  <article class="skill-card">
-                    <div class="skill-card__header">
-                      <h3 class="skill-card__title">Familiarity with cloud management tools</h3>
+                  <article class="card card--alt">
+                    <div class="card__header">
+                      <h3 class="card__title">Familiarity with cloud management tools</h3>
                     </div>
-                    <p class="skill-card__body">
+                    <p class="card__description">
                       Users know these tools and have views on improving them.
                     </p>
                   </article>
-                  <article class="skill-card">
-                    <div class="skill-card__header">
-                      <h3 class="skill-card__title">Prioritizing data security</h3>
+                  <article class="card card--alt">
+                    <div class="card__header">
+                      <h3 class="card__title">Prioritizing data security</h3>
                     </div>
-                    <p class="skill-card__body">
+                    <p class="card__description">
                       Users weigh protection of financial and operational data heavily.
                     </p>
                   </article>
-                  <article class="skill-card">
-                    <div class="skill-card__header">
-                      <h3 class="skill-card__title">Datadog as the perceived competitor</h3>
+                  <article class="card card--alt">
+                    <div class="card__header">
+                      <h3 class="card__title">Datadog as the perceived competitor</h3>
                     </div>
-                    <p class="skill-card__body">
+                    <p class="card__description">
                       Seen as the main rival, with solutions users find attractive.
                     </p>
                   </article>
-                  <article class="skill-card">
-                    <div class="skill-card__header">
-                      <h3 class="skill-card__title">The weight of cost-benefit perception</h3>
+                  <article class="card card--alt">
+                    <div class="card__header">
+                      <h3 class="card__title">The weight of cost-benefit perception</h3>
                     </div>
-                    <p class="skill-card__body">
+                    <p class="card__description">
                       Adoption depends on visible savings and measurable ROI.
 
                     </p>
                   </article>
-                  <article class="skill-card">
-                    <div class="skill-card__header">
-                      <h3 class="skill-card__title">Essential features</h3>
+                  <article class="card card--alt">
+                    <div class="card__header">
+                      <h3 class="card__title">Essential features</h3>
                     </div>
-                    <p class="skill-card__body">
+                    <p class="card__description">
                       Real-time insights, detailed reporting, automated optimization recommendations.
                     </p>
                   </article>
-                  <article class="skill-card">
-                    <div class="skill-card__header">
-                      <h3 class="skill-card__title">Integration capabilities</h3>
+                  <article class="card card--alt">
+                    <div class="card__header">
+                      <h3 class="card__title">Integration capabilities</h3>
                     </div>
-                    <p class="skill-card__body">
+                    <p class="card__description">
                       Connecting to AWS, Azure, GCP, and DevOps tools is a critical factor.
                     </p>
                   </article>
@@ -757,27 +739,27 @@
                   </div>
                 </figure>
 
-                <p class="result-card__title">
+                <p class="text-h3">
                   Clustering the open responses surfaced six consistent needs:
                 </p>
                 <div class="case-section__row">
-                  <div class="highlight-card">
-                    <h3>Better data visualization</h3>
+                  <div class="card card--alt card--sm">
+                    <h3 class="card__title">Better data visualization</h3>
                   </div>
-                  <div class="highlight-card">
-                    <h3>Cost allocation and budgeting</h3>
+                  <div class="card card--alt card--sm">
+                    <h3 class="card__title">Cost allocation and budgeting</h3>
                   </div>
-                  <div class="highlight-card">
-                    <h3>Anomaly detection and alerts</h3>
+                  <div class="card card--alt card--sm">
+                    <h3 class="card__title">Anomaly detection and alerts</h3>
                   </div>
-                  <div class="highlight-card">
-                    <h3>System recommendations</h3>
+                  <div class="card card--alt card--sm">
+                    <h3 class="card__title">System recommendations</h3>
                   </div>
-                  <div class="highlight-card">
-                    <h3>References to tools like AWS Trusted Advisor</h3>
+                  <div class="card card--alt card--sm">
+                    <h3 class="card__title">References to tools like AWS Trusted Advisor</h3>
                   </div>
-                  <div class="highlight-card">
-                    <h3>Alignment with AWS's Well-Architected framework</h3>
+                  <div class="card card--alt card--sm">
+                    <h3 class="card__title">Alignment with AWS's Well-Architected framework</h3>
                   </div>
                 </div>
 
@@ -884,23 +866,23 @@
                 </p>
 
                 <div class="case-section__row">
-                  <div class="highlight-card">
-                    <h3>Better visualization</h3>
+                  <div class="card card--alt card--sm">
+                    <h3 class="card__title">Better visualization</h3>
                   </div>
-                  <div class="highlight-card">
-                    <h3>Cost allocation</h3>
+                  <div class="card card--alt card--sm">
+                    <h3 class="card__title">Cost allocation</h3>
                   </div>
-                  <div class="highlight-card">
-                    <h3>Anomaly detection</h3>
+                  <div class="card card--alt card--sm">
+                    <h3 class="card__title">Anomaly detection</h3>
                   </div>
-                  <div class="highlight-card">
-                    <h3>System recommendations</h3>
+                  <div class="card card--alt card--sm">
+                    <h3 class="card__title">System recommendations</h3>
                   </div>
-                  <div class="highlight-card">
-                    <h3>Tool references</h3>
+                  <div class="card card--alt card--sm">
+                    <h3 class="card__title">Tool references</h3>
                   </div>
-                  <div class="highlight-card">
-                    <h3>AWS integration</h3>
+                  <div class="card card--alt card--sm">
+                    <h3 class="card__title">AWS integration</h3>
                   </div>
                 </div>
 
@@ -1009,18 +991,22 @@
                 
 
                 <div class="skills-grid">
-                  <article class="skill-card skill-card--metric">
-                    <svg viewBox="0 0 256 256" fill="currentColor" class="metric-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24"><path d="M164,80a28,28,0,1,0-28-28A28,28,0,0,0,164,80Zm0-40a12,12,0,1,1-12,12A12,12,0,0,1,164,40Zm90.88,155.92-54.56-92.08A15.87,15.87,0,0,0,186.55,96h0a15.85,15.85,0,0,0-13.76,7.84L146.63,148l-44.84-76.1a16,16,0,0,0-27.58,0L1.11,195.94A8,8,0,0,0,8,208H248a8,8,0,0,0,6.88-12.08ZM88,80l23.57,40H64.43ZM22,192l33-56h66l18.74,31.8,0,0L154,192Zm150.57,0-16.66-28.28L186.55,112,234,192Z"/></svg>
-                    <h3 class="metric__value">I created a foundation</h3>
-                    <p class="metric-desc">
+                  <article class="card card--alt">
+                    <div class="card__header">
+                      <svg viewBox="0 0 256 256" fill="currentColor"  xmlns="http://www.w3.org/2000/svg" class="icon card__icon" aria-hidden="true"><path d="M164,80a28,28,0,1,0-28-28A28,28,0,0,0,164,80Zm0-40a12,12,0,1,1-12,12A12,12,0,0,1,164,40Zm90.88,155.92-54.56-92.08A15.87,15.87,0,0,0,186.55,96h0a15.85,15.85,0,0,0-13.76,7.84L146.63,148l-44.84-76.1a16,16,0,0,0-27.58,0L1.11,195.94A8,8,0,0,0,8,208H248a8,8,0,0,0,6.88-12.08ZM88,80l23.57,40H64.43ZM22,192l33-56h66l18.74,31.8,0,0L154,192Zm150.57,0-16.66-28.28L186.55,112,234,192Z"/></svg>
+                      <h3 class="card__title">I created a foundation</h3>
+                    </div>
+                    <p class="card__description">
                       The work I designed became the foundation New Relic now ships 
                       publicly as Cloud Cost Intelligence.
                     </p>
                   </article>
-                  <article class="skill-card skill-card--metric">
-                    <svg viewBox="0 0 256 256" fill="currentColor" class="metric-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24"><path d="M152,120H136V56h8a32,32,0,0,1,32,32,8,8,0,0,0,16,0,48.05,48.05,0,0,0-48-48h-8V24a8,8,0,0,0-16,0V40h-8a48,48,0,0,0,0,96h8v64H104a32,32,0,0,1-32-32,8,8,0,0,0-16,0,48.05,48.05,0,0,0,48,48h16v16a8,8,0,0,0,16,0V216h16a48,48,0,0,0,0-96Zm-40,0a32,32,0,0,1,0-64h8v64Zm40,80H136V136h16a32,32,0,0,1,0,64Z"/></svg>
-                    <h3 class="metric__value">60% cost reduction at New Relic*</h3>
-                    <p class="metric-desc">
+                  <article class="card card--alt">
+                    <div class="card__header">
+                      <svg viewBox="0 0 256 256" fill="currentColor"  xmlns="http://www.w3.org/2000/svg" class="icon card__icon" aria-hidden="true"><path d="M152,120H136V56h8a32,32,0,0,1,32,32,8,8,0,0,0,16,0,48.05,48.05,0,0,0-48-48h-8V24a8,8,0,0,0-16,0V40h-8a48,48,0,0,0,0,96h8v64H104a32,32,0,0,1-32-32,8,8,0,0,0-16,0,48.05,48.05,0,0,0,48,48h16v16a8,8,0,0,0,16,0V216h16a48,48,0,0,0,0-96Zm-40,0a32,32,0,0,1,0-64h8v64Zm40,80H136V136h16a32,32,0,0,1,0,64Z"/></svg>
+                      <h3 class="card__title">60% cost reduction at New Relic*</h3>
+                    </div>
+                    <p class="card__description">
                       In December 2025, New Relic published how its FinOps practice drove a
                       <a href="https://newrelic.com/blog/observability/when-observability-meets-finops-how-we-engineered-60-cloud-cost-reduction-at-new-relic" target="_blank" rel="noopener noreferrer">
                          60% reduction in internal cloud production cost per GB
@@ -1073,29 +1059,39 @@
                 </p>
 
                 <div class="skills-grid">
-                  <article class="skill-card">
-                    <div class="skill-card__header"><h3 class="skill-card__title">Comprehensive data integration</h3></div>
-                    <p class="skill-card__body">Ingest entities like Kubernetes and load balancers so the cost picture
+                  <article class="card card--alt">
+                    <div class="card__header">
+                      <h3 class="card__title">Comprehensive data integration</h3>
+                    </div>
+                    <p class="card__description">Ingest entities like Kubernetes and load balancers so the cost picture
                       covers the full stack.</p>
                   </article>
-                  <article class="skill-card">
-                    <div class="skill-card__header"><h3 class="skill-card__title">Advanced cost visualizations</h3></div>
-                    <p class="skill-card__body">Add raw, amortized, blended, and discounted cost views to reflect how
+                  <article class="card card--alt">
+                    <div class="card__header">
+                      <h3 class="card__title">Advanced cost visualizations</h3>
+                    </div>
+                    <p class="card__description">Add raw, amortized, blended, and discounted cost views to reflect how
                       spend is really charged.</p>
                   </article>
-                  <article class="skill-card">
-                    <div class="skill-card__header"><h3 class="skill-card__title">Budgeting</h3></div>
-                    <p class="skill-card__body">Give teams budgets to manage and optimize spend against, not just
+                  <article class="card card--alt">
+                    <div class="card__header">
+                      <h3 class="card__title">Budgeting</h3>
+                    </div>
+                    <p class="card__description">Give teams budgets to manage and optimize spend against, not just
                       observe it.</p>
                   </article>
-                  <article class="skill-card">
-                    <div class="skill-card__header"><h3 class="skill-card__title">Performance KPIs per team</h3></div>
-                    <p class="skill-card__body">Surface cost efficiency ratio, savings from optimization initiatives,
+                  <article class="card card--alt">
+                    <div class="card__header">
+                      <h3 class="card__title">Performance KPIs per team</h3>
+                    </div>
+                    <p class="card__description">Surface cost efficiency ratio, savings from optimization initiatives,
                       and budget variance by team.</p>
                   </article>
-                  <article class="skill-card">
-                    <div class="skill-card__header"><h3 class="skill-card__title">Deeper Jira integration</h3></div>
-                    <p class="skill-card__body">Automated ticket creation when a cost anomaly or investigation is
+                  <article class="card card--alt">
+                    <div class="card__header">
+                      <h3 class="card__title">Deeper Jira integration</h3>
+                    </div>
+                    <p class="card__description">Automated ticket creation when a cost anomaly or investigation is
                       triggered.</p>
                   </article>
                 </div>
@@ -1238,8 +1234,8 @@
   </script>
   <script src="../js/animations.js" defer></script>
   <script src="../js/case-toc.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/gh/oliveira-designer/hope-ds@v2.32.0/dist/hope.min.js" integrity="sha384-wy8+v1Gsjyg2loG5E0bPcPOUN1lzg7a2IiWGdpcOSFCVoYRjA+Bnf3yQfWU19Ql8" crossorigin="anonymous" defer></script>
-  <script src="https://cdn.jsdelivr.net/gh/oliveira-designer/hope-ds@v2.32.0/dist/js/lightbox.min.js" integrity="sha384-9owajNMBBzLhB1EFEqBcWzw2GrFWmveSECFSSPWdfFiRbVsJm164Mb7YHUPTaOCy" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/gh/oliveira-designer/hope-ds@v2.33.1/dist/hope.min.js" integrity="sha384-JQNbHuNi6xXigmcXrTSGc189c2rna3TjdW3AIoqrBhUuGLH1IQWaMYhRfDrJc0y2" crossorigin="anonymous" defer></script>
+  <script src="https://cdn.jsdelivr.net/gh/oliveira-designer/hope-ds@v2.33.1/dist/js/lightbox.min.js" integrity="sha384-8hGQz81VCjzSBUjf/wp1LLv3l0uLopF26CREarl1LANT4qW98kxhQ8Sz1mV7hRP2" crossorigin="anonymous" defer></script>
   <script src="../js/counter.js" defer></script>
   <script defer src="/_vercel/insights/script.js"></script>
   <script>

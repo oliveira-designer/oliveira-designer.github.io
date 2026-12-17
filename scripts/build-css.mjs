@@ -31,12 +31,12 @@ export const OUTPUT = path.join(CSS, 'site.css');
 
 // Portfolio-owned components: not part of Hope (design-organization/FROZEN.md), so they are not in the CDN stylesheet.
 const PORTFOLIO_COMPONENTS = [
-  'brand-list', 'case-card', 'case-lead', 'case-section', 'cs-figure', 'logo-strip', 'persona', 'result-card', 'skill-card',
+  'brand-list', 'case-card', 'case-lead', 'case-section', 'cs-figure', 'logo-strip', 'persona', 'small-note',
   'testimonial-card', 'text-highlight',
 ];
 
 const SITE_ORDER = [
-  'container', 'header', 'sections', 'hero', 'logo-strip-spacing', 'content-grids', 'about-snippet', 'footer',
+  'fonts', 'container', 'header', 'sections', 'hero', 'logo-strip-spacing', 'content-grids', 'about-snippet', 'footer',
   'about-bridge', 'case-hero', 'case-body', 'case-phase-break', 'case-callout', 'case-toc', 'case-content',
   'case-teams', 'case-figure-bleed', 'about-experience', 'animations',
 ];
